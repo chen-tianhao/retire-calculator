@@ -130,6 +130,25 @@ export function validateInput(
     }
   }
 
+  // 6c. 缴费基数法定上下限：社平的 60%–300%（指数 0.6–3.0）
+  // 《社会保险法》及各地缴费基数上下限通知：低于下限按下限、高于上限按上限核定，
+  // 灵活就业在 60%–300% 档次自选。因此任何一段的实际指数都不可能落在区间外。
+  for (const seg of input.segments) {
+    if (seg.type === 'resident' || seg.avgIndex == null) continue;
+    const idx = Number(seg.avgIndex);
+    if (!Number.isFinite(idx)) continue;
+    if (idx < 0.6 || idx > 3.0) {
+      blocking.push({
+        code: 'INDEX_OUT_OF_RANGE',
+        message:
+          `缴费基数 ${seg.avgIndex} 倍超出法定上下限（社平的 60%–300%，即 0.6–3.0）。` +
+          '请按社保记录上的缴费基数 ÷ 当年社平重新核对；0.1 或 100 这类数值不可能出现。',
+        field: 'segments',
+      });
+      break;
+    }
+  }
+
   // 7. 账户余额与截止年月
   if (input.employeeBalance != null && input.employeeBalance < 0) {
     blocking.push({ code: 'NEGATIVE_BALANCE', message: '个人账户余额不得为负数', field: 'employeeBalance' });

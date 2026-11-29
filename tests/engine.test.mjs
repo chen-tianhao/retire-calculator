@@ -541,3 +541,32 @@ test('41 起止年月算出的月数进入计算，而非只看手填月数', ()
   assert.equal(r.employee.historicalMonths, 84);
   assert.equal(r.route.route, 'employeeExtended');
 });
+
+// ---------------------------------------------------------------------------
+// 42–43. 缴费基数法定上下限（社平 60%–300%）
+// ---------------------------------------------------------------------------
+test('42 缴费基数 0.1 或 100 倍 → 阻断（超出法定 0.6–3.0）', () => {
+  for (const bad of [0.1, 100]) {
+    const r = estimate(
+      makeInput({
+        segments: [{ type: 'enterprise', months: 120, balance: 50000, avgIndex: bad, startYm: '2015-01', endYm: '2024-12' }],
+      }),
+      dataset,
+    );
+    assert.equal(r.ok, false, `${bad} 倍应被拦截`);
+    assert.ok(r.blocking.some((b) => b.code === 'INDEX_OUT_OF_RANGE'), `${bad} 倍应报 INDEX_OUT_OF_RANGE`);
+  }
+});
+
+test('43 缴费基数 0.6 与 3.0 为合法边界，不拦截', () => {
+  for (const edge of [0.6, 3.0]) {
+    const r = estimate(
+      makeInput({
+        segments: [{ type: 'enterprise', months: 240, balance: 80000, avgIndex: edge, startYm: '2006-01', endYm: '2025-12' }],
+      }),
+      dataset,
+    );
+    assert.equal(r.ok, true, `${edge} 倍应放行`);
+    assert.ok(close(r.employee.avgIndex, edge, 1e-9));
+  }
+});

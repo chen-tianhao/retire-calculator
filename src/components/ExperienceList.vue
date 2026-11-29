@@ -103,7 +103,7 @@ function onTypeChange(id: string, type: 'enterprise' | 'flexEmployee' | 'residen
               class="field-input"
               type="text"
               inputmode="decimal"
-              placeholder="1.0"
+              placeholder="0.6–3.0"
             />
           </label>
         </div>
@@ -145,7 +145,7 @@ function onTypeChange(id: string, type: 'enterprise' | 'flexEmployee' | 'residen
         </span>
       </div>
       <p class="sum-note">
-        指数按各段月数加权自动计算，不需要你自己求平均。
+        指数按各段月数加权自动计算，不需要你自己求平均。缴费基数为社平的倍数，法定范围 0.6–3.0（即社平的 60%–300%）。
         <template v-if="!summary.hasIndex && summary.employeeMonths > 0">
           还有 {{ summary.employeeMonths - summary.indexCoveredMonths }} 个月的职工经历没填缴费基数。
         </template>
