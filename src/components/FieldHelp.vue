@@ -112,17 +112,17 @@ onBeforeUnmount(() => {
   transition: color 0.15s, background 0.15s;
 }
 
-/* 问号用字形而非 15px 细线 SVG：后者在手机上只是个看不清的小圈圈 */
+/* 问号用字形而非细线 SVG：尺寸 18px 为实测折中（15px 像小圈圈、22px 又偏大） */
 .help-mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 22px;
-  height: 22px;
-  border: 1.6px solid currentColor;
+  width: 18px;
+  height: 18px;
+  border: 1.4px solid currentColor;
   border-radius: 999px;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1;
 }

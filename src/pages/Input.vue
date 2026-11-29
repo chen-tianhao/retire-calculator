@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, watch } from 'vue';
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import FormField from '../components/FormField.vue';
 import ExperienceList from '../components/ExperienceList.vue';
@@ -82,6 +82,28 @@ async function submit() {
   void router.push('/result');
 }
 
+/** 两级联动：先选省，再选市（369 市平铺一列太长，按省分流） */
+const provinces = computed(() => dataset.value?.cities.provinces ?? []);
+const selProvince = ref('');
+const citiesOfSel = computed(() => {
+  const p = provinces.value.find((x) => x.code === selProvince.value);
+  return p ? p.cities : [];
+});
+
+function syncProvinceFromCity(): void {
+  const prov = dataset.value?.cityProvince?.[form.cityCode];
+  if (prov) selProvince.value = prov;
+}
+// 数据集异步加载：只盯 cityCode 会在 immediate 时拿到空 dataset，之后不再触发
+watch([() => form.cityCode, dataset], syncProvinceFromCity, { immediate: true });
+
+function onProvinceChange(): void {
+  const list = citiesOfSel.value;
+  if (!list.some((c) => c.code === form.cityCode)) {
+    form.cityCode = list[0]?.code ?? '';
+  }
+}
+
 /** 退休地对应的最新计发基数，用于在填写时就把数据口径摊开 */
 const localBase = computed(() => {
   const ds = dataset.value;
@@ -89,6 +111,9 @@ const localBase = computed(() => {
   const prov = ds.cityProvince[form.cityCode];
   const pb = ds.official.pension_base[prov];
   if (!pb) return null;
+  // 市级覆盖优先（深圳、沈阳、大连、长春、菏泽、湖北各市）
+  const over = pb.city_override?.[form.cityCode];
+  if (over && over.value != null) return { year: '2025', ...over };
   const rows = Object.entries(pb.years)
     .filter(([, e]) => e.status !== 'pending')
     .sort((a, b) => b[0].localeCompare(a[0]));
@@ -232,11 +257,19 @@ function onFlexMonths(e: Event) {
               caution: '同一省内计发基数统一，但居保标准按市不同。'
             }"
           >
-            <select id="cityCode" v-model="form.cityCode" class="field-select">
-              <optgroup v-for="g in cityGroups" :key="g.province" :label="g.province">
-                <option v-for="c in g.cities" :key="c.code" :value="c.code">{{ c.name }}</option>
-              </optgroup>
-            </select>
+            <div class="city-pair">
+              <select
+                v-model="selProvince"
+                class="field-select prov-select"
+                aria-label="省份"
+                @change="onProvinceChange"
+              >
+                <option v-for="p in provinces" :key="p.code" :value="p.code">{{ p.name }}</option>
+              </select>
+              <select id="cityCode" v-model="form.cityCode" class="field-select city-select" aria-label="城市">
+                <option v-for="c in citiesOfSel" :key="c.code" :value="c.code">{{ c.name }}</option>
+              </select>
+            </div>
 
             <div v-if="localBase" class="data-note">
               <span class="data-line">
@@ -795,5 +828,20 @@ function onFlexMonths(e: Event) {
   text-align: center;
   font-size: var(--fs-xs);
   color: var(--ink-3);
+}
+/* 省市两级：省窄市宽，一行放下 */
+.city-pair {
+  display: flex;
+  gap: 8px;
+}
+
+.prov-select {
+  flex: 0 0 40%;
+  min-width: 0;
+}
+
+.city-select {
+  flex: 1;
+  min-width: 0;
 }
 </style>
