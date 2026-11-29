@@ -22,13 +22,14 @@ const firstWarn = computed(() => props.warnings?.[0] ?? '');
 <template>
   <div class="form-field" :class="{ 'is-error': !!firstError }">
     <div class="label-row">
-      <label :for="forId">
-        {{ label }}<span v-if="required" class="req" aria-hidden="true">*</span>
-      </label>
-      <span class="label-tail">
-        <span v-if="unit" class="unit">{{ unit }}</span>
+      <!-- 问号紧贴字段名右侧，不甩到行尾：它解释的是这个字段，不是这一行 -->
+      <span class="label-main">
+        <label :for="forId">
+          {{ label }}<span v-if="required" class="req" aria-hidden="true">*</span>
+        </label>
         <FieldHelp v-if="help" :label="label" v-bind="help" />
       </span>
+      <span v-if="unit" class="unit">{{ unit }}</span>
     </div>
 
     <slot />
@@ -58,6 +59,13 @@ const firstWarn = computed(() => props.warnings?.[0] ?? '');
   margin-bottom: 8px;
 }
 
+.label-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
 label {
   font-size: var(--fs-base);
   font-weight: 500;
@@ -69,11 +77,8 @@ label {
   color: var(--danger-ink);
 }
 
-.label-tail {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
+.label-main label {
+  line-height: 1.4;
 }
 
 .unit {

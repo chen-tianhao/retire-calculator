@@ -19,11 +19,29 @@ const props = defineProps<{
 
 const open = ref(false);
 const root = ref<HTMLElement | null>(null);
+const panelStyle = ref<Record<string, string>>({});
 
 const hasContent = computed(() => !!(props.define || props.path || props.caution));
 
+/**
+ * 浮层水平位置：以图标左缘为基准，钳制在视口内。
+ * 图标紧贴字段名右侧，位置随标签长短变化——固定右对齐或居中都会在某些字段上溢出。
+ */
+function updatePanelStyle() {
+  const el = root.value;
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  const vw = window.innerWidth;
+  const w = Math.min(300, vw - 48);
+  const absLeft = Math.min(Math.max(12, r.left), vw - w - 12);
+  panelStyle.value = { width: `${w}px`, left: `${absLeft - r.left}px` };
+}
+
 function toggle() {
   open.value = !open.value;
+  if (open.value) {
+    updatePanelStyle();
+  }
 }
 
 function onDocClick(e: MouseEvent) {
@@ -54,14 +72,10 @@ onBeforeUnmount(() => {
       :aria-expanded="open"
       @click.stop="toggle"
     >
-      <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
-        <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.3" />
-        <path d="M6.1 6.2a1.9 1.9 0 1 1 2.5 1.8c-.4.15-.6.45-.6.85v.35" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
-        <circle cx="8" cy="11.6" r="0.85" fill="currentColor" />
-      </svg>
+      <span class="help-mark" aria-hidden="true">?</span>
     </button>
 
-    <div v-if="open" class="help-panel" role="dialog" :aria-label="`${label} 字段说明`">
+    <div v-if="open" class="help-panel" :style="panelStyle" role="dialog" :aria-label="`${label} 字段说明`">
       <p v-if="define" class="help-line">{{ define }}</p>
       <p v-if="path" class="help-line help-path">
         <span class="help-tag">怎么查</span>{{ path }}
@@ -83,16 +97,34 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  /* 视觉 24px，热区扩展到 44px，不挤压排版 */
-  margin: -10px;
-  padding: 10px;
+  flex-shrink: 0;
+  /* 整体 46px 即热区；负边距把视觉占位收回 22px，不挤压排版。
+     注意 box-sizing 是 border-box：不能用「22px + padding 12px」扩热区，
+     padding 会把内容区挤成负数，里面的问号被压扁（实测只剩 8px 宽）。 */
+  width: 46px;
+  height: 46px;
+  margin: -12px;
+  padding: 0;
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: var(--ink-3);
   transition: color 0.15s, background 0.15s;
+}
+
+/* 问号用字形而非 15px 细线 SVG：后者在手机上只是个看不清的小圈圈 */
+.help-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: 1.6px solid currentColor;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
 }
 
 .help-trigger:hover,
@@ -106,10 +138,8 @@ onBeforeUnmount(() => {
   position: absolute;
   z-index: 30;
   top: calc(100% + 10px);
-  /* 问号位于标签行最右侧，浮层以它为锚向左展开；
-     若按中心对齐，300px 宽会冲出屏幕右缘（实测 520px 视口即溢出） */
-  right: 0;
-  width: min(300px, calc(100vw - 48px));
+  /* 宽度与水平位置由 updatePanelStyle() 按视口钳制 */
+  width: 300px;
   padding: 12px 14px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
