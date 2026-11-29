@@ -1,0 +1,3604 @@
+{
+  "schema_version": "1.0",
+  "policy_version": "2026.11.1",
+  "generated_at": "2026-11-29",
+  "generator": "scripts/build-policy.mjs",
+  "retirement": {
+    "rule_note": "按《国务院关于渐进式延迟法定退休年龄的办法》第一条规定：男职工与原 55 周岁女职工每 4 个月延迟 1 个月，原 50 周岁女职工每 2 个月延迟 1 个月。本表由该规则编译生成，并在生成时以 9 个官方对照表锚点断言校验，与全国人大常委会公报 2024 年第五号附件 1—3 等价。",
+    "effective_from": "2025-01-01",
+    "original_age_months": {
+      "male": 720,
+      "femaleMgmt": 660,
+      "femaleWorker": 600
+    },
+    "cap_age_months": {
+      "male": 756,
+      "femaleMgmt": 696,
+      "femaleWorker": 660
+    },
+    "table_range": {
+      "from": "1965-01",
+      "to": "2010-11"
+    },
+    "table": [
+      {
+        "birth": "1965-01",
+        "male": 721,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1965-02",
+        "male": 721,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1965-03",
+        "male": 721,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1965-04",
+        "male": 721,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1965-05",
+        "male": 722,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1965-06",
+        "male": 722,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1965-07",
+        "male": 722,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1965-08",
+        "male": 722,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1965-09",
+        "male": 723,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1965-10",
+        "male": 723,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1965-11",
+        "male": 723,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1965-12",
+        "male": 723,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1966-01",
+        "male": 724,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1966-02",
+        "male": 724,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1966-03",
+        "male": 724,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1966-04",
+        "male": 724,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1966-05",
+        "male": 725,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1966-06",
+        "male": 725,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1966-07",
+        "male": 725,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1966-08",
+        "male": 725,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1966-09",
+        "male": 726,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1966-10",
+        "male": 726,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1966-11",
+        "male": 726,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1966-12",
+        "male": 726,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1967-01",
+        "male": 727,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1967-02",
+        "male": 727,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1967-03",
+        "male": 727,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1967-04",
+        "male": 727,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1967-05",
+        "male": 728,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1967-06",
+        "male": 728,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1967-07",
+        "male": 728,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1967-08",
+        "male": 728,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1967-09",
+        "male": 729,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1967-10",
+        "male": 729,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1967-11",
+        "male": 729,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1967-12",
+        "male": 729,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1968-01",
+        "male": 730,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1968-02",
+        "male": 730,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1968-03",
+        "male": 730,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1968-04",
+        "male": 730,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1968-05",
+        "male": 731,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1968-06",
+        "male": 731,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1968-07",
+        "male": 731,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1968-08",
+        "male": 731,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1968-09",
+        "male": 732,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1968-10",
+        "male": 732,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1968-11",
+        "male": 732,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1968-12",
+        "male": 732,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1969-01",
+        "male": 733,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1969-02",
+        "male": 733,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1969-03",
+        "male": 733,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1969-04",
+        "male": 733,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1969-05",
+        "male": 734,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1969-06",
+        "male": 734,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1969-07",
+        "male": 734,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1969-08",
+        "male": 734,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1969-09",
+        "male": 735,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1969-10",
+        "male": 735,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1969-11",
+        "male": 735,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1969-12",
+        "male": 735,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1970-01",
+        "male": 736,
+        "femaleMgmt": 661,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1970-02",
+        "male": 736,
+        "femaleMgmt": 661,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1970-03",
+        "male": 736,
+        "femaleMgmt": 661,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1970-04",
+        "male": 736,
+        "femaleMgmt": 661,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1970-05",
+        "male": 737,
+        "femaleMgmt": 662,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1970-06",
+        "male": 737,
+        "femaleMgmt": 662,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1970-07",
+        "male": 737,
+        "femaleMgmt": 662,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1970-08",
+        "male": 737,
+        "femaleMgmt": 662,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1970-09",
+        "male": 738,
+        "femaleMgmt": 663,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1970-10",
+        "male": 738,
+        "femaleMgmt": 663,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1970-11",
+        "male": 738,
+        "femaleMgmt": 663,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1970-12",
+        "male": 738,
+        "femaleMgmt": 663,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1971-01",
+        "male": 739,
+        "femaleMgmt": 664,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1971-02",
+        "male": 739,
+        "femaleMgmt": 664,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1971-03",
+        "male": 739,
+        "femaleMgmt": 664,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1971-04",
+        "male": 739,
+        "femaleMgmt": 664,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1971-05",
+        "male": 740,
+        "femaleMgmt": 665,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1971-06",
+        "male": 740,
+        "femaleMgmt": 665,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1971-07",
+        "male": 740,
+        "femaleMgmt": 665,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1971-08",
+        "male": 740,
+        "femaleMgmt": 665,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1971-09",
+        "male": 741,
+        "femaleMgmt": 666,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1971-10",
+        "male": 741,
+        "femaleMgmt": 666,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1971-11",
+        "male": 741,
+        "femaleMgmt": 666,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1971-12",
+        "male": 741,
+        "femaleMgmt": 666,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1972-01",
+        "male": 742,
+        "femaleMgmt": 667,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1972-02",
+        "male": 742,
+        "femaleMgmt": 667,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1972-03",
+        "male": 742,
+        "femaleMgmt": 667,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1972-04",
+        "male": 742,
+        "femaleMgmt": 667,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1972-05",
+        "male": 743,
+        "femaleMgmt": 668,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1972-06",
+        "male": 743,
+        "femaleMgmt": 668,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1972-07",
+        "male": 743,
+        "femaleMgmt": 668,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1972-08",
+        "male": 743,
+        "femaleMgmt": 668,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1972-09",
+        "male": 744,
+        "femaleMgmt": 669,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1972-10",
+        "male": 744,
+        "femaleMgmt": 669,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1972-11",
+        "male": 744,
+        "femaleMgmt": 669,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1972-12",
+        "male": 744,
+        "femaleMgmt": 669,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1973-01",
+        "male": 745,
+        "femaleMgmt": 670,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1973-02",
+        "male": 745,
+        "femaleMgmt": 670,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1973-03",
+        "male": 745,
+        "femaleMgmt": 670,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1973-04",
+        "male": 745,
+        "femaleMgmt": 670,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1973-05",
+        "male": 746,
+        "femaleMgmt": 671,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1973-06",
+        "male": 746,
+        "femaleMgmt": 671,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1973-07",
+        "male": 746,
+        "femaleMgmt": 671,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1973-08",
+        "male": 746,
+        "femaleMgmt": 671,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1973-09",
+        "male": 747,
+        "femaleMgmt": 672,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1973-10",
+        "male": 747,
+        "femaleMgmt": 672,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1973-11",
+        "male": 747,
+        "femaleMgmt": 672,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1973-12",
+        "male": 747,
+        "femaleMgmt": 672,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1974-01",
+        "male": 748,
+        "femaleMgmt": 673,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1974-02",
+        "male": 748,
+        "femaleMgmt": 673,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1974-03",
+        "male": 748,
+        "femaleMgmt": 673,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1974-04",
+        "male": 748,
+        "femaleMgmt": 673,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1974-05",
+        "male": 749,
+        "femaleMgmt": 674,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1974-06",
+        "male": 749,
+        "femaleMgmt": 674,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1974-07",
+        "male": 749,
+        "femaleMgmt": 674,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1974-08",
+        "male": 749,
+        "femaleMgmt": 674,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1974-09",
+        "male": 750,
+        "femaleMgmt": 675,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1974-10",
+        "male": 750,
+        "femaleMgmt": 675,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1974-11",
+        "male": 750,
+        "femaleMgmt": 675,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1974-12",
+        "male": 750,
+        "femaleMgmt": 675,
+        "femaleWorker": 600
+      },
+      {
+        "birth": "1975-01",
+        "male": 751,
+        "femaleMgmt": 676,
+        "femaleWorker": 601
+      },
+      {
+        "birth": "1975-02",
+        "male": 751,
+        "femaleMgmt": 676,
+        "femaleWorker": 601
+      },
+      {
+        "birth": "1975-03",
+        "male": 751,
+        "femaleMgmt": 676,
+        "femaleWorker": 602
+      },
+      {
+        "birth": "1975-04",
+        "male": 751,
+        "femaleMgmt": 676,
+        "femaleWorker": 602
+      },
+      {
+        "birth": "1975-05",
+        "male": 752,
+        "femaleMgmt": 677,
+        "femaleWorker": 603
+      },
+      {
+        "birth": "1975-06",
+        "male": 752,
+        "femaleMgmt": 677,
+        "femaleWorker": 603
+      },
+      {
+        "birth": "1975-07",
+        "male": 752,
+        "femaleMgmt": 677,
+        "femaleWorker": 604
+      },
+      {
+        "birth": "1975-08",
+        "male": 752,
+        "femaleMgmt": 677,
+        "femaleWorker": 604
+      },
+      {
+        "birth": "1975-09",
+        "male": 753,
+        "femaleMgmt": 678,
+        "femaleWorker": 605
+      },
+      {
+        "birth": "1975-10",
+        "male": 753,
+        "femaleMgmt": 678,
+        "femaleWorker": 605
+      },
+      {
+        "birth": "1975-11",
+        "male": 753,
+        "femaleMgmt": 678,
+        "femaleWorker": 606
+      },
+      {
+        "birth": "1975-12",
+        "male": 753,
+        "femaleMgmt": 678,
+        "femaleWorker": 606
+      },
+      {
+        "birth": "1976-01",
+        "male": 754,
+        "femaleMgmt": 679,
+        "femaleWorker": 607
+      },
+      {
+        "birth": "1976-02",
+        "male": 754,
+        "femaleMgmt": 679,
+        "femaleWorker": 607
+      },
+      {
+        "birth": "1976-03",
+        "male": 754,
+        "femaleMgmt": 679,
+        "femaleWorker": 608
+      },
+      {
+        "birth": "1976-04",
+        "male": 754,
+        "femaleMgmt": 679,
+        "femaleWorker": 608
+      },
+      {
+        "birth": "1976-05",
+        "male": 755,
+        "femaleMgmt": 680,
+        "femaleWorker": 609
+      },
+      {
+        "birth": "1976-06",
+        "male": 755,
+        "femaleMgmt": 680,
+        "femaleWorker": 609
+      },
+      {
+        "birth": "1976-07",
+        "male": 755,
+        "femaleMgmt": 680,
+        "femaleWorker": 610
+      },
+      {
+        "birth": "1976-08",
+        "male": 755,
+        "femaleMgmt": 680,
+        "femaleWorker": 610
+      },
+      {
+        "birth": "1976-09",
+        "male": 756,
+        "femaleMgmt": 681,
+        "femaleWorker": 611
+      },
+      {
+        "birth": "1976-10",
+        "male": 756,
+        "femaleMgmt": 681,
+        "femaleWorker": 611
+      },
+      {
+        "birth": "1976-11",
+        "male": 756,
+        "femaleMgmt": 681,
+        "femaleWorker": 612
+      },
+      {
+        "birth": "1976-12",
+        "male": 756,
+        "femaleMgmt": 681,
+        "femaleWorker": 612
+      },
+      {
+        "birth": "1977-01",
+        "male": 756,
+        "femaleMgmt": 682,
+        "femaleWorker": 613
+      },
+      {
+        "birth": "1977-02",
+        "male": 756,
+        "femaleMgmt": 682,
+        "femaleWorker": 613
+      },
+      {
+        "birth": "1977-03",
+        "male": 756,
+        "femaleMgmt": 682,
+        "femaleWorker": 614
+      },
+      {
+        "birth": "1977-04",
+        "male": 756,
+        "femaleMgmt": 682,
+        "femaleWorker": 614
+      },
+      {
+        "birth": "1977-05",
+        "male": 756,
+        "femaleMgmt": 683,
+        "femaleWorker": 615
+      },
+      {
+        "birth": "1977-06",
+        "male": 756,
+        "femaleMgmt": 683,
+        "femaleWorker": 615
+      },
+      {
+        "birth": "1977-07",
+        "male": 756,
+        "femaleMgmt": 683,
+        "femaleWorker": 616
+      },
+      {
+        "birth": "1977-08",
+        "male": 756,
+        "femaleMgmt": 683,
+        "femaleWorker": 616
+      },
+      {
+        "birth": "1977-09",
+        "male": 756,
+        "femaleMgmt": 684,
+        "femaleWorker": 617
+      },
+      {
+        "birth": "1977-10",
+        "male": 756,
+        "femaleMgmt": 684,
+        "femaleWorker": 617
+      },
+      {
+        "birth": "1977-11",
+        "male": 756,
+        "femaleMgmt": 684,
+        "femaleWorker": 618
+      },
+      {
+        "birth": "1977-12",
+        "male": 756,
+        "femaleMgmt": 684,
+        "femaleWorker": 618
+      },
+      {
+        "birth": "1978-01",
+        "male": 756,
+        "femaleMgmt": 685,
+        "femaleWorker": 619
+      },
+      {
+        "birth": "1978-02",
+        "male": 756,
+        "femaleMgmt": 685,
+        "femaleWorker": 619
+      },
+      {
+        "birth": "1978-03",
+        "male": 756,
+        "femaleMgmt": 685,
+        "femaleWorker": 620
+      },
+      {
+        "birth": "1978-04",
+        "male": 756,
+        "femaleMgmt": 685,
+        "femaleWorker": 620
+      },
+      {
+        "birth": "1978-05",
+        "male": 756,
+        "femaleMgmt": 686,
+        "femaleWorker": 621
+      },
+      {
+        "birth": "1978-06",
+        "male": 756,
+        "femaleMgmt": 686,
+        "femaleWorker": 621
+      },
+      {
+        "birth": "1978-07",
+        "male": 756,
+        "femaleMgmt": 686,
+        "femaleWorker": 622
+      },
+      {
+        "birth": "1978-08",
+        "male": 756,
+        "femaleMgmt": 686,
+        "femaleWorker": 622
+      },
+      {
+        "birth": "1978-09",
+        "male": 756,
+        "femaleMgmt": 687,
+        "femaleWorker": 623
+      },
+      {
+        "birth": "1978-10",
+        "male": 756,
+        "femaleMgmt": 687,
+        "femaleWorker": 623
+      },
+      {
+        "birth": "1978-11",
+        "male": 756,
+        "femaleMgmt": 687,
+        "femaleWorker": 624
+      },
+      {
+        "birth": "1978-12",
+        "male": 756,
+        "femaleMgmt": 687,
+        "femaleWorker": 624
+      },
+      {
+        "birth": "1979-01",
+        "male": 756,
+        "femaleMgmt": 688,
+        "femaleWorker": 625
+      },
+      {
+        "birth": "1979-02",
+        "male": 756,
+        "femaleMgmt": 688,
+        "femaleWorker": 625
+      },
+      {
+        "birth": "1979-03",
+        "male": 756,
+        "femaleMgmt": 688,
+        "femaleWorker": 626
+      },
+      {
+        "birth": "1979-04",
+        "male": 756,
+        "femaleMgmt": 688,
+        "femaleWorker": 626
+      },
+      {
+        "birth": "1979-05",
+        "male": 756,
+        "femaleMgmt": 689,
+        "femaleWorker": 627
+      },
+      {
+        "birth": "1979-06",
+        "male": 756,
+        "femaleMgmt": 689,
+        "femaleWorker": 627
+      },
+      {
+        "birth": "1979-07",
+        "male": 756,
+        "femaleMgmt": 689,
+        "femaleWorker": 628
+      },
+      {
+        "birth": "1979-08",
+        "male": 756,
+        "femaleMgmt": 689,
+        "femaleWorker": 628
+      },
+      {
+        "birth": "1979-09",
+        "male": 756,
+        "femaleMgmt": 690,
+        "femaleWorker": 629
+      },
+      {
+        "birth": "1979-10",
+        "male": 756,
+        "femaleMgmt": 690,
+        "femaleWorker": 629
+      },
+      {
+        "birth": "1979-11",
+        "male": 756,
+        "femaleMgmt": 690,
+        "femaleWorker": 630
+      },
+      {
+        "birth": "1979-12",
+        "male": 756,
+        "femaleMgmt": 690,
+        "femaleWorker": 630
+      },
+      {
+        "birth": "1980-01",
+        "male": 756,
+        "femaleMgmt": 691,
+        "femaleWorker": 631
+      },
+      {
+        "birth": "1980-02",
+        "male": 756,
+        "femaleMgmt": 691,
+        "femaleWorker": 631
+      },
+      {
+        "birth": "1980-03",
+        "male": 756,
+        "femaleMgmt": 691,
+        "femaleWorker": 632
+      },
+      {
+        "birth": "1980-04",
+        "male": 756,
+        "femaleMgmt": 691,
+        "femaleWorker": 632
+      },
+      {
+        "birth": "1980-05",
+        "male": 756,
+        "femaleMgmt": 692,
+        "femaleWorker": 633
+      },
+      {
+        "birth": "1980-06",
+        "male": 756,
+        "femaleMgmt": 692,
+        "femaleWorker": 633
+      },
+      {
+        "birth": "1980-07",
+        "male": 756,
+        "femaleMgmt": 692,
+        "femaleWorker": 634
+      },
+      {
+        "birth": "1980-08",
+        "male": 756,
+        "femaleMgmt": 692,
+        "femaleWorker": 634
+      },
+      {
+        "birth": "1980-09",
+        "male": 756,
+        "femaleMgmt": 693,
+        "femaleWorker": 635
+      },
+      {
+        "birth": "1980-10",
+        "male": 756,
+        "femaleMgmt": 693,
+        "femaleWorker": 635
+      },
+      {
+        "birth": "1980-11",
+        "male": 756,
+        "femaleMgmt": 693,
+        "femaleWorker": 636
+      },
+      {
+        "birth": "1980-12",
+        "male": 756,
+        "femaleMgmt": 693,
+        "femaleWorker": 636
+      },
+      {
+        "birth": "1981-01",
+        "male": 756,
+        "femaleMgmt": 694,
+        "femaleWorker": 637
+      },
+      {
+        "birth": "1981-02",
+        "male": 756,
+        "femaleMgmt": 694,
+        "femaleWorker": 637
+      },
+      {
+        "birth": "1981-03",
+        "male": 756,
+        "femaleMgmt": 694,
+        "femaleWorker": 638
+      },
+      {
+        "birth": "1981-04",
+        "male": 756,
+        "femaleMgmt": 694,
+        "femaleWorker": 638
+      },
+      {
+        "birth": "1981-05",
+        "male": 756,
+        "femaleMgmt": 695,
+        "femaleWorker": 639
+      },
+      {
+        "birth": "1981-06",
+        "male": 756,
+        "femaleMgmt": 695,
+        "femaleWorker": 639
+      },
+      {
+        "birth": "1981-07",
+        "male": 756,
+        "femaleMgmt": 695,
+        "femaleWorker": 640
+      },
+      {
+        "birth": "1981-08",
+        "male": 756,
+        "femaleMgmt": 695,
+        "femaleWorker": 640
+      },
+      {
+        "birth": "1981-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 641
+      },
+      {
+        "birth": "1981-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 641
+      },
+      {
+        "birth": "1981-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 642
+      },
+      {
+        "birth": "1981-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 642
+      },
+      {
+        "birth": "1982-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 643
+      },
+      {
+        "birth": "1982-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 643
+      },
+      {
+        "birth": "1982-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 644
+      },
+      {
+        "birth": "1982-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 644
+      },
+      {
+        "birth": "1982-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 645
+      },
+      {
+        "birth": "1982-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 645
+      },
+      {
+        "birth": "1982-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 646
+      },
+      {
+        "birth": "1982-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 646
+      },
+      {
+        "birth": "1982-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 647
+      },
+      {
+        "birth": "1982-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 647
+      },
+      {
+        "birth": "1982-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 648
+      },
+      {
+        "birth": "1982-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 648
+      },
+      {
+        "birth": "1983-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 649
+      },
+      {
+        "birth": "1983-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 649
+      },
+      {
+        "birth": "1983-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 650
+      },
+      {
+        "birth": "1983-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 650
+      },
+      {
+        "birth": "1983-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 651
+      },
+      {
+        "birth": "1983-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 651
+      },
+      {
+        "birth": "1983-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 652
+      },
+      {
+        "birth": "1983-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 652
+      },
+      {
+        "birth": "1983-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 653
+      },
+      {
+        "birth": "1983-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 653
+      },
+      {
+        "birth": "1983-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 654
+      },
+      {
+        "birth": "1983-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 654
+      },
+      {
+        "birth": "1984-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 655
+      },
+      {
+        "birth": "1984-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 655
+      },
+      {
+        "birth": "1984-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 656
+      },
+      {
+        "birth": "1984-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 656
+      },
+      {
+        "birth": "1984-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 657
+      },
+      {
+        "birth": "1984-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 657
+      },
+      {
+        "birth": "1984-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 658
+      },
+      {
+        "birth": "1984-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 658
+      },
+      {
+        "birth": "1984-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 659
+      },
+      {
+        "birth": "1984-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 659
+      },
+      {
+        "birth": "1984-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1984-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1985-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1985-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1985-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1985-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1985-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1985-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1985-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1985-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1985-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1985-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1985-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1985-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1986-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1986-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1986-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1986-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1986-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1986-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1986-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1986-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1986-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1986-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1986-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1986-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1987-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1987-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1987-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1987-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1987-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1987-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1987-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1987-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1987-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1987-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1987-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1987-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1988-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1988-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1988-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1988-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1988-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1988-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1988-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1988-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1988-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1988-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1988-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1988-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1989-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1989-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1989-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1989-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1989-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1989-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1989-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1989-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1989-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1989-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1989-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1989-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1990-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1990-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1990-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1990-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1990-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1990-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1990-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1990-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1990-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1990-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1990-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1990-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1991-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1991-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1991-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1991-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1991-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1991-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1991-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1991-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1991-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1991-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1991-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1991-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1992-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1992-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1992-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1992-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1992-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1992-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1992-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1992-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1992-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1992-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1992-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1992-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1993-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1993-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1993-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1993-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1993-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1993-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1993-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1993-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1993-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1993-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1993-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1993-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1994-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1994-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1994-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1994-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1994-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1994-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1994-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1994-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1994-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1994-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1994-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1994-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1995-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1995-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1995-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1995-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1995-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1995-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1995-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1995-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1995-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1995-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1995-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1995-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1996-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1996-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1996-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1996-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1996-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1996-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1996-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1996-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1996-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1996-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1996-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1996-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1997-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1997-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1997-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1997-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1997-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1997-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1997-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1997-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1997-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1997-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1997-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1997-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1998-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1998-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1998-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1998-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1998-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1998-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1998-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1998-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1998-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1998-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1998-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1998-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1999-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1999-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1999-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1999-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1999-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1999-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1999-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1999-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1999-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1999-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1999-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "1999-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2000-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2000-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2000-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2000-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2000-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2000-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2000-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2000-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2000-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2000-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2000-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2000-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2001-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2001-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2001-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2001-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2001-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2001-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2001-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2001-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2001-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2001-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2001-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2001-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2002-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2002-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2002-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2002-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2002-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2002-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2002-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2002-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2002-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2002-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2002-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2002-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2003-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2003-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2003-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2003-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2003-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2003-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2003-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2003-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2003-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2003-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2003-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2003-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2004-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2004-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2004-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2004-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2004-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2004-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2004-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2004-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2004-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2004-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2004-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2004-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2005-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2005-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2005-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2005-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2005-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2005-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2005-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2005-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2005-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2005-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2005-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2005-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2006-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2006-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2006-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2006-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2006-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2006-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2006-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2006-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2006-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2006-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2006-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2006-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2007-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2007-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2007-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2007-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2007-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2007-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2007-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2007-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2007-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2007-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2007-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2007-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2008-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2008-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2008-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2008-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2008-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2008-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2008-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2008-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2008-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2008-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2008-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2008-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2009-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2009-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2009-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2009-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2009-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2009-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2009-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2009-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2009-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2009-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2009-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2009-12",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2010-01",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2010-02",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2010-03",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2010-04",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2010-05",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2010-06",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2010-07",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2010-08",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2010-09",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2010-10",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      },
+      {
+        "birth": "2010-11",
+        "male": 756,
+        "femaleMgmt": 696,
+        "femaleWorker": 660
+      }
+    ],
+    "flexibility": {
+      "early_max_months": 36,
+      "late_max_months": 36,
+      "early_floor_age_months": {
+        "male": 720,
+        "femaleMgmt": 660,
+        "femaleWorker": 600
+      },
+      "note": "弹性提前最长 3 年且不得低于原法定退休年龄（男 60、女 55、女 50）；弹性延后最长 3 年，需与单位协商一致。办理弹性提前须同时满足最低缴费年限要求。"
+    }
+  },
+  "payout_months": {
+    "effective_from": "2006-01-01",
+    "age_months_from": 480,
+    "age_months_to": 840,
+    "table": {
+      "40": 233,
+      "41": 230,
+      "42": 226,
+      "43": 223,
+      "44": 220,
+      "45": 216,
+      "46": 212,
+      "47": 208,
+      "48": 204,
+      "49": 199,
+      "50": 195,
+      "51": 190,
+      "52": 185,
+      "53": 180,
+      "54": 175,
+      "55": 170,
+      "56": 164,
+      "57": 158,
+      "58": 152,
+      "59": 145,
+      "60": 139,
+      "61": 132,
+      "62": 125,
+      "63": 117,
+      "64": 109,
+      "65": 101,
+      "66": 93,
+      "67": 84,
+      "68": 75,
+      "69": 65,
+      "70": 56
+    },
+    "interpolation": "linear",
+    "clamp_below_40": 233,
+    "clamp_above_70": 56,
+    "note": "国家统一表（国发〔2005〕38 号 附表）。非整岁按相邻两档线性插值，结果保留 1 位小数；不满 40 周岁按 40 周岁标准，超过 70 周岁按 70 周岁标准（《江苏省企业职工基本养老保险实施办法》第二十三条同此口径）。实战校验：60.33 岁 → 139 −(139−132)×0.33 = 136.7，与经办核定表一致。注：中国政府网 2015 年转发件 47 岁一档印为 207，国发〔2005〕38 号原文与各省级文件均为 208，本项目取 208；因最低退休年龄为 50 岁，该档不影响计算。"
+  },
+  "resident": {
+    "payout_months": 139,
+    "note": "城乡居民养老保险个人账户养老金统一除以 139，不随退休年龄变化。"
+  },
+  "min_contrib_years": {
+    "rule_note": "第二条规定：从 2030 年 1 月 1 日起，用 10 年时间将最低缴费年限由 15 年逐步提高至 20 年，每年提高 6 个月。2025—2029 年退休仍为 15 年。",
+    "table": [
+      {
+        "year": 2025,
+        "years": 15,
+        "months": 180
+      },
+      {
+        "year": 2026,
+        "years": 15,
+        "months": 180
+      },
+      {
+        "year": 2027,
+        "years": 15,
+        "months": 180
+      },
+      {
+        "year": 2028,
+        "years": 15,
+        "months": 180
+      },
+      {
+        "year": 2029,
+        "years": 15,
+        "months": 180
+      },
+      {
+        "year": 2030,
+        "years": 15.5,
+        "months": 186
+      },
+      {
+        "year": 2031,
+        "years": 16,
+        "months": 192
+      },
+      {
+        "year": 2032,
+        "years": 16.5,
+        "months": 198
+      },
+      {
+        "year": 2033,
+        "years": 17,
+        "months": 204
+      },
+      {
+        "year": 2034,
+        "years": 17.5,
+        "months": 210
+      },
+      {
+        "year": 2035,
+        "years": 18,
+        "months": 216
+      },
+      {
+        "year": 2036,
+        "years": 18.5,
+        "months": 222
+      },
+      {
+        "year": 2037,
+        "years": 19,
+        "months": 228
+      },
+      {
+        "year": 2038,
+        "years": 19.5,
+        "months": 234
+      },
+      {
+        "year": 2039,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2040,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2041,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2042,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2043,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2044,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2045,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2046,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2047,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2048,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2049,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2050,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2051,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2052,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2053,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2054,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2055,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2056,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2057,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2058,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2059,
+        "years": 20,
+        "months": 240
+      },
+      {
+        "year": 2060,
+        "years": 20,
+        "months": 240
+      }
+    ]
+  },
+  "target_user": {
+    "birth_ym_min": "1980-01",
+    "first_insured_ym_min": "1996-01",
+    "reason": "两条同时满足即可确认不存在视同缴费年限，过渡性养老金为 0。1980-01 出生者在 1996-01-01 时未满 16 周岁，不可能合法参保，故与「1996 年后首次参保」互为冗余校验。"
+  },
+  "sources": [
+    {
+      "name": "《全国人民代表大会常务委员会关于实施渐进式延迟法定退休年龄的决定》及《国务院关于渐进式延迟法定退休年龄的办法》",
+      "url": "https://www.gov.cn/yaowen/liebiao/202409/content_6974294.htm",
+      "published_at": "2024-09-13",
+      "used_for": "退休年龄规则、最低缴费年限、弹性退休"
+    },
+    {
+      "name": "全国人大常委会公报 2024 年第五号 附件 1—3（延迟法定退休年龄对照表）",
+      "url": "https://www.gov.cn/zhengce/202409/content_6974483.htm",
+      "published_at": "2024-09-13",
+      "used_for": "锚点校验"
+    },
+    {
+      "name": "《国务院关于机关事业单位工作人员养老保险制度改革的决定》附件：个人账户养老金计发月数表（国发〔2005〕38 号 附表）",
+      "url": "https://www.gov.cn/zhengce/content/2015-01/14/content_9394.htm",
+      "published_at": "2015-01-14",
+      "used_for": "计发月数表"
+    },
+    {
+      "name": "《江苏省企业职工基本养老保险实施办法》（苏人社规〔2024〕1 号）",
+      "url": "https://jshrss.jiangsu.gov.cn/attach/0/1415eee29aa14edb9e19586bb5fbc45c.pdf",
+      "published_at": "2024",
+      "used_for": "计发基数定义与适用年度、计发月数边界口径"
+    }
+  ]
+}

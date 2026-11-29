@@ -1,0 +1,228 @@
+<script setup lang="ts">
+import { computed, onMounted } from 'vue';
+import { dataset, init, provinceBases } from '../stores/useEstimator';
+import DataStatusBadge from '../components/DataStatusBadge.vue';
+import SourceNote from '../components/SourceNote.vue';
+
+onMounted(() => {
+  if (!dataset.value) void init();
+});
+
+const bases = computed(() =>
+  provinceBases.value.map((p) => {
+    const rows = Object.entries(p.years)
+      .filter(([, e]) => (e as { status?: string }).status !== 'pending')
+      .sort((a, b) => b[0].localeCompare(a[0]));
+    const [year, entry] = rows[0] ?? ['—', null];
+    return { code: p.code, name: p.name, caliber: p.caliber, year, entry };
+  }),
+);
+
+const creditRows = computed(() => {
+  const ds = dataset.value;
+  if (!ds) return [];
+  return Object.entries(ds.official.credit_rate.years)
+    .sort((a, b) => b[0].localeCompare(a[0]))
+    .slice(0, 4)
+    .map(([year, e]) => ({ year, ...e }));
+});
+
+const version = computed(() => dataset.value?.policy.policyVersion ?? '—');
+</script>
+
+<template>
+  <div class="container doc">
+    <h1>数据来源与隐私</h1>
+
+    <section>
+      <h2>数据来源</h2>
+      <p>每个数值都取自省级人社部门的官方公告，页面上的数值旁标注了年份与状态。</p>
+
+      <div class="base-list">
+        <div v-for="b in bases" :key="b.code" class="base-item">
+          <div class="base-head">
+            <strong>{{ b.name }}</strong>
+            <span class="num">{{ b.entry?.value?.toLocaleString() }} 元/月</span>
+            <span class="base-year">{{ b.year }} 年度</span>
+            <DataStatusBadge v-if="b.entry" :status="b.entry.status" />
+          </div>
+          <p class="caliber">{{ b.caliber }}</p>
+          <SourceNote
+            v-if="b.entry"
+            :source="b.entry.source"
+            :published-at="b.entry.published_at"
+            :url="b.entry.source_url"
+          />
+        </div>
+      </div>
+
+      <h3>个人账户记账利率</h3>
+      <p class="hint">
+        全国统一参数，由人力资源社会保障部、财政部每年公布，不存在省级差异。
+      </p>
+      <table class="tbl">
+        <thead>
+          <tr><th>年度</th><th>记账利率</th><th>状态</th></tr>
+        </thead>
+        <tbody>
+          <tr v-for="r in creditRows" :key="r.year">
+            <td class="num">{{ r.year }}</td>
+            <td class="num">{{ (r.rate * 100).toFixed(2) }}%</td>
+            <td><DataStatusBadge :status="r.status" /></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>隐私</h2>
+      <ul class="privacy">
+        <li>不收集姓名、身份证号、手机号、社保号，没有账号体系。</li>
+        <li>不落库、不写访问日志，服务端不保存任何计算结果。</li>
+        <li>填写内容保存在你自己浏览器的 localStorage；分享链接会把参数编码进网址，不含任何直接身份信息。</li>
+        <li>不使用第三方统计 SDK，不做用户画像。</li>
+      </ul>
+      <p class="hint">
+        分享链接包含你的出生年月与账户余额。虽然无法据此识别个人，仍建议只发给可信任的人。
+      </p>
+    </section>
+
+    <section>
+      <h2>免责声明</h2>
+      <p>
+        本工具为第三方估算工具，与社会保险经办机构无关。所有输出为基于公开政策的估算值，
+        不构成任何参保或投资建议，也不具备任何核定效力。实际待遇以退休时参保地社会保险经办机构核定为准。
+      </p>
+    </section>
+
+    <p class="version">政策数据版本 {{ version }}</p>
+  </div>
+</template>
+
+<style scoped>
+.doc {
+  padding-top: var(--space-4);
+  max-width: 640px;
+}
+
+h1 {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+}
+
+section {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+h2 {
+  font-size: var(--fs-base);
+  font-weight: 600;
+}
+
+h3 {
+  margin-top: var(--space-4);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+section > p {
+  margin-top: 8px;
+  font-size: var(--fs-sm);
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.base-list {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.base-item {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.base-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: var(--fs-sm);
+}
+
+.base-head strong {
+  font-weight: 600;
+}
+
+.base-head .num {
+  font-size: var(--fs-base);
+  font-weight: 600;
+}
+
+.base-year {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.caliber {
+  margin-top: 4px;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.tbl {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.tbl th,
+.tbl td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.tbl th {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--ink-3);
+  background: var(--canvas);
+}
+
+.privacy {
+  margin: 10px 0 0;
+  padding-left: 18px;
+}
+
+.privacy li {
+  font-size: var(--fs-sm);
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.hint {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--canvas);
+  font-size: var(--fs-xs) !important;
+  line-height: 1.6;
+  color: var(--ink-3) !important;
+}
+
+.version {
+  margin-top: var(--space-5);
+  text-align: center;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+</style>

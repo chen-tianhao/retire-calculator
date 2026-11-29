@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-node/
+.shots/
+.npm-cache/
+wrangler.toml.bak
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.local

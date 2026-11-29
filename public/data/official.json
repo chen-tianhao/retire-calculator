@@ -1,0 +1,424 @@
+{
+  "schema_version": "1.0",
+  "policy_version": "2026.11.1",
+  "updated_at": "2026-11-29",
+  "notes": [
+    "本文件为 C 层官方年度数据。所有 status=published 且 confidence=high 的条目必须提供 source_url。",
+    "status: published=正式公布值 / provisional=预发或代理值 / projected=推算值 / pending=未取得",
+    "尚未取得官方原文的条目一律置 pending 或 provisional，禁止用估算值填充。",
+    "计发基数为省级统一值，25 市共用；居保基础养老金为市级差异值，需逐市录入。"
+  ],
+  "pension_base": {
+    "basis": "province",
+    "caliber_note": "计发基数适用期为当年 1 月 1 日至 12 月 31 日（非社保缴费年度的 7 月—次年 6 月），由省级人社部门会同财政部门公布。",
+    "JS": {
+      "name": "江苏",
+      "caliber": "独立公布，与全口径社平分离",
+      "caliber_detail": "2025 年度：计发基数 8917 元，而缴费基数上限 24762÷3 = 8254 元（全口径社平）。二者不是同一个数，禁止互相替代。",
+      "years": {
+        "2024": {
+          "value": 8785,
+          "status": "published",
+          "confidence": "medium",
+          "source": "江苏省人力资源和社会保障厅 2024 年度基本养老金计发基数",
+          "source_url": null,
+          "published_at": "2024-11",
+          "note": "数值由 2025 年度公告中的同比增速（+1.5%）反推并与多份 2024 年核定表交叉确认，专文原文链接待补。"
+        },
+        "2025": {
+          "value": 8917,
+          "status": "published",
+          "confidence": "high",
+          "source": "江苏省人力资源和社会保障厅 2025 年度基本养老金计发基数",
+          "source_url": "https://jshrss.jiangsu.gov.cn/art/2025/9/18/art_77277_11643402.html",
+          "published_at": "2025-09-18",
+          "note": "全省统一，苏南苏北、企业机关事业同一基数。数值经省厅文件、地市年鉴与多份养老金核定表三方交叉确认；该文件正文仅列缴费基数上下限，计发基数以省厅公布口径为准，原文链接待补充专文后替换。"
+        },
+        "2026": {
+          "value": 8917,
+          "status": "provisional",
+          "confidence": "medium",
+          "source": "江苏省人力资源和社会保障厅（2026 年度计发基数未单独发文）",
+          "source_url": "https://jshrss.jiangsu.gov.cn/art/2026/10/8/art_77277_11838872.html",
+          "published_at": "2026-09-28",
+          "note": "苏人社发〔2026〕30 号仅规定缴费工资基数上下限（25127/5025），未含计发基数。截至 2026-11-29 省厅未单独公布 2026 年度计发基数，经办口径沿用 2025 年值 8917 元预发，正式值公布后须重算并更新本条。"
+        }
+      }
+    },
+    "ZJ": {
+      "name": "浙江",
+      "caliber": "等于上年度全口径加权平均工资",
+      "caliber_detail": "浙人社发〔2025〕52 号：以 2024 年度非私营与私营单位就业人员加权平均工资 101194 元（8433 元/月）为依据计算 2025 年社会保险相关待遇。即计发基数与全口径社平同源同值。",
+      "years": {
+        "2024": {
+          "value": 8310,
+          "status": "published",
+          "confidence": "high",
+          "source": "浙江省 2023 年度全口径加权平均工资（用作 2024 年度计发基数）",
+          "source_url": "https://rlsbt.zj.gov.cn/art/2025/9/18/art_1229101513_2569494.html",
+          "published_at": "2024-09",
+          "note": "2024 年度计发基数 8310 元由同源文件中的「2023 年度加权平均工资 8310 元」确认，同比 +1.48%。"
+        },
+        "2025": {
+          "value": 8433,
+          "status": "published",
+          "confidence": "high",
+          "source": "浙江省人力资源和社会保障厅等 5 部门《关于公布 2025 年社会保险有关基数的通知》（浙人社发〔2025〕52 号）",
+          "source_url": "https://rlsbt.zj.gov.cn/art/2025/9/18/art_1229101513_2569494.html",
+          "published_at": "2025-09-17",
+          "note": "101194 ÷ 12 = 8432.83，公布取整 8433。"
+        }
+      }
+    },
+    "SH": {
+      "name": "上海",
+      "caliber": "等于上年度全口径城镇单位就业人员月平均工资",
+      "caliber_detail": "上海计发基数已与全口径社平并轨：确定上年度平均工资即确定下年度计发基数。注意上海社保缴费年度为 7 月—次年 6 月，但计发基数适用期为自然年度，二者不可混淆。",
+      "years": {
+        "2024": {
+          "value": 12307,
+          "status": "published",
+          "confidence": "high",
+          "source": "上海市人力资源和社会保障局 2023 年度全口径城镇单位就业人员月平均工资",
+          "source_url": "https://rsj.sh.gov.cn/tgsgg_17341/20250918/t0035_1435637.html",
+          "published_at": "2024-09",
+          "note": "2024 年度计发基数 12307 元由 2025 年公告中的同比关系确认。"
+        },
+        "2025": {
+          "value": 12434,
+          "status": "published",
+          "confidence": "high",
+          "source": "上海市人力资源和社会保障局《本市调整 2025 年度社保缴费基数上下限》",
+          "source_url": "https://rsj.sh.gov.cn/tgsgg_17341/20250918/t0035_1435637.html",
+          "published_at": "2025-09-18",
+          "note": "原文：本市 2024 年度全口径城镇单位就业人员平均工资为 12434 元/月。同比 +1.03%。"
+        },
+        "2026": {
+          "value": 12577,
+          "status": "provisional",
+          "confidence": "medium",
+          "source": "上海市人力资源和社会保障局 2025 年度全口径城镇单位就业人员月平均工资",
+          "source_url": null,
+          "published_at": "2026-09",
+          "note": "12577 元为 2025 年度全口径社平，按并轨规则即 2026 年度计发基数。市人社局 2026 年度缴费基数公告原文链接待补，补齐后转 published。"
+        }
+      }
+    }
+  },
+  "credit_rate": {
+    "basis": "national",
+    "note": "职工基本养老保险个人账户记账利率由人力资源社会保障部、财政部每年统一公布，机关事业单位与企业职工统一，全国一致（《统一和规范职工养老保险个人账户记账利率办法》人社部发〔2017〕31 号）。不存在省级差异，v1.1 设计中「按省存储」的判断已废止。",
+    "years": {
+      "2019": {
+        "rate": 0.0761,
+        "status": "published",
+        "confidence": "high",
+        "source": "江苏省人社厅、财政厅《关于公布 2019 年职工基本养老保险个人账户记账利率等参数的通知》（苏人社发〔2019〕162 号）",
+        "source_url": "https://jshrss.jiangsu.gov.cn/art/2019/8/8/art_77263_10700115.html",
+        "published_at": "2019-08-08",
+        "note": ""
+      },
+      "2020": {
+        "rate": 0.0604,
+        "status": "published",
+        "confidence": "medium",
+        "source": "人社部办公厅、财政部办公厅年度参数通知（地方转发）",
+        "source_url": null,
+        "published_at": "2021-06",
+        "note": ""
+      },
+      "2021": {
+        "rate": 0.0669,
+        "status": "published",
+        "confidence": "medium",
+        "source": "人社部办公厅、财政部办公厅年度参数通知（地方转发）",
+        "source_url": null,
+        "published_at": "2022-06",
+        "note": "注意与城乡居民养老保险记账利率 2.75% 区分，勿混用。"
+      },
+      "2022": {
+        "rate": 0.0612,
+        "status": "published",
+        "confidence": "medium",
+        "source": "人社部办公厅、财政部办公厅年度参数通知（地方转发）",
+        "source_url": null,
+        "published_at": "2023-06",
+        "note": "多源一致，未取得当年度原文链接，仅用于趋势与均值计算。"
+      },
+      "2023": {
+        "rate": 0.0397,
+        "status": "published",
+        "confidence": "high",
+        "source": "肇庆市 2023 年社会保险信息披露通告",
+        "source_url": "https://www.zhaoqing.gov.cn/zqrsj/gkmlpt/content/2/2975/mpost_2975660.html",
+        "published_at": "2024-04",
+        "note": ""
+      },
+      "2024": {
+        "rate": 0.0262,
+        "status": "published",
+        "confidence": "high",
+        "source": "金昌市 2024 年度社会保险信息披露公告",
+        "source_url": "https://www.jcs.gov.cn/zfxxgk/fdzdgknr/zdmsxx/shbz/shbxpl/art/2025/art_ff7a548d054b480889f822c4f7c882c6.html",
+        "published_at": "2025-03",
+        "note": "地方政府依人社部参数披露，数值确定。"
+      },
+      "2025": {
+        "rate": 0.015,
+        "status": "provisional",
+        "confidence": "low",
+        "source": "网络汇总图表（单一来源）",
+        "source_url": null,
+        "published_at": null,
+        "note": "仅单一来源显示 2025 年度为 1.50%，未取得人社部原文，不得用于对外披露。上线前必须核对原文，否则该年不参与增速计算。"
+      }
+    }
+  },
+  "resident_base": {
+    "basis": "city",
+    "note": "城乡居民基本养老保险基础养老金月标准，由地方财政确定。省定最低标准 + 市县上浮，故取区间。全部条目待逐市核验，未核验前不得用于居保路线估算。",
+    "provincial_minimum": {
+      "JS": {
+        "value": null,
+        "status": "pending",
+        "source": "江苏省人社厅、财政厅《关于提高全省城乡居民基本养老保险基础养老金最低标准的通知》",
+        "source_url": "https://jshrss.jiangsu.gov.cn/art/2024/10/31/art_77277_11408004.html",
+        "published_at": "2024-10-31",
+        "note": "省定最低标准原文链接已定位，数值待录入。"
+      }
+    },
+    "cities": {
+      "310000": {
+        "name": "上海市",
+        "years": {}
+      },
+      "320100": {
+        "name": "南京",
+        "years": {}
+      },
+      "320200": {
+        "name": "无锡",
+        "years": {}
+      },
+      "320300": {
+        "name": "徐州",
+        "years": {}
+      },
+      "320400": {
+        "name": "常州",
+        "years": {}
+      },
+      "320500": {
+        "name": "苏州",
+        "years": {}
+      },
+      "320600": {
+        "name": "南通",
+        "years": {}
+      },
+      "320700": {
+        "name": "连云港",
+        "years": {}
+      },
+      "320800": {
+        "name": "淮安",
+        "years": {}
+      },
+      "320900": {
+        "name": "盐城",
+        "years": {}
+      },
+      "321000": {
+        "name": "扬州",
+        "years": {}
+      },
+      "321100": {
+        "name": "镇江",
+        "years": {}
+      },
+      "321200": {
+        "name": "泰州",
+        "years": {}
+      },
+      "321300": {
+        "name": "宿迁",
+        "years": {}
+      },
+      "330100": {
+        "name": "杭州",
+        "years": {}
+      },
+      "330200": {
+        "name": "宁波",
+        "years": {}
+      },
+      "330300": {
+        "name": "温州",
+        "years": {}
+      },
+      "330400": {
+        "name": "嘉兴",
+        "years": {}
+      },
+      "330500": {
+        "name": "湖州",
+        "years": {}
+      },
+      "330600": {
+        "name": "绍兴",
+        "years": {}
+      },
+      "330700": {
+        "name": "金华",
+        "years": {}
+      },
+      "330800": {
+        "name": "衢州",
+        "years": {}
+      },
+      "330900": {
+        "name": "舟山",
+        "years": {}
+      },
+      "331000": {
+        "name": "台州",
+        "years": {}
+      },
+      "331100": {
+        "name": "丽水",
+        "years": {}
+      }
+    }
+  },
+  "resident_increment": {
+    "basis": "city",
+    "note": "居保缴费年限增发系数（元/年），规则由省级定框架、市级执行，极不统一。未查到明确规则的城市置 pending，结果页隐藏增发项并提示。",
+    "cities": {
+      "310000": {
+        "name": "上海市",
+        "rule": null,
+        "status": "pending"
+      },
+      "320100": {
+        "name": "南京",
+        "rule": null,
+        "status": "pending"
+      },
+      "320200": {
+        "name": "无锡",
+        "rule": null,
+        "status": "pending"
+      },
+      "320300": {
+        "name": "徐州",
+        "rule": null,
+        "status": "pending"
+      },
+      "320400": {
+        "name": "常州",
+        "rule": null,
+        "status": "pending"
+      },
+      "320500": {
+        "name": "苏州",
+        "rule": null,
+        "status": "pending"
+      },
+      "320600": {
+        "name": "南通",
+        "rule": null,
+        "status": "pending"
+      },
+      "320700": {
+        "name": "连云港",
+        "rule": null,
+        "status": "pending"
+      },
+      "320800": {
+        "name": "淮安",
+        "rule": null,
+        "status": "pending"
+      },
+      "320900": {
+        "name": "盐城",
+        "rule": null,
+        "status": "pending"
+      },
+      "321000": {
+        "name": "扬州",
+        "rule": null,
+        "status": "pending"
+      },
+      "321100": {
+        "name": "镇江",
+        "rule": null,
+        "status": "pending"
+      },
+      "321200": {
+        "name": "泰州",
+        "rule": null,
+        "status": "pending"
+      },
+      "321300": {
+        "name": "宿迁",
+        "rule": null,
+        "status": "pending"
+      },
+      "330100": {
+        "name": "杭州",
+        "rule": null,
+        "status": "pending"
+      },
+      "330200": {
+        "name": "宁波",
+        "rule": null,
+        "status": "pending"
+      },
+      "330300": {
+        "name": "温州",
+        "rule": null,
+        "status": "pending"
+      },
+      "330400": {
+        "name": "嘉兴",
+        "rule": null,
+        "status": "pending"
+      },
+      "330500": {
+        "name": "湖州",
+        "rule": null,
+        "status": "pending"
+      },
+      "330600": {
+        "name": "绍兴",
+        "rule": null,
+        "status": "pending"
+      },
+      "330700": {
+        "name": "金华",
+        "rule": null,
+        "status": "pending"
+      },
+      "330800": {
+        "name": "衢州",
+        "rule": null,
+        "status": "pending"
+      },
+      "330900": {
+        "name": "舟山",
+        "rule": null,
+        "status": "pending"
+      },
+      "331000": {
+        "name": "台州",
+        "rule": null,
+        "status": "pending"
+      },
+      "331100": {
+        "name": "丽水",
+        "rule": null,
+        "status": "pending"
+      }
+    }
+  }
+}

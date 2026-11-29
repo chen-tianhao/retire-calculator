@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "policy_version": "2026.11.1",
+  "provinces": [
+    {
+      "code": "SH",
+      "name": "上海",
+      "administrative_code": "310000",
+      "note": "全市统一口径，不区分区级差异",
+      "cities": [
+        { "code": "310000", "name": "上海市" }
+      ]
+    },
+    {
+      "code": "JS",
+      "name": "江苏",
+      "administrative_code": "320000",
+      "cities": [
+        { "code": "320100", "name": "南京" },
+        { "code": "320200", "name": "无锡" },
+        { "code": "320300", "name": "徐州" },
+        { "code": "320400", "name": "常州" },
+        { "code": "320500", "name": "苏州" },
+        { "code": "320600", "name": "南通" },
+        { "code": "320700", "name": "连云港" },
+        { "code": "320800", "name": "淮安" },
+        { "code": "320900", "name": "盐城" },
+        { "code": "321000", "name": "扬州" },
+        { "code": "321100", "name": "镇江" },
+        { "code": "321200", "name": "泰州" },
+        { "code": "321300", "name": "宿迁" }
+      ]
+    },
+    {
+      "code": "ZJ",
+      "name": "浙江",
+      "administrative_code": "330000",
+      "cities": [
+        { "code": "330100", "name": "杭州" },
+        { "code": "330200", "name": "宁波" },
+        { "code": "330300", "name": "温州" },
+        { "code": "330400", "name": "嘉兴" },
+        { "code": "330500", "name": "湖州" },
+        { "code": "330600", "name": "绍兴" },
+        { "code": "330700", "name": "金华" },
+        { "code": "330800", "name": "衢州" },
+        { "code": "330900", "name": "舟山" },
+        { "code": "331000", "name": "台州" },
+        { "code": "331100", "name": "丽水" }
+      ]
+    }
+  ]
+}

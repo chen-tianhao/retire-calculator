@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "policy_version": "2026.11.1",
+  "generated_at": "2026-11-29T03:13:52.677Z",
+  "effective_from": "2026-01-01",
+  "files": {
+    "cities.json": {
+      "sha256": "acddee9bac35eace7d5bf10cd79bee89e09b161a6f042935a001e7511a86b29a",
+      "bytes": 1713
+    },
+    "policy.json": {
+      "sha256": "a7d20d6264791d385c8337a8f3e57163376a91ff3fe8f67a5406030f1f6fbb3b",
+      "bytes": 74357
+    },
+    "official.json": {
+      "sha256": "204198983ce402b08b89e5b6efd0a8be5226f94ec81126c30b37948b627e7621",
+      "bytes": 14617
+    }
+  },
+  "quality": {
+    "cities_total": 25,
+    "pension_base": {
+      "JS": {
+        "2024": {
+          "value": 8785,
+          "status": "published",
+          "confidence": "medium"
+        },
+        "2025": {
+          "value": 8917,
+          "status": "published",
+          "confidence": "high"
+        },
+        "2026": {
+          "value": 8917,
+          "status": "provisional",
+          "confidence": "medium"
+        }
+      },
+      "ZJ": {
+        "2024": {
+          "value": 8310,
+          "status": "published",
+          "confidence": "high"
+        },
+        "2025": {
+          "value": 8433,
+          "status": "published",
+          "confidence": "high"
+        }
+      },
+      "SH": {
+        "2024": {
+          "value": 12307,
+          "status": "published",
+          "confidence": "high"
+        },
+        "2025": {
+          "value": 12434,
+          "status": "published",
+          "confidence": "high"
+        },
+        "2026": {
+          "value": 12577,
+          "status": "provisional",
+          "confidence": "medium"
+        }
+      }
+    },
+    "resident_base_done": 0,
+    "resident_increment_done": 0,
+    "pending_cities": [
+      "310000",
+      "320100",
+      "320200",
+      "320300",
+      "320400",
+      "320500",
+      "320600",
+      "320700",
+      "320800",
+      "320900",
+      "321000",
+      "321100",
+      "321200",
+      "321300",
+      "330100",
+      "330200",
+      "330300",
+      "330400",
+      "330500",
+      "330600",
+      "330700",
+      "330800",
+      "330900",
+      "331000",
+      "331100"
+    ]
+  },
+  "derived_defaults": {
+    "note": "D 层默认值由已确认数据实时计算，不硬编码。计算公式与样本须随 manifest 一起发布，便于复核。",
+    "pension_base_growth": {
+      "method": "每省取最近一次非沿用的同比增速，再对省等权平均；排除沿用预发值的零增长样本",
+      "samples": [
+        {
+          "prov": "JS",
+          "period": "2024→2025",
+          "growth": 0.01503,
+          "via_status": "published"
+        },
+        {
+          "prov": "ZJ",
+          "period": "2024→2025",
+          "growth": 0.0148,
+          "via_status": "published"
+        },
+        {
+          "prov": "SH",
+          "period": "2025→2026",
+          "growth": 0.0115,
+          "via_status": "provisional"
+        }
+      ],
+      "mean": 0.01378,
+      "fallback": 0.015,
+      "caveat": "近年计发基数增速被\"计发基数与全口径社平并轨\"进程压低至 1%–1.5%，属过渡期现象，不等价于长期工资增长。结果页须提示用户可上调，并提供乐观情景。"
+    },
+    "credit_rate": {
+      "method": "取最近 3 个自然年度的算术平均，低置信度年份参与但标记",
+      "samples": [
+        {
+          "year": "2023",
+          "rate": 0.0397,
+          "confidence": "high"
+        },
+        {
+          "year": "2024",
+          "rate": 0.0262,
+          "confidence": "high"
+        },
+        {
+          "year": "2025",
+          "rate": 0.015,
+          "confidence": "low"
+        }
+      ],
+      "mean": 0.02697,
+      "fallback": 0.025,
+      "low_confidence_years": [
+        "2025"
+      ],
+      "caveat": "记账利率已从 2022 年 6.12% 降至 2024 年 2.62%，下行趋势明显，三年均值会滞后于当年水平。结果页须并列展示当年值与均值。"
+    }
+  },
+  "sources": [
+    {
+      "name": "《全国人民代表大会常务委员会关于实施渐进式延迟法定退休年龄的决定》及《国务院关于渐进式延迟法定退休年龄的办法》",
+      "url": "https://www.gov.cn/yaowen/liebiao/202409/content_6974294.htm",
+      "published_at": "2024-09-13"
+    },
+    {
+      "name": "全国人大常委会公报 2024 年第五号 附件 1—3（延迟法定退休年龄对照表）",
+      "url": "https://www.gov.cn/zhengce/202409/content_6974483.htm",
+      "published_at": "2024-09-13"
+    },
+    {
+      "name": "《国务院关于机关事业单位工作人员养老保险制度改革的决定》附件：个人账户养老金计发月数表（国发〔2005〕38 号 附表）",
+      "url": "https://www.gov.cn/zhengce/content/2015-01/14/content_9394.htm",
+      "published_at": "2015-01-14"
+    },
+    {
+      "name": "《江苏省企业职工基本养老保险实施办法》（苏人社规〔2024〕1 号）",
+      "url": "https://jshrss.jiangsu.gov.cn/attach/0/1415eee29aa14edb9e19586bb5fbc45c.pdf",
+      "published_at": "2024"
+    }
+  ]
+}
