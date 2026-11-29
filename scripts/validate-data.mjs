@@ -187,7 +187,7 @@ for (const [y, e] of Object.entries(official.credit_rate?.years ?? {})) {
   if (e.status === 'published' && e.confidence === 'high' && !e.source_url) {
     err('source', `credit_rate.${y} 标记为 published/high 但缺少 source_url`);
   } else if (e.status === 'provisional' && e.confidence === 'low') {
-    warn('source', `credit_rate.${y} 为低置信度临时值（${e.rate}），不得对外披露，且不应参与默认值计算`);
+    warn('source', `credit_rate.${y} 为低置信度临时值（${e.rate}），须标记后参与默认值计算（剔除反而会被历史高利率拉高均值），待人社部原文补齐后升级置信度`);
   } else ok();
 }
 

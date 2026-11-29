@@ -17,8 +17,8 @@
     "data:build": "npm run data:policy && npm run data:check && npm run data:manifest",
     "build:engine": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.app.json",
-    "test": "npm run build:engine && node --test \"tests/**/*.test.mjs\"",
-    "test:only": "node --test \"tests/**/*.test.mjs\"",
+    "test": "npm run build:engine && node scripts/run-tests.mjs",
+    "test:only": "node scripts/run-tests.mjs",
     "check": "npm run typecheck && npm run test",
     "ci": "npm run data:build && npm run test && npm run build"
   },
