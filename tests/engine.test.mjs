@@ -287,7 +287,11 @@ test('24 市级覆盖 city_override 优先于省级值', () => {
   assert.notEqual(other.value, 20000);
 });
 
-test('25 居保数据待补 → 阻断居保路线，给出可执行提示', () => {
+test('25 居保数据缺失 → 阻断居保路线，给出可执行提示', () => {
+  // 构造"该市居保数据为空"的场景，而不是依赖真实数据当前是否录满
+  const ds = structuredClone(dataset);
+  for (const city of Object.values(ds.official.resident_base.cities)) city.years = {};
+
   const r = estimate(
     makeInput({
       birthYm: '1988-06',
@@ -296,11 +300,28 @@ test('25 居保数据待补 → 阻断居保路线，给出可执行提示', () 
       noEmployeeRecord: true,
       segments: [{ type: 'resident', months: 120, balance: 6000 }],
     }),
-    dataset, // 未注入居保数据
+    ds,
   );
   assert.equal(r.ok, false);
   assert.ok(r.blocking.some((b) => b.code === 'RESIDENT_DATA_PENDING'));
   assert.match(r.blocking[0].message, /12333/);
+});
+
+test('25b 真实数据下居保路线可算，且区间下界不高于上界', () => {
+  const r = estimate(
+    makeInput({
+      birthYm: '1988-06',
+      category: 'femaleWorker',
+      firstInsuredYm: null,
+      noEmployeeRecord: true,
+      segments: [{ type: 'resident', months: 120, balance: 6000 }],
+    }),
+    dataset,
+  );
+  assert.equal(r.ok, true);
+  assert.equal(r.route.route, 'resident');
+  assert.ok(r.resident.money.low > 0);
+  assert.ok(r.resident.money.high >= r.resident.money.low);
 });
 
 // ---------------------------------------------------------------------------

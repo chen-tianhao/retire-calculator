@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "policy_version": "2026.11.1",
-  "generated_at": "2026-11-29T03:50:30.429Z",
+  "generated_at": "2026-11-29T04:02:40.807Z",
   "effective_from": "2026-01-01",
   "files": {
     "cities.json": {
@@ -13,8 +13,8 @@
       "bytes": 74357
     },
     "official.json": {
-      "sha256": "204198983ce402b08b89e5b6efd0a8be5226f94ec81126c30b37948b627e7621",
-      "bytes": 14617
+      "sha256": "0a24871616a45db1f60c730a998c5281b6eb69769e447b8ceb7278ef9993ec3d",
+      "bytes": 30286
     }
   },
   "quality": {
@@ -67,35 +67,9 @@
         }
       }
     },
-    "resident_base_done": 0,
-    "resident_increment_done": 0,
-    "pending_cities": [
-      "310000",
-      "320100",
-      "320200",
-      "320300",
-      "320400",
-      "320500",
-      "320600",
-      "320700",
-      "320800",
-      "320900",
-      "321000",
-      "321100",
-      "321200",
-      "321300",
-      "330100",
-      "330200",
-      "330300",
-      "330400",
-      "330500",
-      "330600",
-      "330700",
-      "330800",
-      "330900",
-      "331000",
-      "331100"
-    ]
+    "resident_base_done": 25,
+    "resident_increment_done": 1,
+    "pending_cities": []
   },
   "derived_defaults": {
     "note": "D 层默认值由已确认数据实时计算，不硬编码。计算公式与样本须随 manifest 一起发布，便于复核。",

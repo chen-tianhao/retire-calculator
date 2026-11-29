@@ -130,8 +130,17 @@ for (const [code, c] of Object.entries(official.resident_base?.cities ?? {})) {
 
   for (const [y, e] of Object.entries(c.years ?? {})) {
     if (e.status === 'pending' || e.min == null) continue;
-    if (baseValue && e.min > baseValue / 10) {
-      err('logic', `${code}.${y} 居保基础养老金 ${e.min} 元超过职工计发基数的 1/10（${Math.round(baseValue / 10)} 元），口径可疑`);
+    // 绝对值区间：居保基础养老金通常在 100–2000 元之间，超出即疑似口径错误
+    const RES_MIN = 100;
+    const RES_MAX = 2000;
+    if (e.min < RES_MIN || e.min > RES_MAX) {
+      err('logic', `${code}.${y} 居保基础养老金 ${e.min} 元超出合理区间 [${RES_MIN}, ${RES_MAX}]，疑似口径错误`);
+    } else ok();
+
+    // 关系检查：居保标准不应接近职工计发基数。阈值取 1/6 而非 1/10——
+    // 上海城乡差距小，居保 1555 元对职工基数 12577 的比值达 12.4%，用 1/10 会误报。
+    if (baseValue && e.min > baseValue / 6) {
+      err('logic', `${code}.${y} 居保基础养老金 ${e.min} 元超过职工计发基数的 1/6（${Math.round(baseValue / 6)} 元），口径可疑`);
     } else ok();
     if (e.max != null && e.min != null && e.max < e.min) {
       err('logic', `${code}.${y} 居保区间下限 ${e.min} 大于上限 ${e.max}`);
@@ -187,6 +196,21 @@ for (const s of policy.sources ?? []) {
   else ok();
 }
 
+// 居保条目的来源完整性（新增规则：与计发基数同标准）
+for (const [code, c] of Object.entries(official.resident_base?.cities ?? {})) {
+  for (const [y, e] of Object.entries(c.years ?? {})) {
+    if (e.status === 'pending') continue;
+    if (e.min == null) continue;
+    if (!e.source) {
+      err('source', `resident_base.${code}.${y} 有数值但缺少 source`);
+    } else if (e.status === 'published' && e.confidence === 'high' && !e.source_url) {
+      err('source', `resident_base.${code}.${y} 标记为 published/high 但缺少 source_url`);
+    } else if (!e.source_url) {
+      warn('source', `resident_base.${code}.${y} 缺官方原文链接（confidence=${e.confidence ?? '未标'}）`);
+    } else ok();
+  }
+}
+
 // ---------------------------------------------------------------------------
 // 规则 6：未完成条目清单
 // ---------------------------------------------------------------------------
@@ -209,12 +233,16 @@ if (provisionalBase.length) info('pending', `计发基数为预发/代理值：$
 const pendingResident = Object.entries(official.resident_base?.cities ?? {})
   .filter(([, c]) => Object.keys(c.years ?? {}).length === 0)
   .map(([code, c]) => `${code} ${c.name}`);
-warn('pending', `居保基础养老金未录入 ${pendingResident.length}/25 市：${pendingResident.join('、')}`);
+if (pendingResident.length) {
+  warn('pending', `居保基础养老金未录入 ${pendingResident.length}/25 市：${pendingResident.join('、')}`);
+} else ok();
 
 const pendingIncrement = Object.entries(official.resident_increment?.cities ?? {})
   .filter(([, c]) => c.status === 'pending')
   .map(([code, c]) => `${code} ${c.name}`);
-warn('pending', `居保缴费年限增发系数未录入 ${pendingIncrement.length}/25 市`);
+if (pendingIncrement.length) {
+  warn('pending', `居保缴费年限增发系数未录入 ${pendingIncrement.length}/25 市（多数地区规则为比例制或未公开，属预期缺口）`);
+} else ok();
 
 // ---------------------------------------------------------------------------
 // 规则 7：城市覆盖

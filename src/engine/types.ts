@@ -128,6 +128,10 @@ export interface ResidentBaseEntry {
   min: number | null;
   max: number | null;
   status: DataStatus;
+  confidence?: Confidence;
+  source?: string;
+  source_url?: string | null;
+  published_at?: string | null;
   note?: string;
 }
 
@@ -142,7 +146,17 @@ export interface OfficialData {
     cities: Record<string, { name: string; years: Record<string, ResidentBaseEntry> }>;
   };
   resident_increment: {
-    cities: Record<string, { name: string; rule: { min: number; max: number } | null; status: DataStatus }>;
+    cities: Record<
+      string,
+      {
+        name: string;
+        rule: { min: number; max: number } | null;
+        status: DataStatus;
+        source?: string;
+        source_url?: string | null;
+        note?: string;
+      }
+    >;
   };
 }
 
@@ -272,7 +286,7 @@ export interface EstimateResult {
     years: number;
     accountAtRetire: number;
     employeeTransferred: { balance: number; monthsIncluded: boolean };
-    base: { low: number; high: number; status: DataStatus };
+    base: { low: number; high: number; status: DataStatus; sourceYear: number; projectedYears: number };
     money: RangeMoney;
     incrementApplied: boolean;
   };

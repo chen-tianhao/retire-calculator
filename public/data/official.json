@@ -176,7 +176,7 @@
   },
   "resident_base": {
     "basis": "city",
-    "note": "城乡居民基本养老保险基础养老金月标准，由地方财政确定。省定最低标准 + 市县上浮，故取区间。全部条目待逐市核验，未核验前不得用于居保路线估算。",
+    "note": "城乡居民基本养老保险基础养老金月标准，由地方财政确定。省定最低标准：江苏 248 元、浙江 240 元；上海全市统一。市级上浮差异极大（苏州 705、宿迁 248）。status=provisional 表示该市实际值未取得、区间为有依据的包络。",
     "provincial_minimum": {
       "JS": {
         "value": null,
@@ -190,234 +190,539 @@
     "cities": {
       "310000": {
         "name": "上海市",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 1555,
+            "max": 1555,
+            "status": "published",
+            "confidence": "high",
+            "source": "上海市人社局、市财政局《关于 2025 年调整本市城乡居民养老保险领取养老金人员养老金的通知》（沪人社规〔2025〕12 号）",
+            "source_url": "https://rsj.sh.gov.cn/tshbx_17729/20250801/t0035_1434563.html",
+            "published_at": "2025-07-17",
+            "note": "全市统一标准，含中央确定的最低标准；自 2025 年 7 月 1 日施行。"
+          }
+        }
       },
       "320100": {
         "name": "南京",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 616,
+            "max": 616,
+            "status": "published",
+            "confidence": "high",
+            "source": "南京市江宁区社会保险管理中心《致城乡居民的一封信》",
+            "source_url": "https://www.jiangning.gov.cn/jnqrmzf/202510/t20251031_5681041.html",
+            "published_at": "2025-10-31",
+            "note": "全市统一标准。另有缴费年限养老金（每满 1 年增发 10 元，上限 150 元）与高龄补贴。"
+          }
+        }
       },
       "320200": {
         "name": "无锡",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 685,
+            "max": 685,
+            "status": "published",
+            "confidence": "high",
+            "source": "无锡市人社局《2025 年度社保工作总结》",
+            "source_url": "https://hrss.wuxi.gov.cn/doc/2026/01/29/4725587.shtml",
+            "published_at": "2026-01-29",
+            "note": "市区标准；江阴、宜兴等县级市低于此值。"
+          }
+        }
       },
       "320300": {
         "name": "徐州",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 248,
+            "max": 248,
+            "source": "各市人社局公布（经媒体汇总，原文待补）",
+            "source_url": "https://news.qq.com/rain/a/20260828A05CN300",
+            "published_at": "2026-08",
+            "confidence": "medium",
+            "status": "published",
+            "note": "执行江苏省定最低标准 248 元。"
+          }
+        }
       },
       "320400": {
         "name": "常州",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 515,
+            "max": 515,
+            "source": "各市人社局公布（经媒体汇总，原文待补）",
+            "source_url": "https://news.qq.com/rain/a/20260828A05CN300",
+            "published_at": "2026-08",
+            "confidence": "medium",
+            "status": "published",
+            "note": "2025-01-01 起执行；县级市另定。"
+          }
+        }
       },
       "320500": {
         "name": "苏州",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 705,
+            "max": 705,
+            "status": "published",
+            "confidence": "high",
+            "source": "苏州市统计局《2025 年苏州市国民经济和社会发展统计公报》",
+            "source_url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202604/3dc4b574cabd4e86b36ec5d3280e927c.shtml",
+            "published_at": "2026-04",
+            "note": "市区标准（含吴江、吴中、相城、姑苏、工业园区、高新区）；太仓 590、昆山同市区，其余县级市较低。"
+          }
+        }
       },
       "320600": {
         "name": "南通",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 344,
+            "max": 344,
+            "source": "各市人社局公布（经媒体汇总，原文待补）",
+            "source_url": "https://news.qq.com/rain/a/20260828A05CN300",
+            "published_at": "2026-08",
+            "confidence": "medium",
+            "status": "published",
+            "note": "市区（通州、海门）标准；如皋、海安等县市低于此值。"
+          }
+        }
       },
       "320700": {
         "name": "连云港",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 272,
+            "max": 272,
+            "source": "各市人社局公布（经媒体汇总，原文待补）",
+            "source_url": "https://news.qq.com/rain/a/20260828A05CN300",
+            "published_at": "2026-08",
+            "confidence": "medium",
+            "status": "published",
+            "note": "部分区域达到该值，其余执行省定最低标准 248 元。"
+          }
+        }
       },
       "320800": {
         "name": "淮安",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 248,
+            "max": 248,
+            "source": "各市人社局公布（经媒体汇总，原文待补）",
+            "source_url": "https://news.qq.com/rain/a/20260828A05CN300",
+            "published_at": "2026-08",
+            "confidence": "medium",
+            "status": "published",
+            "note": "执行江苏省定最低标准 248 元。"
+          }
+        }
       },
       "320900": {
         "name": "盐城",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 248,
+            "max": 248,
+            "source": "各市人社局公布（经媒体汇总，原文待补）",
+            "source_url": "https://news.qq.com/rain/a/20260828A05CN300",
+            "published_at": "2026-08",
+            "confidence": "low",
+            "status": "published",
+            "note": "媒体汇总为 246 元，低于江苏省定最低标准 248 元，疑为口径或时点差异，此处按省标 248 元取值，待原文核对。"
+          }
+        }
       },
       "321000": {
         "name": "扬州",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 260,
+            "max": 260,
+            "source": "各市人社局公布（经媒体汇总，原文待补）",
+            "source_url": "https://news.qq.com/rain/a/20260828A05CN300",
+            "published_at": "2026-08",
+            "confidence": "medium",
+            "status": "published",
+            "note": ""
+          }
+        }
       },
       "321100": {
         "name": "镇江",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 293,
+            "max": 293,
+            "source": "各市人社局公布（经媒体汇总，原文待补）",
+            "source_url": "https://news.qq.com/rain/a/20260828A05CN300",
+            "published_at": "2026-08",
+            "confidence": "medium",
+            "status": "published",
+            "note": "由 273 元提高至 293 元。"
+          }
+        }
       },
       "321200": {
         "name": "泰州",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 291,
+            "max": 291,
+            "source": "各市人社局公布（经媒体汇总，原文待补）",
+            "source_url": "https://news.qq.com/rain/a/20260828A05CN300",
+            "published_at": "2026-08",
+            "confidence": "medium",
+            "status": "published",
+            "note": "市区标准；下辖县市另定。"
+          }
+        }
       },
       "321300": {
         "name": "宿迁",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 248,
+            "max": 248,
+            "source": "各市人社局公布（经媒体汇总，原文待补）",
+            "source_url": "https://news.qq.com/rain/a/20260828A05CN300",
+            "published_at": "2026-08",
+            "confidence": "medium",
+            "status": "published",
+            "note": "执行江苏省定最低标准 248 元。"
+          }
+        }
       },
       "330100": {
         "name": "杭州",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 390,
+            "max": 390,
+            "status": "published",
+            "confidence": "high",
+            "source": "杭州市统计局《2025 年杭州市国民经济和社会发展统计公报》",
+            "source_url": "https://www.hangzhou.gov.cn/col/col1229063404/art/2026/art_678cb9baf0c649dd8ac2c58f124c4df3.html",
+            "published_at": "2026-04",
+            "note": "全市统一，2025 年由各区县分别标准并为全市同标，为全省最高。"
+          }
+        }
       },
       "330200": {
         "name": "宁波",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 390,
+            "max": 390,
+            "status": "published",
+            "confidence": "high",
+            "source": "宁波市人社局、市财政局《2025 年度城乡居民基本养老保险基础养老金绩效自评情况报告》",
+            "source_url": "https://rsj.ningbo.gov.cn/col/col1229676722/art/2026/art_50eb9b8cde1e4bbd9964cdd251386968.html",
+            "published_at": "2026",
+            "note": "2025-01-01 起由 370 元调整为 390 元，全市统一。"
+          }
+        }
       },
       "330300": {
         "name": "温州",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 300,
+            "max": 390,
+            "status": "provisional",
+            "confidence": "medium",
+            "source": "浙江日报：浙江省城乡居保基础养老金最低标准 2025 年提至 240 元，地市标准均已超过 300 元；杭州 390 元为全省最高",
+            "source_url": "https://zjdaily.zjol.com.cn/zjlnb/html/2025-10/24/content_4433494.htm",
+            "published_at": "2025-10-24",
+            "note": "未取得该市实际公布值。区间下界取\"地市均超 300 元\"、上界取全省最高值，属有依据的包络，非该市标准。"
+          }
+        }
       },
       "330400": {
         "name": "嘉兴",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 300,
+            "max": 390,
+            "status": "provisional",
+            "confidence": "medium",
+            "source": "浙江日报：浙江省城乡居保基础养老金最低标准 2025 年提至 240 元，地市标准均已超过 300 元；杭州 390 元为全省最高",
+            "source_url": "https://zjdaily.zjol.com.cn/zjlnb/html/2025-10/24/content_4433494.htm",
+            "published_at": "2025-10-24",
+            "note": "未取得该市实际公布值。区间下界取\"地市均超 300 元\"、上界取全省最高值，属有依据的包络，非该市标准。"
+          }
+        }
       },
       "330500": {
         "name": "湖州",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 300,
+            "max": 390,
+            "status": "provisional",
+            "confidence": "medium",
+            "source": "浙江日报：浙江省城乡居保基础养老金最低标准 2025 年提至 240 元，地市标准均已超过 300 元；杭州 390 元为全省最高",
+            "source_url": "https://zjdaily.zjol.com.cn/zjlnb/html/2025-10/24/content_4433494.htm",
+            "published_at": "2025-10-24",
+            "note": "未取得该市实际公布值。区间下界取\"地市均超 300 元\"、上界取全省最高值，属有依据的包络，非该市标准。"
+          }
+        }
       },
       "330600": {
         "name": "绍兴",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 300,
+            "max": 390,
+            "status": "provisional",
+            "confidence": "medium",
+            "source": "浙江日报：浙江省城乡居保基础养老金最低标准 2025 年提至 240 元，地市标准均已超过 300 元；杭州 390 元为全省最高",
+            "source_url": "https://zjdaily.zjol.com.cn/zjlnb/html/2025-10/24/content_4433494.htm",
+            "published_at": "2025-10-24",
+            "note": "未取得该市实际公布值。区间下界取\"地市均超 300 元\"、上界取全省最高值，属有依据的包络，非该市标准。"
+          }
+        }
       },
       "330700": {
         "name": "金华",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 300,
+            "max": 390,
+            "status": "provisional",
+            "confidence": "medium",
+            "source": "浙江日报：浙江省城乡居保基础养老金最低标准 2025 年提至 240 元，地市标准均已超过 300 元；杭州 390 元为全省最高",
+            "source_url": "https://zjdaily.zjol.com.cn/zjlnb/html/2025-10/24/content_4433494.htm",
+            "published_at": "2025-10-24",
+            "note": "未取得该市实际公布值。区间下界取\"地市均超 300 元\"、上界取全省最高值，属有依据的包络，非该市标准。"
+          }
+        }
       },
       "330800": {
         "name": "衢州",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 300,
+            "max": 390,
+            "status": "provisional",
+            "confidence": "medium",
+            "source": "浙江日报：浙江省城乡居保基础养老金最低标准 2025 年提至 240 元，地市标准均已超过 300 元；杭州 390 元为全省最高",
+            "source_url": "https://zjdaily.zjol.com.cn/zjlnb/html/2025-10/24/content_4433494.htm",
+            "published_at": "2025-10-24",
+            "note": "未取得该市实际公布值。区间下界取\"地市均超 300 元\"、上界取全省最高值，属有依据的包络，非该市标准。"
+          }
+        }
       },
       "330900": {
         "name": "舟山",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 300,
+            "max": 390,
+            "status": "provisional",
+            "confidence": "medium",
+            "source": "浙江日报：浙江省城乡居保基础养老金最低标准 2025 年提至 240 元，地市标准均已超过 300 元；杭州 390 元为全省最高",
+            "source_url": "https://zjdaily.zjol.com.cn/zjlnb/html/2025-10/24/content_4433494.htm",
+            "published_at": "2025-10-24",
+            "note": "未取得该市实际公布值。区间下界取\"地市均超 300 元\"、上界取全省最高值，属有依据的包络，非该市标准。"
+          }
+        }
       },
       "331000": {
         "name": "台州",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 300,
+            "max": 390,
+            "status": "provisional",
+            "confidence": "medium",
+            "source": "浙江日报：浙江省城乡居保基础养老金最低标准 2025 年提至 240 元，地市标准均已超过 300 元；杭州 390 元为全省最高",
+            "source_url": "https://zjdaily.zjol.com.cn/zjlnb/html/2025-10/24/content_4433494.htm",
+            "published_at": "2025-10-24",
+            "note": "未取得该市实际公布值。区间下界取\"地市均超 300 元\"、上界取全省最高值，属有依据的包络，非该市标准。"
+          }
+        }
       },
       "331100": {
         "name": "丽水",
-        "years": {}
+        "years": {
+          "2025": {
+            "min": 300,
+            "max": 390,
+            "status": "provisional",
+            "confidence": "medium",
+            "source": "浙江日报：浙江省城乡居保基础养老金最低标准 2025 年提至 240 元，地市标准均已超过 300 元；杭州 390 元为全省最高",
+            "source_url": "https://zjdaily.zjol.com.cn/zjlnb/html/2025-10/24/content_4433494.htm",
+            "published_at": "2025-10-24",
+            "note": "未取得该市实际公布值。区间下界取\"地市均超 300 元\"、上界取全省最高值，属有依据的包络，非该市标准。"
+          }
+        }
       }
     }
   },
   "resident_increment": {
     "basis": "city",
-    "note": "居保缴费年限增发系数（元/年），规则由省级定框架、市级执行，极不统一。未查到明确规则的城市置 pending，结果页隐藏增发项并提示。",
+    "note": "居保缴费年限增发系数（元/年）。各地规则形式不一：有按元/年定额（如南京 10 元/年），也有按基础养老金百分比（如苏州 1%/年），后者无法用本模型表达，一律置 null 并在结果页隐藏增发项。",
     "cities": {
       "310000": {
         "name": "上海市",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "320100": {
         "name": "南京",
-        "rule": null,
-        "status": "pending"
+        "rule": {
+          "min": 10,
+          "max": 10
+        },
+        "status": "published",
+        "source": "南京市江宁区社会保险管理中心《致城乡居民的一封信》",
+        "source_url": "https://www.jiangning.gov.cn/jnqrmzf/202510/t20251031_5681041.html",
+        "note": "每满 1 年增发 10 元，最多 15 年（150 元）。另对缴费满 15 年者每超 1 年增发基础养老金的 1%，属比例机制，本工具未建模。"
       },
       "320200": {
         "name": "无锡",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "320300": {
         "name": "徐州",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "320400": {
         "name": "常州",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "320500": {
         "name": "苏州",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "苏州为\"超 15 年每超 1 年增发基础养老金 1%\"的比例机制，与本工具的\"元/年\"模型不同，未建模。"
       },
       "320600": {
         "name": "南通",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "320700": {
         "name": "连云港",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "320800": {
         "name": "淮安",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "320900": {
         "name": "盐城",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "321000": {
         "name": "扬州",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "321100": {
         "name": "镇江",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "321200": {
         "name": "泰州",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "321300": {
         "name": "宿迁",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "330100": {
         "name": "杭州",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "330200": {
         "name": "宁波",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "330300": {
         "name": "温州",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "330400": {
         "name": "嘉兴",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "330500": {
         "name": "湖州",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "330600": {
         "name": "绍兴",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "330700": {
         "name": "金华",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "330800": {
         "name": "衢州",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "330900": {
         "name": "舟山",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "331000": {
         "name": "台州",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       },
       "331100": {
         "name": "丽水",
         "rule": null,
-        "status": "pending"
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       }
     }
   }

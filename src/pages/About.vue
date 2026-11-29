@@ -18,6 +18,27 @@ const bases = computed(() =>
   }),
 );
 
+/** 25 市居保基础标准，按省分组 */
+const residentRows = computed(() => {
+  const ds = dataset.value;
+  if (!ds) return [] as { province: string; rows: { name: string; text: string; status: string }[] }[];
+  return ds.cities.provinces.map((p) => ({
+    province: p.name,
+    rows: p.cities.map((c) => {
+      const years = ds.official.resident_base.cities[c.code]?.years ?? {};
+      const latest = Object.keys(years).sort().pop();
+      const e = latest ? years[latest] : null;
+      const text =
+        e && e.min != null
+          ? e.max != null && e.max > e.min
+            ? `${e.min} ~ ${e.max}`
+            : `${e.min}`
+          : '待补充';
+      return { name: c.name, text, status: e?.status ?? 'pending' };
+    }),
+  }));
+});
+
 const creditRows = computed(() => {
   const ds = dataset.value;
   if (!ds) return [];
@@ -53,6 +74,23 @@ const version = computed(() => dataset.value?.policy.policyVersion ?? '—');
             :published-at="b.entry.published_at"
             :url="b.entry.source_url"
           />
+        </div>
+      </div>
+
+      <h3>各市城乡居民基础养老金（2025 年度，元/月）</h3>
+      <p class="hint">
+        省定最低标准：江苏 248 元、浙江 240 元；上海全市统一 1555 元。
+        市级上浮差异极大（苏州 705、宿迁 248），选择退休地时请以当地公布值为准。
+      </p>
+      <div v-for="group in residentRows" :key="group.province" class="res-group">
+        <p class="res-province">{{ group.province }}</p>
+        <div class="res-grid">
+          <div v-for="r in group.rows" :key="r.name" class="res-item">
+            <span class="res-city">{{ r.name }}</span>
+            <span class="res-value num">{{ r.text }}</span>
+            <DataStatusBadge v-if="r.status !== 'pending'" :status="r.status" />
+            <span v-else class="res-pending">待补</span>
+          </div>
         </div>
       </div>
 
@@ -174,6 +212,50 @@ section > p {
   margin-top: 4px;
   font-size: var(--fs-xs);
   line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.res-group {
+  margin-top: 12px;
+}
+
+.res-province {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  margin-bottom: 6px;
+}
+
+.res-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 6px;
+}
+
+.res-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  font-size: var(--fs-xs);
+}
+
+.res-city {
+  color: var(--ink-2);
+  min-width: 3em;
+}
+
+.res-value {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.res-pending {
+  margin-left: auto;
   color: var(--ink-3);
 }
 

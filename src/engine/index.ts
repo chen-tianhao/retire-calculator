@@ -294,7 +294,13 @@ export function estimate(input: UserInput, dataset: Dataset, overrides?: EngineO
         balance: agg.employee.balance,
         monthsIncluded: true,
       },
-      base: { low: residentCalc.baseLow, high: residentCalc.baseHigh, status: residentBase.status },
+      base: {
+        low: residentCalc.baseLow,
+        high: residentCalc.baseHigh,
+        status: residentBase.status,
+        sourceYear: residentBase.sourceYear,
+        projectedYears: residentBase.projectedYears,
+      },
       money,
       incrementApplied: residentCalc.incrementApplied,
     },
@@ -381,7 +387,7 @@ function resolveResidentBase(
   cityCode: string,
   retireYear: number,
   growth: number,
-): { min: number; max: number; status: 'published' | 'provisional' | 'projected' } | null {
+): { min: number; max: number; status: 'published' | 'provisional' | 'projected'; sourceYear: number; projectedYears: number } | null {
   const city = dataset.official.resident_base.cities[cityCode];
   if (!city) return null;
 
@@ -393,15 +399,25 @@ function resolveResidentBase(
   if (entries.length === 0) return null;
 
   const exact = entries.find((e) => e.year === retireYear);
-  if (exact) return { min: exact.min, max: exact.max, status: 'published' };
+  if (exact) return { min: exact.min, max: exact.max, status: 'published', sourceYear: retireYear, projectedYears: 0 };
 
   const latest = entries[entries.length - 1]!;
   const gap = retireYear - latest.year;
-  if (gap <= 0) return { min: latest.min, max: latest.max, status: 'published' };
-  if (gap === 1) return { min: latest.min, max: latest.max, status: 'provisional' };
+  if (gap <= 0) {
+    return { min: latest.min, max: latest.max, status: 'published', sourceYear: latest.year, projectedYears: 0 };
+  }
+  if (gap === 1) {
+    return { min: latest.min, max: latest.max, status: 'provisional', sourceYear: latest.year, projectedYears: 0 };
+  }
 
   const factor = Math.pow(1 + growth, gap);
-  return { min: latest.min * factor, max: latest.max * factor, status: 'projected' };
+  return {
+    min: latest.min * factor,
+    max: latest.max * factor,
+    status: 'projected',
+    sourceYear: latest.year,
+    projectedYears: gap,
+  };
 }
 
 export type { BaseInfo };

@@ -85,7 +85,11 @@ const scenarioView = computed(() => {
     display: totals[i],
     /** 居保路线展示区间，职工路线展示单一金额 */
     rangeText:
-      r.low != null && r.high != null ? `¥ ${fmt(r.low)} ~ ${fmt(r.high)}` : null,
+      r.low != null && r.high != null
+        ? Math.round(r.high) > Math.round(r.low)
+          ? `¥ ${fmt(r.low)} ~ ${fmt(r.high)}`
+          : `¥ ${fmt(r.low)}`
+        : null,
     rel: neutral != null && totals[i] != null && neutral !== 0 ? totals[i]! / neutral - 1 : null,
   }));
 });
@@ -120,11 +124,29 @@ const headline = computed(() => {
   const r = result.value;
   if (!r) return '';
   if (r.employee) return fmt(employeeTotal.value);
-  if (r.resident) return `${fmt(r.resident.money.low)} ~ ${fmt(r.resident.money.high)}`;
-  return '';
+  const range = residentRange.value;
+  if (!range) return '';
+  return range.isRange ? `${fmt(range.low)} ~ ${fmt(range.high)}` : fmt(range.low);
 });
 
-const isRange = computed(() => !!result.value?.resident);
+/** 居保区间：上下界相同则退化为单值，避免出现「1,513 ~ 1,513」 */
+const residentRange = computed(() => {
+  const r = result.value?.resident;
+  if (!r) return null;
+  const low = Math.round(r.money.low);
+  const high = Math.round(r.money.high);
+  return { low, high, isRange: high > low };
+});
+
+const isRange = computed(() => residentRange.value?.isRange === true);
+
+/** 区间相对中值的跨度；超过 20% 说明地方差异已大到不宜给单一数（设计文档 6.2） */
+const residentSpread = computed(() => {
+  const r = residentRange.value;
+  if (!r || !r.isRange) return null;
+  const mid = (r.low + r.high) / 2;
+  return mid === 0 ? null : (r.high - r.low) / mid;
+});
 
 const baseSource = computed(() => {
   const r = result.value;
@@ -219,7 +241,7 @@ function back() {
       <!-- ===== 主结果（区块二的核心数字） ===== -->
       <section class="hero">
         <div class="hero-top">
-          <span class="hero-label">{{ isRange ? '城乡居民养老金 · 月' : '城镇职工养老金 · 月' }}</span>
+          <span class="hero-label">{{ result.resident ? '城乡居民养老金 · 月' : '城镇职工养老金 · 月' }}</span>
           <span class="precision" :class="`p-${result.precision}`">
             {{ result.precision === 'high' ? '较可靠' : result.precision === 'medium' ? '中等' : '仅供参考' }}
           </span>
@@ -236,12 +258,24 @@ function back() {
         </div>
 
         <div class="hero-badge">
-          <DataStatusBadge :status="result.provenance.pensionBase.status" />
-          <span class="badge-note">
-            计发基数 {{ fmt(result.provenance.pensionBase.value) }} 元<template
-              v-if="result.provenance.pensionBase.projectedYears > 0"
-            >（自 {{ result.provenance.pensionBase.sourceYear }} 年度推算 {{ result.provenance.pensionBase.projectedYears }} 年）</template>
-          </span>
+          <template v-if="result.employee">
+            <DataStatusBadge :status="result.provenance.pensionBase.status" />
+            <span class="badge-note">
+              计发基数 {{ fmt(result.provenance.pensionBase.value) }} 元<template
+                v-if="result.provenance.pensionBase.projectedYears > 0"
+              >（自 {{ result.provenance.pensionBase.sourceYear }} 年度推算 {{ result.provenance.pensionBase.projectedYears }} 年）</template>
+            </span>
+          </template>
+          <template v-else-if="result.resident">
+            <DataStatusBadge :status="result.resident.base.status" />
+            <span class="badge-note">
+              居保基础养老金 {{ fmt(result.resident.base.low) }}<template
+                v-if="result.resident.base.high > result.resident.base.low"
+              > ~ {{ fmt(result.resident.base.high) }}</template>
+              元<template v-if="result.resident.base.projectedYears > 0"
+              >（自 {{ result.resident.base.sourceYear }} 年度按调整率推算）</template>
+            </span>
+          </template>
         </div>
       </section>
 
@@ -286,11 +320,17 @@ function back() {
             </div>
             <div class="compare-row compare-current">
               <span class="cmp-label">路径 B · 转入居保（当前）</span>
-              <span class="cmp-value num">¥ {{ fmt(result.resident.money.low) }} ~ {{ fmt(result.resident.money.high) }} / 月</span>
+              <span class="cmp-value num">
+                ¥ {{ isRange ? `${fmt(result.resident.money.low)} ~ ${fmt(result.resident.money.high)}` : fmt(result.resident.money.low) }} / 月
+              </span>
             </div>
             <p class="compare-note">
-              差额约 ¥{{ fmt(alternative.total - result.resident.money.high) }} ~
-              ¥{{ fmt(alternative.total - result.resident.money.low) }} / 月。
+              差额约
+              <template v-if="isRange">
+                ¥{{ fmt(alternative.total - result.resident.money.high) }} ~ ¥{{ fmt(alternative.total - result.resident.money.low) }}
+              </template>
+              <template v-else>¥{{ fmt(alternative.total - result.resident.money.low) }}</template>
+              / 月。
               延缴能把待遇拉回职工线，代价是晚领 {{ alternative.extendMonths }} 个月。
             </p>
           </div>
@@ -346,11 +386,15 @@ function back() {
       </section>
 
       <section v-else-if="result.resident" class="card">
-        <h2 class="h2"><span class="idx">2</span>待遇构成（区间）</h2>
+        <h2 class="h2"><span class="idx">2</span>待遇构成{{ isRange ? '（区间）' : '' }}</h2>
         <dl class="kv">
           <div>
             <dt>居保基础养老金</dt>
-            <dd class="num">¥ {{ fmt(result.resident.base.low) }} ~ {{ fmt(result.resident.base.high) }}</dd>
+            <dd class="num">
+              ¥ {{ result.resident.base.high > result.resident.base.low
+                ? `${fmt(result.resident.base.low)} ~ ${fmt(result.resident.base.high)}`
+                : fmt(result.resident.base.low) }}
+            </dd>
           </div>
           <div>
             <dt>个人账户养老金</dt>
@@ -359,19 +403,27 @@ function back() {
           <div v-if="result.resident.incrementApplied">
             <dt>缴费年限增发</dt>
             <dd class="num">
-              ¥ {{ fmt(result.resident.money.low - result.resident.base.low - result.resident.accountAtRetire / 139) }}
-              ~
-              {{ fmt(result.resident.money.high - result.resident.base.high - result.resident.accountAtRetire / 139) }}
+              ¥ {{ fmt(result.resident.money.low - result.resident.base.low - result.resident.accountAtRetire / 139) }}<template
+                v-if="isRange"
+              > ~ {{ fmt(result.resident.money.high - result.resident.base.high - result.resident.accountAtRetire / 139) }}</template>
             </dd>
           </div>
           <div class="kv-total">
             <dt>合计月养老金</dt>
-            <dd class="num">¥ {{ fmt(result.resident.money.low) }} ~ {{ fmt(result.resident.money.high) }}</dd>
+            <dd class="num">
+              ¥ {{ isRange ? `${fmt(result.resident.money.low)} ~ ${fmt(result.resident.money.high)}` : fmt(result.resident.money.low) }}
+            </dd>
           </div>
         </dl>
+        <p v-if="residentSpread != null && residentSpread > 0.2" class="alert-inline">
+          该市基础标准区间相对跨度 {{ pct(residentSpread) }}，地方差异较大。
+          本工具未取得该市实际公布值，建议拨打 12333 咨询当地具体标准后再作判断。
+        </p>
         <p class="note">
           {{ result.resident.incrementApplied ? '已计入缴费年限增发。' : '当地缴费年限增发规则未公开，未计入，实际可能更高。' }}
-          基础标准由地方财政确定，不同区县可能上浮，故以区间呈现。
+          {{ isRange
+            ? '基础标准由地方财政确定，不同区县可能上浮，故以区间呈现。'
+            : '该市居保基础标准为统一值；若你所在区县另有上浮，实际会高于此数。' }}
         </p>
       </section>
 
@@ -735,6 +787,17 @@ function back() {
   font-size: var(--fs-sm);
   line-height: 1.65;
   color: var(--ink-2);
+}
+
+.alert-inline {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--warn-line);
+  border-radius: var(--radius);
+  background: var(--warn-soft);
+  font-size: var(--fs-xs);
+  line-height: 1.7;
+  color: var(--warn-ink);
 }
 
 .note {
