@@ -165,6 +165,11 @@ export interface OfficialData {
   resident_base: {
     cities: Record<string, { name: string; years: Record<string, ResidentBaseEntry> }>;
   };
+  /** 各省居保基础养老金省定最低标准（下限提示用，不参与金额计算） */
+  resident_floor?: Record<
+    string,
+    { value: number; status: string; confidence?: string; source?: string; source_url?: string | null; note?: string }
+  >;
   resident_increment: {
     cities: Record<
       string,

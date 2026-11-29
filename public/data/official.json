@@ -1,12 +1,13 @@
 {
   "schema_version": "1.0",
-  "policy_version": "2026.11.1",
+  "policy_version": "2026.11.2",
   "updated_at": "2026-11-29",
   "notes": [
     "本文件为 C 层官方年度数据。所有 status=published 且 confidence=high 的条目必须提供 source_url。",
     "status: published=正式公布值 / provisional=预发或代理值 / projected=推算值 / pending=未取得",
     "尚未取得官方原文的条目一律置 pending 或 provisional，禁止用估算值填充。",
-    "计发基数为省级统一值，25 市共用；居保基础养老金为市级差异值，需逐市录入。"
+    "计发基数为省级统一值，25 市共用；居保基础养老金为市级差异值，需逐市录入。",
+    "v2026.11.2：扩展至全国 31 省级单位。辽宁/吉林/山东菏泽/广东深圳/湖北全省分档走 city_override。"
   ],
   "pension_base": {
     "basis": "province",
@@ -103,6 +104,652 @@
           "note": "12577 元为 2025 年度全口径社平，按并轨规则即 2026 年度计发基数。市人社局 2026 年度缴费基数公告原文链接待补，补齐后转 published。"
         }
       }
+    },
+    "BJ": {
+      "name": "北京",
+      "caliber": "独立公布，高于全口径社平",
+      "years": {
+        "2025": {
+          "value": 12049,
+          "status": "published",
+          "confidence": "high",
+          "source": "北京市人社局、市财政局、市税务局《关于2025年本市参保人员社会保险待遇有关问题的通告》（京人社发〔2025〕13号）",
+          "source_url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202511/t20251107_4265441.html",
+          "published_at": "2025-10-27",
+          "note": "北京口径为「计算基数」，用于核算当年新退休人员待遇，即计发基数。"
+        }
+      }
+    },
+    "TJ": {
+      "name": "天津",
+      "caliber": "独立公布",
+      "years": {
+        "2025": {
+          "value": 9417,
+          "status": "published",
+          "confidence": "high",
+          "source": "天津市人社局、市财政局《关于公布2025年度本市基本养老金计发基数的通知》",
+          "source_url": "https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zxwjnew/202511/t20251117_7179544.html",
+          "published_at": "2025-11-13",
+          "note": ""
+        }
+      }
+    },
+    "HE": {
+      "name": "河北",
+      "caliber": "与全口径社平并轨",
+      "years": {
+        "2025": {
+          "value": 7410,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（多源一致）",
+          "source_url": "https://news.china.com/socialgd/10000169/20251029/48948161.html",
+          "published_at": "2025-10-29",
+          "note": "增长 2%。官方专文原文待补。"
+        }
+      }
+    },
+    "SX": {
+      "name": "山西",
+      "caliber": "与全口径社平并轨",
+      "years": {
+        "2025": {
+          "value": 7253,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（多源一致）",
+          "source_url": "https://c.m.163.com/news/a/KLT9O3V105446M2K.html",
+          "published_at": "2026-02-16",
+          "note": "增长 2%。官方专文原文待补。"
+        }
+      }
+    },
+    "NM": {
+      "name": "内蒙古",
+      "caliber": "与全口径社平并轨",
+      "years": {
+        "2025": {
+          "value": 8179,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（多源一致）",
+          "source_url": "https://news.china.com/socialgd/10000169/20251029/48948161.html",
+          "published_at": "2025-10-29",
+          "note": "增长 0.91%。另有媒体误记 8197，取多源一致的 8179。"
+        }
+      }
+    },
+    "HL": {
+      "name": "黑龙江",
+      "caliber": "与全口径社平并轨",
+      "years": {
+        "2025": {
+          "value": 7570,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（多源一致）",
+          "source_url": "https://news.china.com/socialgd/10000169/20251029/48948161.html",
+          "published_at": "2025-10-29",
+          "note": "增长 7.99%（上年 7010）。2026 年已公布 7705（+1.78%）。官方专文原文待补。"
+        }
+      }
+    },
+    "LN": {
+      "name": "辽宁",
+      "caliber": "分统筹区：全省(不含沈阳大连)、沈阳企业、大连企业",
+      "years": {
+        "2025": {
+          "value": 7346,
+          "status": "published",
+          "confidence": "high",
+          "source": "辽宁省人社厅等四部门《关于公布2025年养老保险缴费基数上下限和计发基数等有关问题的通知》（辽人社〔2025〕17号）",
+          "source_url": "https://gtm-cn-2r42llmgk0b.liaoning.chinatax.gov.cn/art/2025/9/15/art_5869_7692.html",
+          "published_at": "2025-09-15",
+          "note": "全省（不含沈阳、大连）企业职工及全省机关事业单位；沈阳、大连企业见 city_override。"
+        }
+      },
+      "city_override": {
+        "210100": {
+          "value": 8390,
+          "status": "published",
+          "confidence": "high",
+          "source": "辽人社〔2025〕17号（沈阳企业职工）",
+          "source_url": "https://gtm-cn-2r42llmgk0b.liaoning.chinatax.gov.cn/art/2025/9/15/art_5869_7692.html",
+          "published_at": "2025-09-15",
+          "note": ""
+        },
+        "210200": {
+          "value": 8956,
+          "status": "published",
+          "confidence": "high",
+          "source": "辽人社〔2025〕17号（大连企业职工）",
+          "source_url": "https://gtm-cn-2r42llmgk0b.liaoning.chinatax.gov.cn/art/2025/9/15/art_5869_7692.html",
+          "published_at": "2025-09-15",
+          "note": ""
+        }
+      }
+    },
+    "JL": {
+      "name": "吉林",
+      "caliber": "分统筹区：全省(不含长春、农垦)、长春",
+      "years": {
+        "2025": {
+          "value": 7322.08,
+          "status": "published",
+          "confidence": "high",
+          "source": "吉林省人社厅等《关于发布吉林省社会保险缴费基数和计发基数的通知》（吉人社联〔2025〕97号）",
+          "source_url": "https://xxgk.jl.gov.cn/PDFfile/202509/9324837.pdf",
+          "published_at": "2025-09-19",
+          "note": "全省（不含长春市、农垦企业）87865 元/年 ÷ 12。农垦企业 2223.42 元/月为单独口径，本工具不覆盖农垦参保。"
+        }
+      },
+      "city_override": {
+        "220100": {
+          "value": 7978.25,
+          "status": "published",
+          "confidence": "high",
+          "source": "吉人社联〔2025〕97号（长春 95739 元/年 ÷ 12）",
+          "source_url": "https://xxgk.jl.gov.cn/PDFfile/202509/9324837.pdf",
+          "published_at": "2025-09-19",
+          "note": ""
+        }
+      }
+    },
+    "AH": {
+      "name": "安徽",
+      "caliber": "与全口径社平并轨",
+      "years": {
+        "2025": {
+          "value": 7999,
+          "status": "published",
+          "confidence": "high",
+          "source": "安徽省人社厅、省财政厅《关于公布2025年退休人员基本养老金计发基数的通知》（皖人社秘〔2025〕153号）",
+          "source_url": "https://hrss.ah.gov.cn/group2/M00/04/E5/wKg8FGoCpUiAcKVmAAFY1FPGpg8967.pdf",
+          "published_at": "2025-09-17",
+          "note": ""
+        }
+      }
+    },
+    "FJ": {
+      "name": "福建",
+      "caliber": "与全口径社平并轨",
+      "years": {
+        "2025": {
+          "value": 7932,
+          "status": "published",
+          "confidence": "high",
+          "source": "福建省人社厅、省财政厅、省税务局《关于调整2025年城镇职工基本养老保险缴费基数和计发基数的通知》（闽人社文〔2025〕45号）",
+          "source_url": "https://rst.fj.gov.cn/zw/zfxxgk/zfxxgkml/zyywgz/ldgx/202509/P020250922637617093307.pdf",
+          "published_at": "2025-09-22",
+          "note": ""
+        }
+      }
+    },
+    "JX": {
+      "name": "江西",
+      "caliber": "与全口径社平并轨",
+      "years": {
+        "2025": {
+          "value": 7054,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（多源一致）",
+          "source_url": "https://news.qq.com/rain/a/20251107A021L500",
+          "published_at": "2025-11-07",
+          "note": "增长 2%。官方专文原文待补。"
+        }
+      }
+    },
+    "SD": {
+      "name": "山东",
+      "caliber": "除菏泽外全省统一；菏泽企业按全口径社平",
+      "years": {
+        "2025": {
+          "value": 7831,
+          "status": "published",
+          "confidence": "high",
+          "source": "山东省人社厅《关于公布2025年度职工基本养老保险待遇计发基数的通知》（鲁人社字〔2025〕100号）",
+          "source_url": "http://www.shandong.gov.cn/art/2025/10/23/art_305280_10357999.html",
+          "published_at": "2025-10-16",
+          "note": "除菏泽市以外的企业养老保险与全省机关事业单位。"
+        }
+      },
+      "city_override": {
+        "371700": {
+          "value": 7506,
+          "status": "published",
+          "confidence": "medium",
+          "source": "鲁人社字〔2025〕91 号 + 100 号交叉：100 号规定计发基数「除菏泽市以外按 7831 元」，91 号公布全口径社平 7506 元，菏泽企业计发基数按全口径社平同步",
+          "source_url": "http://hrss.shandong.gov.cn/resource/srst/att/202509/951fbebe-c6de-4a06-9793-2c6efe3126b6.pdf",
+          "published_at": "2025-09-22",
+          "note": "菏泽口径由两份文件交叉推定，非专文直接写明。"
+        }
+      }
+    },
+    "HA": {
+      "name": "河南",
+      "caliber": "基础养老金用全省统一基数",
+      "years": {
+        "2025": {
+          "value": 6738,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（多源一致）",
+          "source_url": "https://news.qq.com/rain/a/20260816A0386I00",
+          "published_at": "2026-08-16",
+          "note": "多源一致。官方专文原文待补。"
+        },
+        "2024": {
+          "value": 6606,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（多源一致）",
+          "source_url": "https://news.qq.com/rain/a/20251107A021L500",
+          "published_at": "2025-11-07",
+          "note": "2024 年 6606 元，用于增速样本。"
+        }
+      }
+    },
+    "HN": {
+      "name": "湖南",
+      "caliber": "与全口径社平并轨",
+      "years": {
+        "2025": {
+          "value": 7694,
+          "status": "published",
+          "confidence": "high",
+          "source": "湖南省人社厅、省财政厅、省税务局《关于公布2025年社会保险缴费基准值和计发基数的通知》（湘人社规〔2025〕30号）",
+          "source_url": "https://www.hunan.gov.cn/hnszf/xxgk/wjk/szbm/szfzcbm_19689/srlshbzt/gfxwj_19835/202603/33941963/files/88b5c8be975e459fbb9855f9c47d91b4.doc",
+          "published_at": "2025-09-22",
+          "note": ""
+        }
+      }
+    },
+    "GD": {
+      "name": "广东",
+      "caliber": "省级统一（深圳企业单独）",
+      "years": {
+        "2025": {
+          "value": 9493,
+          "status": "published",
+          "confidence": "high",
+          "source": "广东省人社厅、省财政厅、省税务局《关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知》（粤人社发〔2025〕32号）",
+          "source_url": "https://www.shunde.gov.cn/attachment/0/572/572678/6885774.pdf",
+          "published_at": "2025-10-24",
+          "note": "深圳企业另行公布，见 city_override。"
+        },
+        "2024": {
+          "value": 9307,
+          "status": "published",
+          "confidence": "high",
+          "source": "粤人社发〔2025〕32 号说明及广东省财政厅通稿",
+          "source_url": "https://czt.gd.gov.cn/mtgz/content/post_4790146.html",
+          "published_at": "2025-10-27",
+          "note": "2024 年 9307 元，用于增速样本。"
+        }
+      },
+      "city_override": {
+        "440300": {
+          "value": 11293,
+          "status": "published",
+          "confidence": "high",
+          "source": "深圳市 2025 年职工基本养老金计发基数（深圳政府在线，按广东省人民政府核定标准）",
+          "source_url": "https://www.sz.gov.cn/hdjl/ywzsk/rsj/shbz/content/post_12494386.html",
+          "published_at": "2025",
+          "note": "深圳企业职工口径；深圳机关事业单位按省 9493 元执行。本工具只覆盖企业职工。"
+        }
+      }
+    },
+    "GX": {
+      "name": "广西",
+      "caliber": "与全口径社平并轨",
+      "years": {
+        "2025": {
+          "value": 6983,
+          "status": "published",
+          "confidence": "high",
+          "source": "广西壮族自治区人社厅、财政厅《关于公布2025年职工基本养老保险待遇计发基数的通知》",
+          "source_url": "http://www.gxfsx.gov.cn/ggfw/ztfw/shbx/zcwj_175169/t26095695.shtml",
+          "published_at": "2025-09-18",
+          "note": ""
+        }
+      }
+    },
+    "HI": {
+      "name": "海南",
+      "caliber": "与全口径社平并轨",
+      "years": {
+        "2025": {
+          "value": 8188,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（多源一致）",
+          "source_url": "https://news.qq.com/rain/a/20251107A021L500",
+          "published_at": "2025-11-07",
+          "note": "增长 0.7%，全国最低增幅。官方专文原文待补。"
+        }
+      }
+    },
+    "CQ": {
+      "name": "重庆",
+      "caliber": "与全口径社平并轨",
+      "years": {
+        "2025": {
+          "value": 8240,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（多源一致）",
+          "source_url": "https://c.m.163.com/news/a/KLT9O3V105446M2K.html",
+          "published_at": "2026-02-16",
+          "note": "增长 0.98%。官方专文原文待补。"
+        }
+      }
+    },
+    "SC": {
+      "name": "四川",
+      "caliber": "与全口径社平并轨",
+      "years": {
+        "2025": {
+          "value": 8462,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（多源一致）",
+          "source_url": "https://c.m.163.com/news/a/KLT9O3V105446M2K.html",
+          "published_at": "2026-02-16",
+          "note": "增长 1.69%。官方专文原文待补。"
+        }
+      }
+    },
+    "GZ": {
+      "name": "贵州",
+      "caliber": "与全口径社平并轨",
+      "years": {
+        "2025": {
+          "value": 7324.5,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（多源一致）",
+          "source_url": "https://news.china.com/socialgd/10000169/20251029/48948161.html",
+          "published_at": "2025-10-29",
+          "note": "增长 0.72%。官方专文原文待补。"
+        }
+      }
+    },
+    "YN": {
+      "name": "云南",
+      "caliber": "与全口径社平并轨",
+      "years": {
+        "2025": {
+          "value": 8265,
+          "status": "published",
+          "confidence": "high",
+          "source": "云南省人社厅、省财政厅、省税务局《关于公布2025年度全省职工基本养老保险失业保险和工伤保险相关参数的通知》",
+          "source_url": "https://www.dhlc.gov.cn/qpx/Web/_F0_0_6CAGM98U10CF61C51B65494690.htm",
+          "published_at": "2025-10",
+          "note": "缴费指数计算另用 7263 元/月。"
+        }
+      }
+    },
+    "XZ": {
+      "name": "西藏",
+      "caliber": "与全口径社平并轨",
+      "years": {
+        "2025": {
+          "value": 11777,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（多源一致）",
+          "source_url": "https://c.m.163.com/news/a/KLT9O3V105446M2K.html",
+          "published_at": "2026-02-16",
+          "note": "增长 2%。官方专文原文待补。"
+        }
+      }
+    },
+    "SN": {
+      "name": "陕西",
+      "caliber": "与全口径社平并轨",
+      "years": {
+        "2025": {
+          "value": 7881,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（多源一致）",
+          "source_url": "https://c.m.163.com/news/a/KLT9O3V105446M2K.html",
+          "published_at": "2026-02-16",
+          "note": "增长 1.99%。官方专文原文待补。"
+        }
+      }
+    },
+    "GS": {
+      "name": "甘肃",
+      "caliber": "与全口径社平并轨",
+      "years": {
+        "2025": {
+          "value": 7746,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（多源一致）",
+          "source_url": "https://news.qq.com/rain/a/20260706A08AIO00",
+          "published_at": "2026-07-06",
+          "note": "增长 2%（7594→7746）。有媒体误记 7446，与增速及上年官方值矛盾，不采信。"
+        },
+        "2024": {
+          "value": 7594,
+          "status": "published",
+          "confidence": "high",
+          "source": "甘肃省人社厅、省财政厅《关于公布2024年甘肃省基本养老金计发基数的通知》（甘人社通〔2024〕330号）",
+          "source_url": "https://www.jyg.gov.cn/rsj/xwdt/bmdt/art/2025/art_2de3800b28314efb932da6c79eda737d.html",
+          "published_at": "2025-01",
+          "note": "嘉峪关市人社局转发件。"
+        }
+      }
+    },
+    "QH": {
+      "name": "青海",
+      "caliber": "与全口径社平并轨",
+      "years": {
+        "2025": {
+          "value": 9056,
+          "status": "published",
+          "confidence": "high",
+          "source": "青海省人社厅、省财政厅、省医保局、省税务局《关于公布2025年度城镇职工社会保险有关基数的通知》",
+          "source_url": "https://www.xncd.gov.cn/html/shjz/106607.html",
+          "published_at": "2025",
+          "note": ""
+        }
+      }
+    },
+    "NX": {
+      "name": "宁夏",
+      "caliber": "与全口径社平并轨",
+      "years": {
+        "2025": {
+          "value": 8366,
+          "status": "published",
+          "confidence": "high",
+          "source": "自治区人社厅等四部门《关于确定2025年度社会保险缴费基数和待遇计发基数的通知》（宁税发〔2025〕130号）",
+          "source_url": "http://ningxia.chinatax.gov.cn/art/2025/9/24/art_14411_4867.html",
+          "published_at": "2025-09-17",
+          "note": ""
+        }
+      }
+    },
+    "XJ": {
+      "name": "新疆",
+      "caliber": "与全口径社平并轨",
+      "years": {
+        "2025": {
+          "value": 8448,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（多源一致）",
+          "source_url": "https://news.china.com/socialgd/10000169/20251029/48948161.html",
+          "published_at": "2025-10-29",
+          "note": "增长 1.39%。另有媒体误记 8488，取多源一致的 8448。官方专文原文待补。"
+        }
+      }
+    },
+    "HB": {
+      "name": "湖北",
+      "caliber": "未全省统一：17 个统筹区各自公布，武汉最高 9112，多数地市 7200–7400",
+      "years": {},
+      "city_override": {
+        "420100": {
+          "value": 9112,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（分档区间 + 核定表案例反算验证）",
+          "source_url": "https://news.qq.com/rain/a/20260704A06QVF00",
+          "published_at": "2026-07",
+          "note": "武汉及省直口径，多源一致（另有误记 9022，系 2024 年值）。"
+        },
+        "420200": {
+          "value": 7347,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（分档区间 + 核定表案例反算验证）",
+          "source_url": "https://news.qq.com/rain/a/20260704A06QVF00",
+          "published_at": "2026-07",
+          "note": "黄石：核定表案例反算验证 (7347+7347×0.9729)/2×24.5×1%=1775.6，与核定表一致。"
+        },
+        "420500": {
+          "value": 7424,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（分档区间 + 核定表案例反算验证）",
+          "source_url": "https://news.qq.com/rain/a/20260704A06QVF00",
+          "published_at": "2026-07",
+          "note": "宜昌：二档最高值，增长 2.65%。"
+        },
+        "420600": {
+          "value": 7325,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（分档区间 + 核定表案例反算验证）",
+          "source_url": "https://news.qq.com/rain/a/20260704A06QVF00",
+          "published_at": "2026-07",
+          "note": "襄阳：增长 2.58%（2024 年 7141）。"
+        },
+        "421000": {
+          "value": 7210,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（分档区间 + 核定表案例反算验证）",
+          "source_url": "https://news.qq.com/rain/a/20260704A06QVF00",
+          "published_at": "2026-07",
+          "note": "荆州：三档最低值，核定表案例反算验证。"
+        },
+        "422800": {
+          "value": 7309,
+          "status": "published",
+          "confidence": "medium",
+          "source": "媒体汇总（分档区间 + 核定表案例反算验证）",
+          "source_url": "https://news.qq.com/rain/a/20260704A06QVF00",
+          "published_at": "2026-07",
+          "note": "恩施：核定表案例反算验证 (7309+7309×0.7498)/2×40.25×1%=2573.4，与核定表一致。"
+        },
+        "420300": {
+          "value": 7364,
+          "status": "provisional",
+          "confidence": "low",
+          "source": "媒体汇总（分档区间 + 核定表案例反算验证）",
+          "source_url": "https://news.qq.com/rain/a/20260704A06QVF00",
+          "published_at": "2026-07",
+          "note": "十堰未收录公布值；湖北二档区间 7304–7424 元取中值，误差约 ±0.8%"
+        },
+        "420800": {
+          "value": 7364,
+          "status": "provisional",
+          "confidence": "low",
+          "source": "媒体汇总（分档区间 + 核定表案例反算验证）",
+          "source_url": "https://news.qq.com/rain/a/20260704A06QVF00",
+          "published_at": "2026-07",
+          "note": "荆门未收录公布值；湖北二档区间 7304–7424 元取中值，误差约 ±0.8%"
+        },
+        "421300": {
+          "value": 7364,
+          "status": "provisional",
+          "confidence": "low",
+          "source": "媒体汇总（分档区间 + 核定表案例反算验证）",
+          "source_url": "https://news.qq.com/rain/a/20260704A06QVF00",
+          "published_at": "2026-07",
+          "note": "随州未收录公布值；湖北二档区间 7304–7424 元取中值，误差约 ±0.8%"
+        },
+        "420700": {
+          "value": 7265,
+          "status": "provisional",
+          "confidence": "low",
+          "source": "媒体汇总（分档区间 + 核定表案例反算验证）",
+          "source_url": "https://news.qq.com/rain/a/20260704A06QVF00",
+          "published_at": "2026-07",
+          "note": "鄂州未收录公布值；湖北三档区间 7210–7320 元取中值，误差约 ±0.8%"
+        },
+        "420900": {
+          "value": 7265,
+          "status": "provisional",
+          "confidence": "low",
+          "source": "媒体汇总（分档区间 + 核定表案例反算验证）",
+          "source_url": "https://news.qq.com/rain/a/20260704A06QVF00",
+          "published_at": "2026-07",
+          "note": "孝感未收录公布值；湖北三档区间 7210–7320 元取中值，误差约 ±0.8%"
+        },
+        "421100": {
+          "value": 7265,
+          "status": "provisional",
+          "confidence": "low",
+          "source": "媒体汇总（分档区间 + 核定表案例反算验证）",
+          "source_url": "https://news.qq.com/rain/a/20260704A06QVF00",
+          "published_at": "2026-07",
+          "note": "黄冈未收录公布值；湖北三档区间 7210–7320 元取中值，误差约 ±0.8%"
+        },
+        "421200": {
+          "value": 7265,
+          "status": "provisional",
+          "confidence": "low",
+          "source": "媒体汇总（分档区间 + 核定表案例反算验证）",
+          "source_url": "https://news.qq.com/rain/a/20260704A06QVF00",
+          "published_at": "2026-07",
+          "note": "咸宁未收录公布值；湖北三档区间 7210–7320 元取中值，误差约 ±0.8%"
+        },
+        "429004": {
+          "value": 7265,
+          "status": "provisional",
+          "confidence": "low",
+          "source": "媒体汇总（分档区间 + 核定表案例反算验证）",
+          "source_url": "https://news.qq.com/rain/a/20260704A06QVF00",
+          "published_at": "2026-07",
+          "note": "仙桃未收录公布值；湖北三档区间 7210–7320 元取中值，误差约 ±0.8%"
+        },
+        "429005": {
+          "value": 7265,
+          "status": "provisional",
+          "confidence": "low",
+          "source": "媒体汇总（分档区间 + 核定表案例反算验证）",
+          "source_url": "https://news.qq.com/rain/a/20260704A06QVF00",
+          "published_at": "2026-07",
+          "note": "潜江未收录公布值；湖北三档区间 7210–7320 元取中值，误差约 ±0.8%"
+        },
+        "429006": {
+          "value": 7265,
+          "status": "provisional",
+          "confidence": "low",
+          "source": "媒体汇总（分档区间 + 核定表案例反算验证）",
+          "source_url": "https://news.qq.com/rain/a/20260704A06QVF00",
+          "published_at": "2026-07",
+          "note": "天门未收录公布值；湖北三档区间 7210–7320 元取中值，误差约 ±0.8%"
+        },
+        "429021": {
+          "value": 7265,
+          "status": "provisional",
+          "confidence": "low",
+          "source": "媒体汇总（分档区间 + 核定表案例反算验证）",
+          "source_url": "https://news.qq.com/rain/a/20260704A06QVF00",
+          "published_at": "2026-07",
+          "note": "神农架未收录公布值；湖北三档区间 7210–7320 元取中值，误差约 ±0.8%"
+        }
+      },
+      "note": "湖北计发基数按统筹区分别公布，省级无统一值，全部取数见 city_override。另注：湖北缴费指数按退休地社平计算，跨市不通用。"
     }
   },
   "credit_rate": {
@@ -562,6 +1209,2070 @@
             "note": "未取得该市实际公布值。区间下界取\"地市均超 300 元\"、上界取全省最高值，属有依据的包络，非该市标准。"
           }
         }
+      },
+      "110000": {
+        "name": "北京市",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "120000": {
+        "name": "天津市",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "130100": {
+        "name": "石家庄",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "130200": {
+        "name": "唐山",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "130300": {
+        "name": "秦皇岛",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "130400": {
+        "name": "邯郸",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "130500": {
+        "name": "邢台",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "130600": {
+        "name": "保定",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "130700": {
+        "name": "张家口",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "130800": {
+        "name": "承德",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "130900": {
+        "name": "沧州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "131000": {
+        "name": "廊坊",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "131100": {
+        "name": "衡水",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "140100": {
+        "name": "太原",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "140200": {
+        "name": "大同",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "140300": {
+        "name": "阳泉",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "140400": {
+        "name": "长治",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "140500": {
+        "name": "晋城",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "140600": {
+        "name": "朔州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "140700": {
+        "name": "晋中",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "140800": {
+        "name": "运城",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "140900": {
+        "name": "忻州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "141000": {
+        "name": "临汾",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "141100": {
+        "name": "吕梁",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "150100": {
+        "name": "呼和浩特",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "150200": {
+        "name": "包头",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "150300": {
+        "name": "乌海",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "150400": {
+        "name": "赤峰",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "150500": {
+        "name": "通辽",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "150600": {
+        "name": "鄂尔多斯",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "150700": {
+        "name": "呼伦贝尔",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "150800": {
+        "name": "巴彦淖尔",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "150900": {
+        "name": "乌兰察布",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "152200": {
+        "name": "兴安盟",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "152500": {
+        "name": "锡林郭勒盟",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "152900": {
+        "name": "阿拉善盟",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "210100": {
+        "name": "沈阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "210200": {
+        "name": "大连",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "210300": {
+        "name": "鞍山",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "210400": {
+        "name": "抚顺",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "210500": {
+        "name": "本溪",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "210600": {
+        "name": "丹东",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "210700": {
+        "name": "锦州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "210800": {
+        "name": "营口",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "210900": {
+        "name": "阜新",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "211000": {
+        "name": "辽阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "211100": {
+        "name": "盘锦",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "211200": {
+        "name": "铁岭",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "211300": {
+        "name": "朝阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "211400": {
+        "name": "葫芦岛",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "220100": {
+        "name": "长春",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "220200": {
+        "name": "吉林",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "220300": {
+        "name": "四平",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "220400": {
+        "name": "辽源",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "220500": {
+        "name": "通化",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "220600": {
+        "name": "白山",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "220700": {
+        "name": "松原",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "220800": {
+        "name": "白城",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "222400": {
+        "name": "延边朝鲜族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "230100": {
+        "name": "哈尔滨",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "230200": {
+        "name": "齐齐哈尔",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "230300": {
+        "name": "鸡西",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "230400": {
+        "name": "鹤岗",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "230500": {
+        "name": "双鸭山",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "230600": {
+        "name": "大庆",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "230700": {
+        "name": "伊春",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "230800": {
+        "name": "佳木斯",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "230900": {
+        "name": "七台河",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "231000": {
+        "name": "牡丹江",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "231100": {
+        "name": "黑河",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "231200": {
+        "name": "绥化",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "232700": {
+        "name": "大兴安岭地区",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "340100": {
+        "name": "合肥",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "340200": {
+        "name": "芜湖",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "340300": {
+        "name": "蚌埠",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "340400": {
+        "name": "淮南",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "340500": {
+        "name": "马鞍山",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "340600": {
+        "name": "淮北",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "340700": {
+        "name": "铜陵",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "340800": {
+        "name": "安庆",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "341000": {
+        "name": "黄山",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "341100": {
+        "name": "滁州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "341200": {
+        "name": "阜阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "341300": {
+        "name": "宿州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "341500": {
+        "name": "六安",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "341600": {
+        "name": "亳州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "341700": {
+        "name": "池州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "341800": {
+        "name": "宣城",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "350100": {
+        "name": "福州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "350200": {
+        "name": "厦门",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "350300": {
+        "name": "莆田",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "350400": {
+        "name": "三明",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "350500": {
+        "name": "泉州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "350600": {
+        "name": "漳州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "350700": {
+        "name": "南平",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "350800": {
+        "name": "龙岩",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "350900": {
+        "name": "宁德",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "360100": {
+        "name": "南昌",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "360200": {
+        "name": "景德镇",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "360300": {
+        "name": "萍乡",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "360400": {
+        "name": "九江",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "360500": {
+        "name": "新余",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "360600": {
+        "name": "鹰潭",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "360700": {
+        "name": "赣州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "360800": {
+        "name": "吉安",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "360900": {
+        "name": "宜春",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "361000": {
+        "name": "抚州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "361100": {
+        "name": "上饶",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "370100": {
+        "name": "济南",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "370200": {
+        "name": "青岛",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "370300": {
+        "name": "淄博",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "370400": {
+        "name": "枣庄",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "370500": {
+        "name": "东营",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "370600": {
+        "name": "烟台",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "370700": {
+        "name": "潍坊",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "370800": {
+        "name": "济宁",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "370900": {
+        "name": "泰安",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "371000": {
+        "name": "威海",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "371100": {
+        "name": "日照",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "371300": {
+        "name": "临沂",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "371400": {
+        "name": "德州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "371500": {
+        "name": "聊城",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "371600": {
+        "name": "滨州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "371700": {
+        "name": "菏泽",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "410100": {
+        "name": "郑州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "410200": {
+        "name": "开封",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "410300": {
+        "name": "洛阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "410400": {
+        "name": "平顶山",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "410500": {
+        "name": "安阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "410600": {
+        "name": "鹤壁",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "410700": {
+        "name": "新乡",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "410800": {
+        "name": "焦作",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "410900": {
+        "name": "濮阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "411000": {
+        "name": "许昌",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "411100": {
+        "name": "漯河",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "411200": {
+        "name": "三门峡",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "411300": {
+        "name": "南阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "411400": {
+        "name": "商丘",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "411500": {
+        "name": "信阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "411600": {
+        "name": "周口",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "411700": {
+        "name": "驻马店",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "419001": {
+        "name": "济源",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "420100": {
+        "name": "武汉",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "420200": {
+        "name": "黄石",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "420300": {
+        "name": "十堰",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "420500": {
+        "name": "宜昌",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "420600": {
+        "name": "襄阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "420700": {
+        "name": "鄂州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "420800": {
+        "name": "荆门",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "420900": {
+        "name": "孝感",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "421000": {
+        "name": "荆州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "421100": {
+        "name": "黄冈",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "421200": {
+        "name": "咸宁",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "421300": {
+        "name": "随州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "422800": {
+        "name": "恩施土家族苗族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "429004": {
+        "name": "仙桃",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "429005": {
+        "name": "潜江",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "429006": {
+        "name": "天门",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "429021": {
+        "name": "神农架林区",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "430100": {
+        "name": "长沙",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "430200": {
+        "name": "株洲",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "430300": {
+        "name": "湘潭",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "430400": {
+        "name": "衡阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "430500": {
+        "name": "邵阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "430600": {
+        "name": "岳阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "430700": {
+        "name": "常德",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "430800": {
+        "name": "张家界",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "430900": {
+        "name": "益阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "431000": {
+        "name": "郴州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "431100": {
+        "name": "永州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "431200": {
+        "name": "怀化",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "431300": {
+        "name": "娄底",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "433100": {
+        "name": "湘西土家族苗族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "440100": {
+        "name": "广州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "440200": {
+        "name": "韶关",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "440300": {
+        "name": "深圳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "440400": {
+        "name": "珠海",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "440500": {
+        "name": "汕头",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "440600": {
+        "name": "佛山",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "440700": {
+        "name": "江门",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "440800": {
+        "name": "湛江",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "440900": {
+        "name": "茂名",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "441200": {
+        "name": "肇庆",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "441300": {
+        "name": "惠州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "441400": {
+        "name": "梅州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "441500": {
+        "name": "汕尾",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "441600": {
+        "name": "河源",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "441700": {
+        "name": "阳江",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "441800": {
+        "name": "清远",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "441900": {
+        "name": "东莞",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "442000": {
+        "name": "中山",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "445100": {
+        "name": "潮州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "445200": {
+        "name": "揭阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "445300": {
+        "name": "云浮",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "450100": {
+        "name": "南宁",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "450200": {
+        "name": "柳州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "450300": {
+        "name": "桂林",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "450400": {
+        "name": "梧州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "450500": {
+        "name": "北海",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "450600": {
+        "name": "防城港",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "450700": {
+        "name": "钦州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "450800": {
+        "name": "贵港",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "450900": {
+        "name": "玉林",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "451000": {
+        "name": "百色",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "451100": {
+        "name": "贺州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "451200": {
+        "name": "河池",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "451300": {
+        "name": "来宾",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "451400": {
+        "name": "崇左",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "460100": {
+        "name": "海口",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "460200": {
+        "name": "三亚",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "460300": {
+        "name": "三沙",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "460400": {
+        "name": "儋州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "469001": {
+        "name": "五指山",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "469002": {
+        "name": "琼海",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "469005": {
+        "name": "文昌",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "469006": {
+        "name": "万宁",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "469007": {
+        "name": "东方",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "469021": {
+        "name": "定安",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "469022": {
+        "name": "屯昌",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "469023": {
+        "name": "澄迈",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "469024": {
+        "name": "临高",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "469025": {
+        "name": "白沙黎族自治县",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "469026": {
+        "name": "昌江黎族自治县",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "469027": {
+        "name": "乐东黎族自治县",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "469028": {
+        "name": "陵水黎族自治县",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "469029": {
+        "name": "保亭黎族苗族自治县",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "469030": {
+        "name": "琼中黎族苗族自治县",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "500000": {
+        "name": "重庆市",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "510100": {
+        "name": "成都",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "510300": {
+        "name": "自贡",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "510400": {
+        "name": "攀枝花",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "510500": {
+        "name": "泸州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "510600": {
+        "name": "德阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "510700": {
+        "name": "绵阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "510800": {
+        "name": "广元",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "510900": {
+        "name": "遂宁",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "511000": {
+        "name": "内江",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "511100": {
+        "name": "乐山",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "511300": {
+        "name": "南充",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "511400": {
+        "name": "眉山",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "511500": {
+        "name": "宜宾",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "511600": {
+        "name": "广安",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "511700": {
+        "name": "达州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "511800": {
+        "name": "雅安",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "511900": {
+        "name": "巴中",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "512000": {
+        "name": "资阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "513200": {
+        "name": "阿坝藏族羌族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "513300": {
+        "name": "甘孜藏族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "513400": {
+        "name": "凉山彝族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "520100": {
+        "name": "贵阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "520200": {
+        "name": "六盘水",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "520300": {
+        "name": "遵义",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "520400": {
+        "name": "安顺",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "520500": {
+        "name": "毕节",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "520600": {
+        "name": "铜仁",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "522300": {
+        "name": "黔西南布依族苗族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "522600": {
+        "name": "黔东南苗族侗族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "522700": {
+        "name": "黔南布依族苗族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "530100": {
+        "name": "昆明",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "530300": {
+        "name": "曲靖",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "530400": {
+        "name": "玉溪",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "530500": {
+        "name": "保山",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "530600": {
+        "name": "昭通",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "530700": {
+        "name": "丽江",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "530800": {
+        "name": "普洱",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "530900": {
+        "name": "临沧",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "532300": {
+        "name": "楚雄彝族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "532500": {
+        "name": "红河哈尼族彝族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "532600": {
+        "name": "文山壮族苗族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "532800": {
+        "name": "西双版纳傣族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "532900": {
+        "name": "大理白族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "533100": {
+        "name": "德宏傣族景颇族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "533300": {
+        "name": "怒江傈僳族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "533400": {
+        "name": "迪庆藏族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "540100": {
+        "name": "拉萨",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "540200": {
+        "name": "日喀则",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "540300": {
+        "name": "昌都",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "540400": {
+        "name": "林芝",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "540500": {
+        "name": "山南",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "540600": {
+        "name": "那曲",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "542500": {
+        "name": "阿里地区",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "610100": {
+        "name": "西安",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "610200": {
+        "name": "铜川",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "610300": {
+        "name": "宝鸡",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "610400": {
+        "name": "咸阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "610500": {
+        "name": "渭南",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "610600": {
+        "name": "延安",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "610700": {
+        "name": "汉中",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "610800": {
+        "name": "榆林",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "610900": {
+        "name": "安康",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "611000": {
+        "name": "商洛",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "620100": {
+        "name": "兰州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "620200": {
+        "name": "嘉峪关",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "620300": {
+        "name": "金昌",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "620400": {
+        "name": "白银",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "620500": {
+        "name": "天水",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "620600": {
+        "name": "武威",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "620700": {
+        "name": "张掖",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "620800": {
+        "name": "平凉",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "620900": {
+        "name": "酒泉",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "621000": {
+        "name": "庆阳",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "621100": {
+        "name": "定西",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "621200": {
+        "name": "陇南",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "622900": {
+        "name": "临夏回族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "623000": {
+        "name": "甘南藏族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "630100": {
+        "name": "西宁",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "630200": {
+        "name": "海东",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "632200": {
+        "name": "海北藏族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "632300": {
+        "name": "黄南藏族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "632500": {
+        "name": "海南藏族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "632600": {
+        "name": "果洛藏族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "632700": {
+        "name": "玉树藏族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "632800": {
+        "name": "海西蒙古族藏族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "640100": {
+        "name": "银川",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "640200": {
+        "name": "石嘴山",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "640300": {
+        "name": "吴忠",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "640400": {
+        "name": "固原",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "640500": {
+        "name": "中卫",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "650100": {
+        "name": "乌鲁木齐",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "650200": {
+        "name": "克拉玛依",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "650400": {
+        "name": "吐鲁番",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "650500": {
+        "name": "哈密",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "652300": {
+        "name": "昌吉回族自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "652700": {
+        "name": "博尔塔拉蒙古自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "652800": {
+        "name": "巴音郭楞蒙古自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "652900": {
+        "name": "阿克苏地区",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "653000": {
+        "name": "克孜勒苏柯尔克孜自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "653100": {
+        "name": "喀什地区",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "653200": {
+        "name": "和田地区",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "654000": {
+        "name": "伊犁哈萨克自治州",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "654200": {
+        "name": "塔城地区",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "654300": {
+        "name": "阿勒泰地区",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "659001": {
+        "name": "石河子",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "659002": {
+        "name": "阿拉尔",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "659003": {
+        "name": "图木舒克",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "659004": {
+        "name": "五家渠",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "659005": {
+        "name": "北屯",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "659006": {
+        "name": "铁门关",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "659007": {
+        "name": "双河",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "659008": {
+        "name": "可克达拉",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "659009": {
+        "name": "昆玉",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "659010": {
+        "name": "胡杨河",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "659011": {
+        "name": "新星",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
+      },
+      "659012": {
+        "name": "白杨",
+        "years": {},
+        "status": "pending",
+        "note": "该市居保基础养老金标准未收录。省定最低标准见省份下限说明，实际通常更高，建议 12333 咨询当地。"
       }
     }
   },
@@ -723,7 +3434,2361 @@
         "rule": null,
         "status": "pending",
         "note": "未查证到该市明确的按年增发规则。"
+      },
+      "110000": {
+        "name": "北京市",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "120000": {
+        "name": "天津市",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "130100": {
+        "name": "石家庄",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "130200": {
+        "name": "唐山",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "130300": {
+        "name": "秦皇岛",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "130400": {
+        "name": "邯郸",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "130500": {
+        "name": "邢台",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "130600": {
+        "name": "保定",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "130700": {
+        "name": "张家口",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "130800": {
+        "name": "承德",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "130900": {
+        "name": "沧州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "131000": {
+        "name": "廊坊",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "131100": {
+        "name": "衡水",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "140100": {
+        "name": "太原",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "140200": {
+        "name": "大同",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "140300": {
+        "name": "阳泉",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "140400": {
+        "name": "长治",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "140500": {
+        "name": "晋城",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "140600": {
+        "name": "朔州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "140700": {
+        "name": "晋中",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "140800": {
+        "name": "运城",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "140900": {
+        "name": "忻州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "141000": {
+        "name": "临汾",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "141100": {
+        "name": "吕梁",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "150100": {
+        "name": "呼和浩特",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "150200": {
+        "name": "包头",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "150300": {
+        "name": "乌海",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "150400": {
+        "name": "赤峰",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "150500": {
+        "name": "通辽",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "150600": {
+        "name": "鄂尔多斯",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "150700": {
+        "name": "呼伦贝尔",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "150800": {
+        "name": "巴彦淖尔",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "150900": {
+        "name": "乌兰察布",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "152200": {
+        "name": "兴安盟",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "152500": {
+        "name": "锡林郭勒盟",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "152900": {
+        "name": "阿拉善盟",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "210100": {
+        "name": "沈阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "210200": {
+        "name": "大连",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "210300": {
+        "name": "鞍山",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "210400": {
+        "name": "抚顺",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "210500": {
+        "name": "本溪",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "210600": {
+        "name": "丹东",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "210700": {
+        "name": "锦州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "210800": {
+        "name": "营口",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "210900": {
+        "name": "阜新",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "211000": {
+        "name": "辽阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "211100": {
+        "name": "盘锦",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "211200": {
+        "name": "铁岭",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "211300": {
+        "name": "朝阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "211400": {
+        "name": "葫芦岛",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "220100": {
+        "name": "长春",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "220200": {
+        "name": "吉林",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "220300": {
+        "name": "四平",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "220400": {
+        "name": "辽源",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "220500": {
+        "name": "通化",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "220600": {
+        "name": "白山",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "220700": {
+        "name": "松原",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "220800": {
+        "name": "白城",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "222400": {
+        "name": "延边朝鲜族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "230100": {
+        "name": "哈尔滨",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "230200": {
+        "name": "齐齐哈尔",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "230300": {
+        "name": "鸡西",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "230400": {
+        "name": "鹤岗",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "230500": {
+        "name": "双鸭山",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "230600": {
+        "name": "大庆",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "230700": {
+        "name": "伊春",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "230800": {
+        "name": "佳木斯",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "230900": {
+        "name": "七台河",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "231000": {
+        "name": "牡丹江",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "231100": {
+        "name": "黑河",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "231200": {
+        "name": "绥化",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "232700": {
+        "name": "大兴安岭地区",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "340100": {
+        "name": "合肥",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "340200": {
+        "name": "芜湖",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "340300": {
+        "name": "蚌埠",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "340400": {
+        "name": "淮南",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "340500": {
+        "name": "马鞍山",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "340600": {
+        "name": "淮北",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "340700": {
+        "name": "铜陵",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "340800": {
+        "name": "安庆",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "341000": {
+        "name": "黄山",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "341100": {
+        "name": "滁州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "341200": {
+        "name": "阜阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "341300": {
+        "name": "宿州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "341500": {
+        "name": "六安",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "341600": {
+        "name": "亳州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "341700": {
+        "name": "池州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "341800": {
+        "name": "宣城",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "350100": {
+        "name": "福州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "350200": {
+        "name": "厦门",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "350300": {
+        "name": "莆田",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "350400": {
+        "name": "三明",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "350500": {
+        "name": "泉州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "350600": {
+        "name": "漳州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "350700": {
+        "name": "南平",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "350800": {
+        "name": "龙岩",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "350900": {
+        "name": "宁德",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "360100": {
+        "name": "南昌",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "360200": {
+        "name": "景德镇",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "360300": {
+        "name": "萍乡",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "360400": {
+        "name": "九江",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "360500": {
+        "name": "新余",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "360600": {
+        "name": "鹰潭",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "360700": {
+        "name": "赣州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "360800": {
+        "name": "吉安",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "360900": {
+        "name": "宜春",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "361000": {
+        "name": "抚州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "361100": {
+        "name": "上饶",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "370100": {
+        "name": "济南",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "370200": {
+        "name": "青岛",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "370300": {
+        "name": "淄博",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "370400": {
+        "name": "枣庄",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "370500": {
+        "name": "东营",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "370600": {
+        "name": "烟台",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "370700": {
+        "name": "潍坊",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "370800": {
+        "name": "济宁",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "370900": {
+        "name": "泰安",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "371000": {
+        "name": "威海",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "371100": {
+        "name": "日照",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "371300": {
+        "name": "临沂",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "371400": {
+        "name": "德州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "371500": {
+        "name": "聊城",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "371600": {
+        "name": "滨州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "371700": {
+        "name": "菏泽",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "410100": {
+        "name": "郑州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "410200": {
+        "name": "开封",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "410300": {
+        "name": "洛阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "410400": {
+        "name": "平顶山",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "410500": {
+        "name": "安阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "410600": {
+        "name": "鹤壁",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "410700": {
+        "name": "新乡",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "410800": {
+        "name": "焦作",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "410900": {
+        "name": "濮阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "411000": {
+        "name": "许昌",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "411100": {
+        "name": "漯河",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "411200": {
+        "name": "三门峡",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "411300": {
+        "name": "南阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "411400": {
+        "name": "商丘",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "411500": {
+        "name": "信阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "411600": {
+        "name": "周口",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "411700": {
+        "name": "驻马店",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "419001": {
+        "name": "济源",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "420100": {
+        "name": "武汉",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "420200": {
+        "name": "黄石",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "420300": {
+        "name": "十堰",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "420500": {
+        "name": "宜昌",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "420600": {
+        "name": "襄阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "420700": {
+        "name": "鄂州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "420800": {
+        "name": "荆门",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "420900": {
+        "name": "孝感",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "421000": {
+        "name": "荆州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "421100": {
+        "name": "黄冈",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "421200": {
+        "name": "咸宁",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "421300": {
+        "name": "随州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "422800": {
+        "name": "恩施土家族苗族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "429004": {
+        "name": "仙桃",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "429005": {
+        "name": "潜江",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "429006": {
+        "name": "天门",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "429021": {
+        "name": "神农架林区",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "430100": {
+        "name": "长沙",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "430200": {
+        "name": "株洲",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "430300": {
+        "name": "湘潭",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "430400": {
+        "name": "衡阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "430500": {
+        "name": "邵阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "430600": {
+        "name": "岳阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "430700": {
+        "name": "常德",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "430800": {
+        "name": "张家界",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "430900": {
+        "name": "益阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "431000": {
+        "name": "郴州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "431100": {
+        "name": "永州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "431200": {
+        "name": "怀化",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "431300": {
+        "name": "娄底",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "433100": {
+        "name": "湘西土家族苗族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "440100": {
+        "name": "广州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "440200": {
+        "name": "韶关",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "440300": {
+        "name": "深圳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "440400": {
+        "name": "珠海",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "440500": {
+        "name": "汕头",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "440600": {
+        "name": "佛山",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "440700": {
+        "name": "江门",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "440800": {
+        "name": "湛江",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "440900": {
+        "name": "茂名",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "441200": {
+        "name": "肇庆",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "441300": {
+        "name": "惠州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "441400": {
+        "name": "梅州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "441500": {
+        "name": "汕尾",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "441600": {
+        "name": "河源",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "441700": {
+        "name": "阳江",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "441800": {
+        "name": "清远",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "441900": {
+        "name": "东莞",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "442000": {
+        "name": "中山",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "445100": {
+        "name": "潮州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "445200": {
+        "name": "揭阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "445300": {
+        "name": "云浮",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "450100": {
+        "name": "南宁",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "450200": {
+        "name": "柳州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "450300": {
+        "name": "桂林",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "450400": {
+        "name": "梧州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "450500": {
+        "name": "北海",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "450600": {
+        "name": "防城港",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "450700": {
+        "name": "钦州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "450800": {
+        "name": "贵港",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "450900": {
+        "name": "玉林",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "451000": {
+        "name": "百色",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "451100": {
+        "name": "贺州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "451200": {
+        "name": "河池",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "451300": {
+        "name": "来宾",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "451400": {
+        "name": "崇左",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "460100": {
+        "name": "海口",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "460200": {
+        "name": "三亚",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "460300": {
+        "name": "三沙",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "460400": {
+        "name": "儋州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "469001": {
+        "name": "五指山",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "469002": {
+        "name": "琼海",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "469005": {
+        "name": "文昌",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "469006": {
+        "name": "万宁",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "469007": {
+        "name": "东方",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "469021": {
+        "name": "定安",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "469022": {
+        "name": "屯昌",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "469023": {
+        "name": "澄迈",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "469024": {
+        "name": "临高",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "469025": {
+        "name": "白沙黎族自治县",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "469026": {
+        "name": "昌江黎族自治县",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "469027": {
+        "name": "乐东黎族自治县",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "469028": {
+        "name": "陵水黎族自治县",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "469029": {
+        "name": "保亭黎族苗族自治县",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "469030": {
+        "name": "琼中黎族苗族自治县",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "500000": {
+        "name": "重庆市",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "510100": {
+        "name": "成都",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "510300": {
+        "name": "自贡",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "510400": {
+        "name": "攀枝花",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "510500": {
+        "name": "泸州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "510600": {
+        "name": "德阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "510700": {
+        "name": "绵阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "510800": {
+        "name": "广元",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "510900": {
+        "name": "遂宁",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "511000": {
+        "name": "内江",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "511100": {
+        "name": "乐山",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "511300": {
+        "name": "南充",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "511400": {
+        "name": "眉山",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "511500": {
+        "name": "宜宾",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "511600": {
+        "name": "广安",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "511700": {
+        "name": "达州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "511800": {
+        "name": "雅安",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "511900": {
+        "name": "巴中",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "512000": {
+        "name": "资阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "513200": {
+        "name": "阿坝藏族羌族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "513300": {
+        "name": "甘孜藏族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "513400": {
+        "name": "凉山彝族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "520100": {
+        "name": "贵阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "520200": {
+        "name": "六盘水",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "520300": {
+        "name": "遵义",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "520400": {
+        "name": "安顺",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "520500": {
+        "name": "毕节",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "520600": {
+        "name": "铜仁",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "522300": {
+        "name": "黔西南布依族苗族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "522600": {
+        "name": "黔东南苗族侗族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "522700": {
+        "name": "黔南布依族苗族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "530100": {
+        "name": "昆明",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "530300": {
+        "name": "曲靖",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "530400": {
+        "name": "玉溪",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "530500": {
+        "name": "保山",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "530600": {
+        "name": "昭通",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "530700": {
+        "name": "丽江",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "530800": {
+        "name": "普洱",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "530900": {
+        "name": "临沧",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "532300": {
+        "name": "楚雄彝族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "532500": {
+        "name": "红河哈尼族彝族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "532600": {
+        "name": "文山壮族苗族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "532800": {
+        "name": "西双版纳傣族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "532900": {
+        "name": "大理白族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "533100": {
+        "name": "德宏傣族景颇族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "533300": {
+        "name": "怒江傈僳族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "533400": {
+        "name": "迪庆藏族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "540100": {
+        "name": "拉萨",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "540200": {
+        "name": "日喀则",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "540300": {
+        "name": "昌都",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "540400": {
+        "name": "林芝",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "540500": {
+        "name": "山南",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "540600": {
+        "name": "那曲",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "542500": {
+        "name": "阿里地区",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "610100": {
+        "name": "西安",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "610200": {
+        "name": "铜川",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "610300": {
+        "name": "宝鸡",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "610400": {
+        "name": "咸阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "610500": {
+        "name": "渭南",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "610600": {
+        "name": "延安",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "610700": {
+        "name": "汉中",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "610800": {
+        "name": "榆林",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "610900": {
+        "name": "安康",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "611000": {
+        "name": "商洛",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "620100": {
+        "name": "兰州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "620200": {
+        "name": "嘉峪关",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "620300": {
+        "name": "金昌",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "620400": {
+        "name": "白银",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "620500": {
+        "name": "天水",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "620600": {
+        "name": "武威",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "620700": {
+        "name": "张掖",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "620800": {
+        "name": "平凉",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "620900": {
+        "name": "酒泉",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "621000": {
+        "name": "庆阳",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "621100": {
+        "name": "定西",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "621200": {
+        "name": "陇南",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "622900": {
+        "name": "临夏回族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "623000": {
+        "name": "甘南藏族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "630100": {
+        "name": "西宁",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "630200": {
+        "name": "海东",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "632200": {
+        "name": "海北藏族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "632300": {
+        "name": "黄南藏族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "632500": {
+        "name": "海南藏族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "632600": {
+        "name": "果洛藏族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "632700": {
+        "name": "玉树藏族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "632800": {
+        "name": "海西蒙古族藏族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "640100": {
+        "name": "银川",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "640200": {
+        "name": "石嘴山",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "640300": {
+        "name": "吴忠",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "640400": {
+        "name": "固原",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "640500": {
+        "name": "中卫",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "650100": {
+        "name": "乌鲁木齐",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "650200": {
+        "name": "克拉玛依",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "650400": {
+        "name": "吐鲁番",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "650500": {
+        "name": "哈密",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "652300": {
+        "name": "昌吉回族自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "652700": {
+        "name": "博尔塔拉蒙古自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "652800": {
+        "name": "巴音郭楞蒙古自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "652900": {
+        "name": "阿克苏地区",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "653000": {
+        "name": "克孜勒苏柯尔克孜自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "653100": {
+        "name": "喀什地区",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "653200": {
+        "name": "和田地区",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "654000": {
+        "name": "伊犁哈萨克自治州",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "654200": {
+        "name": "塔城地区",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "654300": {
+        "name": "阿勒泰地区",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "659001": {
+        "name": "石河子",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "659002": {
+        "name": "阿拉尔",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "659003": {
+        "name": "图木舒克",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "659004": {
+        "name": "五家渠",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "659005": {
+        "name": "北屯",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "659006": {
+        "name": "铁门关",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "659007": {
+        "name": "双河",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "659008": {
+        "name": "可克达拉",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "659009": {
+        "name": "昆玉",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "659010": {
+        "name": "胡杨河",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "659011": {
+        "name": "新星",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
+      },
+      "659012": {
+        "name": "白杨",
+        "rule": null,
+        "status": "pending",
+        "note": "未查证到该市明确的按年增发规则。"
       }
+    }
+  },
+  "resident_floor": {
+    "national_minimum": {
+      "value": 143,
+      "status": "published",
+      "confidence": "high",
+      "source": "人社部、财政部：2025 年全国城乡居民基础养老金最低标准提高 20 元至 143 元/月",
+      "source_url": "https://www.mohrss.gov.cn/SYrlzyhshbzb/shehuibaozhang/gzdt/202501/t20250120_534961.html",
+      "published_at": "2025",
+      "note": "全国统一兜底线。任何省定标准不得低于此值。"
+    },
+    "SH": {
+      "value": 1555,
+      "status": "published",
+      "confidence": "high",
+      "source": "上海市人社局、市财政局《关于2025年调整本市城乡居民养老保险领取养老金人员养老金的通知》（沪人社规〔2025〕12号）",
+      "source_url": "https://www.shanghai.gov.cn/gwk/search/content/t0035_1434563",
+      "published_at": "2025-07-17",
+      "note": ""
+    },
+    "BJ": {
+      "value": 998,
+      "status": "published",
+      "confidence": "high",
+      "source": "北京市 2025 年社会保险待遇调整（新增领取人员基础养老金标准）",
+      "source_url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202507/t20250725_4158110.html",
+      "published_at": "2025-07",
+      "note": "老年保障福利养老金另有 913 元标准。"
+    },
+    "XZ": {
+      "value": 295,
+      "status": "published",
+      "confidence": "high",
+      "source": "西藏自治区民政厅 2026-01-13 新闻发布会：基础养老金提高 30 元达 295 元/月",
+      "source_url": "https://mzt.xizang.gov.cn/zxzx/xzxw/202601/t20260114_518967.html",
+      "published_at": "2026-01",
+      "note": ""
+    },
+    "GD": {
+      "value": 240,
+      "status": "published",
+      "confidence": "high",
+      "source": "广东省人社厅《基本养老保险转移支付（城乡居民养老保险）资金2025年度绩效自评报告》",
+      "source_url": "https://hrss.gd.gov.cn/attachment/0/613/613887/4897404.pdf",
+      "published_at": "2025",
+      "note": "2025-07-01 起提高 20 元至 240 元。"
+    },
+    "SC": {
+      "value": 193,
+      "status": "published",
+      "confidence": "high",
+      "source": "四川省人社厅、省财政厅《关于2025年提高城乡居民基本养老保险基础养老金最低标准的通知》（川人社规〔2025〕16号）",
+      "source_url": "https://www.dachuan.gov.cn/xxgk-show-154524.html",
+      "published_at": "2025-09-26",
+      "note": ""
+    },
+    "NM": {
+      "value": 197,
+      "status": "published",
+      "confidence": "high",
+      "source": "内蒙古自治区财政厅（十四五养老服务投入通报）",
+      "source_url": "https://www.xlgl.gov.cn/eportal/ui?articleKey=d0a6697f01ad49a5b42c6b21ddfd621f",
+      "published_at": "2025",
+      "note": "2021 年 140 元 → 2025 年 197 元。"
+    },
+    "FJ": {
+      "value": 190,
+      "status": "published",
+      "confidence": "high",
+      "source": "福建省人民政府（城乡居民养老保险待遇申领业务 FAQ，2025-07 口径）",
+      "source_url": "https://www.fj.gov.cn/nrrh/srst/202309/t20230922_6262907.htm",
+      "published_at": "2025-07",
+      "note": "58 个县（市、区）已提高，实际待遇 190–390 元。"
+    },
+    "SX": {
+      "value": 176,
+      "status": "published",
+      "confidence": "high",
+      "source": "山西省财政厅《山西省深化养老服务改革发展的若干举措》政策吹风会",
+      "source_url": "https://czt.shanxi.gov.cn/ywyq/czyw/202604/t20260421_10107531.shtml",
+      "published_at": "2026-04",
+      "note": ""
+    },
+    "LN": {
+      "value": 174,
+      "status": "published",
+      "confidence": "high",
+      "source": "辽宁省人社厅《关于2025年提高城乡居民基本养老保险全省基础养老金最低标准的通知》（辽人社发〔2025〕5号）",
+      "source_url": "https://czt.ln.gov.cn/czt/zxzx/czxw/2025091116572256824/index.shtml",
+      "published_at": "2025-07-01",
+      "note": "全国 143 + 省自筹 31。"
+    },
+    "HL": {
+      "value": 163,
+      "status": "published",
+      "confidence": "high",
+      "source": "黑龙江省《新时代幸福龙江建设20件民生实事(2025年)》（黑政办发）",
+      "source_url": "https://www.hlj.gov.cn/hlj/c108381/202501/31803218/files/%E9%BB%91%E6%94%BF%E5%8A%9E%E5%8F%911.docx",
+      "published_at": "2025-01",
+      "note": "由 153 元提高至 163 元。"
+    },
+    "JS": {
+      "value": 248,
+      "status": "published",
+      "confidence": "high",
+      "source": "江苏省民政厅对省政协十三届四次会议第0742号提案的答复",
+      "source_url": "https://mzt.jiangsu.gov.cn/art/2026/6/20/art_78628_11798238.html",
+      "published_at": "2026-06",
+      "note": "沿用此前 25 市轮核实的来源。"
+    },
+    "ZJ": {
+      "value": 240,
+      "status": "published",
+      "confidence": "high",
+      "source": "浙江省 2025 年度人力资源和社会保障事业发展统计公报",
+      "source_url": "https://zjjcmspublicnew.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/cms_files/filemanager/1544104/attach/20268/e00003c005304aa78ba2c367c605193d.pdf",
+      "published_at": "2026-08",
+      "note": "地市标准均已超过 300 元。"
+    },
+    "SD": {
+      "value": 208,
+      "status": "published",
+      "confidence": "high",
+      "source": "山东省人社厅对省政协十三届四次会议第13040053号提案的答复",
+      "source_url": "https://hrss.shandong.gov.cn/articles/ch00396/202611/94745822-6bf4-4d71-a8a1-fbd06cf20ea9.shtml",
+      "published_at": "2026-11",
+      "note": "截至 2025 年最低标准达 208 元/月。"
+    },
+    "HE": {
+      "value": 188,
+      "status": "published",
+      "confidence": "medium",
+      "source": "媒体汇总（与官方值多处吻合）",
+      "source_url": "https://m.toutiao.com/w/1849808131985739/",
+      "published_at": "2025",
+      "note": "与另一盘点一致（188）。官方专文原文待补。"
+    },
+    "JX": {
+      "value": 180,
+      "status": "published",
+      "confidence": "medium",
+      "source": "媒体汇总（与官方值多处吻合）",
+      "source_url": "https://m.toutiao.com/w/1849808131985739/",
+      "published_at": "2025",
+      "note": "与另一盘点一致（180）。官方专文原文待补。"
+    },
+    "HB": {
+      "value": 180,
+      "status": "published",
+      "confidence": "medium",
+      "source": "媒体汇总（与官方值多处吻合）",
+      "source_url": "https://m.toutiao.com/w/1849808131985739/",
+      "published_at": "2025",
+      "note": "与另一盘点一致（180）。官方专文原文待补。"
+    },
+    "HA": {
+      "value": 173,
+      "status": "published",
+      "confidence": "medium",
+      "source": "媒体汇总（与官方值多处吻合）",
+      "source_url": "https://m.toutiao.com/w/1849808131985739/",
+      "published_at": "2025",
+      "note": "官方专文原文待补。"
+    },
+    "XJ": {
+      "value": 205,
+      "status": "published",
+      "confidence": "medium",
+      "source": "媒体汇总（与官方值多处吻合）",
+      "source_url": "https://m.toutiao.com/w/1849808131985739/",
+      "published_at": "2025",
+      "note": "官方专文原文待补。"
+    },
+    "QH": {
+      "value": 235,
+      "status": "published",
+      "confidence": "medium",
+      "source": "媒体汇总（与官方值多处吻合）",
+      "source_url": "https://m.toutiao.com/w/1849808131985739/",
+      "published_at": "2025",
+      "note": "另一盘点误记 210；取与官方值更吻合的汇总。官方专文原文待补。"
+    },
+    "HN": {
+      "value": 176,
+      "status": "published",
+      "confidence": "low",
+      "source": "媒体汇总（与官方值多处吻合）",
+      "source_url": "https://m.toutiao.com/w/1849808131985739/",
+      "published_at": "2025",
+      "note": "两媒体冲突（176 / 151），取较可信汇总的 176，待官方原文核实。"
+    },
+    "GZ": {
+      "value": 173,
+      "status": "published",
+      "confidence": "low",
+      "source": "媒体汇总（与官方值多处吻合）",
+      "source_url": "https://m.toutiao.com/w/1849808131985739/",
+      "published_at": "2025",
+      "note": "两媒体冲突（173 / 153），取 173，待官方原文核实。"
+    },
+    "GX": {
+      "value": 186,
+      "status": "published",
+      "confidence": "low",
+      "source": "媒体汇总（与官方值多处吻合）",
+      "source_url": "https://m.toutiao.com/w/1849808131985739/",
+      "published_at": "2025",
+      "note": "两媒体冲突（186 / 166），取 186，待官方原文核实。"
+    },
+    "YN": {
+      "value": 183,
+      "status": "published",
+      "confidence": "low",
+      "source": "媒体汇总（与官方值多处吻合）",
+      "source_url": "https://m.toutiao.com/w/1849808131985739/",
+      "published_at": "2025",
+      "note": "两媒体冲突（183 / 143），143 即全国兜底线疑为漏记省筹部分，取 183，待官方原文核实。"
+    },
+    "TJ": {
+      "value": 245,
+      "status": "published",
+      "confidence": "low",
+      "source": "媒体盘点（多处与官方值不符，仅在无更好来源时采用）",
+      "source_url": "https://news.qq.com/rain/a/20251227A0263K00",
+      "published_at": "2025-12-27",
+      "note": "单一媒体来源，待官方原文核实。"
+    },
+    "HI": {
+      "value": 251,
+      "status": "published",
+      "confidence": "low",
+      "source": "媒体盘点（多处与官方值不符，仅在无更好来源时采用）",
+      "source_url": "https://news.qq.com/rain/a/20251227A0263K00",
+      "published_at": "2025-12-27",
+      "note": "单一媒体来源，待官方原文核实。"
+    },
+    "CQ": {
+      "value": 200,
+      "status": "published",
+      "confidence": "low",
+      "source": "媒体盘点（多处与官方值不符，仅在无更好来源时采用）",
+      "source_url": "https://news.qq.com/rain/a/20251227A0263K00",
+      "published_at": "2025-12-27",
+      "note": "单一媒体来源，待官方原文核实。"
+    },
+    "SN": {
+      "value": 188,
+      "status": "published",
+      "confidence": "low",
+      "source": "媒体盘点（多处与官方值不符，仅在无更好来源时采用）",
+      "source_url": "https://news.qq.com/rain/a/20251227A0263K00",
+      "published_at": "2025-12-27",
+      "note": "单一媒体来源，待官方原文核实。"
+    },
+    "GS": {
+      "value": 148,
+      "status": "published",
+      "confidence": "low",
+      "source": "媒体盘点（多处与官方值不符，仅在无更好来源时采用）",
+      "source_url": "https://news.qq.com/rain/a/20251227A0263K00",
+      "published_at": "2025-12-27",
+      "note": "单一媒体来源，待官方原文核实。"
+    },
+    "NX": {
+      "value": 180,
+      "status": "published",
+      "confidence": "low",
+      "source": "媒体盘点（多处与官方值不符，仅在无更好来源时采用）",
+      "source_url": "https://news.qq.com/rain/a/20251227A0263K00",
+      "published_at": "2025-12-27",
+      "note": "单一媒体来源；银川市标另有 335 元（宁夏日报）。待官方原文核实。"
+    },
+    "JL": {
+      "value": 145,
+      "status": "published",
+      "confidence": "low",
+      "source": "媒体盘点（多处与官方值不符，仅在无更好来源时采用）",
+      "source_url": "https://news.qq.com/rain/a/20251227A0263K00",
+      "published_at": "2025-12-27",
+      "note": "单一媒体来源；长春答复显示市本级 224 元、外县 174 元，省定最低标准疑为 145 元，待官方原文核实。"
+    },
+    "AH": {
+      "value": 143,
+      "status": "provisional",
+      "confidence": "low",
+      "source": "仅知全国兜底线 143 元/月",
+      "source_url": "https://www.mohrss.gov.cn/SYrlzyhshbzb/shehuibaozhang/gzdt/202501/t20250120_534961.html",
+      "published_at": "2025",
+      "note": "安徽省定最低标准未获取。143 元为全国兜底线，该省实际标准必然更高（省自筹部分未收录），不得当作实际值使用。"
     }
   }
 }

@@ -26,7 +26,7 @@ const points = [
 <template>
   <div class="container home">
     <section class="hero">
-      <p class="eyebrow">江浙沪 25 市 · 城镇职工与城乡居民</p>
+      <p class="eyebrow">全国 31 省 369 市 · 城镇职工与城乡居民</p>
       <h1>退休能领多少，<br />先自己算一遍</h1>
       <p class="lede">
         输入你在电子社保卡上查得到的缴费年限与账户余额，
@@ -48,7 +48,7 @@ const points = [
       <ul>
         <li>不替代社保经办机构核定，输出是估算不是核定金额。</li>
         <li>只覆盖 1996 年 1 月后首次参保的「新人」，不含视同缴费年限与过渡性养老金。</li>
-        <li>只覆盖江浙沪 25 市，机关事业单位、企业年金不在范围内。</li>
+        <li>覆盖全国 31 省 369 个市（含地级市与省直辖县级单位）；港澳台社保体系不同，不在范围内。</li>
       </ul>
     </section>
   </div>

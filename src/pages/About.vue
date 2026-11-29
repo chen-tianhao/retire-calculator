@@ -18,25 +18,25 @@ const bases = computed(() =>
   }),
 );
 
-/** 25 市居保基础标准，按省分组 */
+/** 居保数据展示：省级下限 + 该省已收录市级标准的数量 */
 const residentRows = computed(() => {
   const ds = dataset.value;
-  if (!ds) return [] as { province: string; rows: { name: string; text: string; status: string }[] }[];
-  return ds.cities.provinces.map((p) => ({
-    province: p.name,
-    rows: p.cities.map((c) => {
-      const years = ds.official.resident_base.cities[c.code]?.years ?? {};
-      const latest = Object.keys(years).sort().pop();
-      const e = latest ? years[latest] : null;
-      const text =
-        e && e.min != null
-          ? e.max != null && e.max > e.min
-            ? `${e.min} ~ ${e.max}`
-            : `${e.min}`
-          : '待补充';
-      return { name: c.name, text, status: e?.status ?? 'pending' };
-    }),
-  }));
+  if (!ds) return [] as { name: string; floor: string; conf: string; done: number; total: number }[];
+  return ds.cities.provinces.map((p) => {
+    const fl = ds.official.resident_floor?.[p.code];
+    const floorText = fl?.value != null ? `${Math.round(fl.value)}` : '未获取';
+    const done = p.cities.filter((c) => {
+      const e = ds.official.resident_base.cities[c.code]?.years ?? {};
+      return Object.keys(e).length > 0;
+    }).length;
+    return { name: p.name, floor: floorText, conf: fl?.confidence ?? '', done, total: p.cities.length };
+  });
+});
+
+const residentDoneTotal = computed(() => {
+  const ds = dataset.value;
+  if (!ds) return 0;
+  return Object.values(ds.official.resident_base.cities).filter((c) => Object.keys(c.years ?? {}).length > 0).length;
 });
 
 const creditRows = computed(() => {
@@ -77,22 +77,26 @@ const version = computed(() => dataset.value?.policy.policyVersion ?? '—');
         </div>
       </div>
 
-      <h3>各市城乡居民基础养老金（2025 年度，元/月）</h3>
+      <h3>城乡居民基础养老金（省定最低标准）</h3>
       <p class="hint">
-        省定最低标准：江苏 248 元、浙江 240 元；上海全市统一 1555 元。
-        市级上浮差异极大（苏州 705、宿迁 248），选择退休地时请以当地公布值为准。
+        城乡居民基础养老金由地方财政确定。下表为各省 2025 年省定最低标准（下限），
+        各市、县通常在此之上上浮，实际以当地公布为准。市级标准已收录 {{ residentDoneTotal }} 市，其余城市在估算时按省定下限提示、不输出金额。
       </p>
-      <div v-for="group in residentRows" :key="group.province" class="res-group">
-        <p class="res-province">{{ group.province }}</p>
-        <div class="res-grid">
-          <div v-for="r in group.rows" :key="r.name" class="res-item">
-            <span class="res-city">{{ r.name }}</span>
-            <span class="res-value num">{{ r.text }}</span>
-            <DataStatusBadge v-if="r.status !== 'pending'" :status="r.status" />
-            <span v-else class="res-pending">待补</span>
-          </div>
-        </div>
-      </div>
+      <table class="tbl">
+        <thead>
+          <tr><th>省</th><th class="ta-r">省定最低标准（元/月）</th><th class="ta-r">已收录市级标准</th></tr>
+        </thead>
+        <tbody>
+          <tr v-for="r in residentRows" :key="r.name">
+            <td>{{ r.name }}</td>
+            <td class="num ta-r">{{ r.floor }}</td>
+            <td class="num ta-r">{{ r.done }} / {{ r.total }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="hint">
+        省定最低标准含中央确定的 143 元/月（2025 年）+ 省级自筹部分。京沪等直辖市标准显著高于各省。
+      </p>
 
       <h3>个人账户记账利率</h3>
       <p class="hint">

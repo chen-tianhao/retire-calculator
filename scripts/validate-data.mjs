@@ -53,7 +53,10 @@ const CONFIDENCE = ['high', 'medium', 'low'];
 const flatCities = (cities.provinces ?? []).flatMap((p) =>
   (p.cities ?? []).map((c) => ({ ...c, province: p.code, provinceName: p.name })),
 );
-if (flatCities.length !== 25) err('schema', `cities.json 城市数应为 25，实际 ${flatCities.length}`);
+// 全国口径：31 个省级单位、369 个城市级单位（地级 + 省直辖县级）
+if (flatCities.length !== 369) err('schema', `cities.json 城市数应为 369，实际 ${flatCities.length}`);
+else ok();
+if (cities.provinces.length !== 31) err('schema', `cities.json 省级单位应为 31，实际 ${cities.provinces.length}`);
 else ok();
 
 const seenCodes = new Set();
@@ -65,12 +68,17 @@ for (const c of flatCities) {
   if (!c.name) err('schema', `城市 ${c.code} 缺少 name`);
 }
 
-for (const prov of ['JS', 'ZJ', 'SH']) {
+const PROVS = (cities.provinces ?? []).map((p) => p.code);
+const CITY_PROV = new Map(flatCities.map((c) => [c.code, c.province]));
+const BASE_META_KEYS = new Set(['basis', 'caliber_note']);
+
+for (const prov of PROVS) {
   const p = official.pension_base?.[prov];
   if (!p) { err('schema', `official.pension_base 缺少省份 ${prov}`); continue; }
   ok();
   const years = p.years ?? {};
-  if (Object.keys(years).length === 0) err('schema', `${prov} 无任何年度计发基数`);
+  // 湖北模式：无省级年度值但 city_override 全覆盖是合法的（完整性由规则 5b 校验）
+  if (Object.keys(years).length === 0 && Object.keys(p.city_override ?? {}).length === 0) err('schema', `${prov} 无任何年度计发基数`);
   for (const [y, e] of Object.entries(years)) {
     if (!/^\d{4}$/.test(y)) err('schema', `${prov}.${y} 年度键格式非法`);
     if (typeof e.value !== 'number' || !Number.isFinite(e.value)) err('schema', `${prov}.${y} value 非数值`);
@@ -106,23 +114,46 @@ else ok();
 const BASE_MIN = 4000;
 const BASE_MAX = 20000;
 
-for (const prov of ['JS', 'ZJ', 'SH']) {
+const checkBase = (label, e) => {
+  if (!e || e.status === 'pending' || e.value == null) return;
+  if (e.value < BASE_MIN || e.value > BASE_MAX) {
+    err('base-range',
+      `${label} 计发基数 ${e.value} 超出合理区间 [${BASE_MIN}, ${BASE_MAX}]，` +
+      `极可能误填了缴费基数上下限或月平均数`);
+  } else ok();
+};
+
+for (const prov of PROVS) {
   for (const [y, e] of Object.entries(official.pension_base?.[prov]?.years ?? {})) {
-    if (e.status === 'pending') continue;
-    if (e.value < BASE_MIN || e.value > BASE_MAX) {
-      err('base-range',
-        `${prov}.${y} 计发基数 ${e.value} 超出合理区间 [${BASE_MIN}, ${BASE_MAX}]，` +
-        `极可能误填了缴费基数上下限或月平均数`);
-    } else ok();
+    checkBase(`${prov}.${y}`, e);
   }
+  // 市级覆盖（辽宁沈阳大连、吉林长春、山东菏泽、广东深圳、湖北全省）同样要过区间
+  for (const [code, e] of Object.entries(official.pension_base?.[prov]?.city_override ?? {})) {
+    checkBase(`${prov}.city_override.${code}`, e);
+  }
+}
+
+// 省级计发基数：要么有年度值，要么 city_override 全覆盖（湖北模式）
+for (const prov of PROVS) {
+  const p = official.pension_base?.[prov] ?? {};
+  const years = Object.values(p.years ?? {}).filter((e) => e.status !== 'pending' && e.value != null);
+  const over = Object.keys(p.city_override ?? {});
+  if (years.length === 0 && over.length === 0) {
+    err('schema', `pension_base.${prov} 既无年度值也无 city_override`);
+  } else if (years.length === 0) {
+    // 覆盖必须完整到该省所有城市
+    const need = flatCities.filter((c) => c.province === prov).map((c) => c.code);
+    const missing = need.filter((c) => !over.includes(c));
+    if (missing.length) err('schema', `pension_base.${prov} 无省级值且 city_override 缺 ${missing.length} 市：${missing.slice(0, 5).join('、')}…`);
+    else ok();
+  } else ok();
 }
 
 // ---------------------------------------------------------------------------
 // 规则 3：逻辑一致性（居保基础标准 vs 职工计发基数）
 // ---------------------------------------------------------------------------
 for (const [code, c] of Object.entries(official.resident_base?.cities ?? {})) {
-  const provCode = code.slice(0, 2);
-  const prov = provCode === '31' ? 'SH' : provCode === '32' ? 'JS' : provCode === '33' ? 'ZJ' : null;
+  const prov = CITY_PROV.get(code);
   if (!prov) { err('logic', `城市 ${code} 无法映射到省份`); continue; }
   const pb = official.pension_base?.[prov]?.years ?? {};
   const latest = Object.keys(pb).sort().pop();
@@ -212,6 +243,28 @@ for (const [code, c] of Object.entries(official.resident_base?.cities ?? {})) {
 }
 
 // ---------------------------------------------------------------------------
+// 规则 5b：居保省定下限
+// ---------------------------------------------------------------------------
+{
+  const floor = official.resident_floor ?? {};
+  const nat = floor.national_minimum;
+  if (!nat || nat.value !== 143) err('schema', 'resident_floor.national_minimum 应为 143（2025 全国兜底线）');
+  else ok();
+  for (const [prov, e] of Object.entries(floor)) {
+    if (prov === 'national_minimum') continue;
+    if (!PROVS.includes(prov)) { err('schema', `resident_floor 含未知省份 ${prov}`); continue; }
+    if (e.value < 100 || e.value > 2000) err('logic', `resident_floor.${prov} = ${e.value} 超出 [100, 2000]`);
+    else ok();
+    if (e.status === 'published' && e.confidence === 'high' && !e.source_url) {
+      err('source', `resident_floor.${prov} 标记 published/high 但缺原文链接`);
+    } else ok();
+  }
+  const missingFloor = PROVS.filter((p) => !floor[p]);
+  if (missingFloor.length) err('schema', `resident_floor 缺省份：${missingFloor.join('、')}`);
+  else ok();
+}
+
+// ---------------------------------------------------------------------------
 // 规则 6：未完成条目清单
 // ---------------------------------------------------------------------------
 const pendingBase = [];
@@ -234,14 +287,14 @@ const pendingResident = Object.entries(official.resident_base?.cities ?? {})
   .filter(([, c]) => Object.keys(c.years ?? {}).length === 0)
   .map(([code, c]) => `${code} ${c.name}`);
 if (pendingResident.length) {
-  warn('pending', `居保基础养老金未录入 ${pendingResident.length}/25 市：${pendingResident.join('、')}`);
+  warn('pending', `居保基础养老金未录入 ${pendingResident.length}/${flatCities.length} 市：${pendingResident.join('、')}`);
 } else ok();
 
 const pendingIncrement = Object.entries(official.resident_increment?.cities ?? {})
   .filter(([, c]) => c.status === 'pending')
   .map(([code, c]) => `${code} ${c.name}`);
 if (pendingIncrement.length) {
-  warn('pending', `居保缴费年限增发系数未录入 ${pendingIncrement.length}/25 市（多数地区规则为比例制或未公开，属预期缺口）`);
+  warn('pending', `居保缴费年限增发系数未录入 ${pendingIncrement.length}/${flatCities.length} 市（多数地区规则为比例制或未公开，属预期缺口）`);
 } else ok();
 
 // ---------------------------------------------------------------------------

@@ -68,7 +68,9 @@ function latestRealGrowth(prov) {
   return null;
 }
 
-const growthByProvince = ['JS', 'ZJ', 'SH'].map(latestRealGrowth).filter(Boolean);
+// 全国口径：所有省份参与等权平均（各省取最近一次非沿用同比）
+const ALL_PROVS = (cities.provinces ?? []).map((p) => p.code);
+const growthByProvince = ALL_PROVS.map(latestRealGrowth).filter(Boolean);
 const growthMean = growthByProvince.length
   ? growthByProvince.reduce((a, b) => a + b.growth, 0) / growthByProvince.length
   : null;

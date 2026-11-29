@@ -14,7 +14,7 @@ const isInput = computed(() => route.path === '/input');
           <span class="brand-mark" aria-hidden="true">养</span>
           <span class="brand-text">
             <strong>看得懂算得准的养老金待遇估算器</strong>
-            <span class="brand-sub">江浙沪 25 市 · 第三方估算工具</span>
+            <span class="brand-sub">全国 31 省 · 369 市 · 第三方估算工具</span>
           </span>
         </RouterLink>
         <RouterLink v-if="!isInput" to="/input" class="head-cta">开始估算</RouterLink>

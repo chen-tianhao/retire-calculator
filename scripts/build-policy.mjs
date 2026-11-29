@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(__dirname, '../public/data/policy.json');
 
-const POLICY_VERSION = '2026.11.1';
+const POLICY_VERSION = '2026.11.2';
 
 /** 出生年月 → 月序号（1 基） */
 const ym = (y, m) => y * 12 + m;

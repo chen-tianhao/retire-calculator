@@ -245,9 +245,22 @@ export function estimate(input: UserInput, dataset: Dataset, overrides?: EngineO
       blocking: [
         {
           code: 'RESIDENT_DATA_PENDING',
-          message:
-            `${common.input.cityName}的城乡居民基础养老金数据尚未录入，暂无法估算居保路线。` +
-            '建议拨打 12333 咨询当地标准，或使用国家社会保险公共服务平台测算。',
+          message: (() => {
+            // 未收录时给出省定最低标准作参考下限——不输出金额，只说明"至少多少、实际更高"
+            const prov = dataset.cities.provinces.find((p) =>
+              p.cities.some((c) => c.code === input.cityCode),
+            );
+            const floor = prov ? dataset.official.resident_floor?.[prov.code] : undefined;
+            const floorText =
+              floor && floor.value != null
+                ? `${prov!.name}省定最低标准为 ${Math.round(floor.value)} 元/月，该市实际标准通常更高。`
+                : '';
+            return (
+              `${common.input.cityName}的城乡居民基础养老金标准尚未收录，暂无法估算居保路线。` +
+              floorText +
+              '建议拨打 12333 咨询当地标准，或使用国家社会保险公共服务平台测算。'
+            );
+          })(),
           field: 'cityCode',
         },
       ],
