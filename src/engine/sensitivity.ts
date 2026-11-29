@@ -22,6 +22,10 @@ export interface SensitivityCase {
   deltaMinus: number;
   /** 排序依据：正负两个方向中绝对值更大的一个 */
   magnitude: number;
+  /** 正向扰动是否真的改变了结果；false 表示该方向不可行（如已按缴至退休计） */
+  plusAvailable: boolean;
+  /** 负向扰动是否真的改变了结果 */
+  minusAvailable: boolean;
 }
 
 export interface SensitivityReport {
@@ -79,6 +83,9 @@ export function sensitivity(input: UserInput, dataset: Dataset, topN = 3): Sensi
       deltaPlus,
       deltaMinus,
       magnitude: Math.max(Math.abs(deltaPlus), Math.abs(deltaMinus)),
+      // 恰好为 0 说明该方向被约束卡住，不是"没有影响"
+      plusAvailable: up != null && Math.abs(deltaPlus) > 1e-9,
+      minusAvailable: down != null && Math.abs(deltaMinus) > 1e-9,
     });
   };
 

@@ -1,0 +1,10 @@
+name = "pension-estimator"
+compatibility_date = "2026-11-01"
+
+# Cloudflare Pages：纯静态产物 + 可选 Functions
+pages_build_output_dir = "dist"
+
+# 无需 KV / D1 / R2：项目不存任何用户数据
+# 关闭可观测性日志，降低隐私风险（设计文档 12.1）
+[observability]
+enabled = false

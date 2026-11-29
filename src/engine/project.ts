@@ -112,7 +112,7 @@ export function resolvePensionBase(
     const value = latest.entry.value * Math.pow(1 + baseGrowth, gap);
     warnings.push({
       code: 'BASE_PROJECTED',
-      message: `从 ${latest.year} 年度基数 ${latest.entry.value} 元按年增长 ${(baseGrowth * 100).toFixed(1)}% 推算 ${gap} 年至 ${retireYear} 年，结果为推算值`,
+      message: `从 ${latest.year} 年度基数 ${latest.entry.value} 元按年增长 ${(baseGrowth * 100).toFixed(2)}% 推算 ${gap} 年至 ${retireYear} 年，结果为推算值`,
       field: 'cityCode',
     });
     return {

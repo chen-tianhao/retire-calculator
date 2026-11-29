@@ -1,0 +1,3 @@
+# SPA 路由回退：/input、/result 等深层链接直接访问时返回 index.html
+# 已存在的静态文件（/data/*.json、/assets/*）优先命中，不受影响
+/*    /index.html   200
