@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import FormField from '../components/FormField.vue';
 import ExperienceList from '../components/ExperienceList.vue';
+import MonthSelect from '../components/MonthSelect.vue';
 import LiveSummary from '../components/LiveSummary.vue';
 import SectionCard from '../components/SectionCard.vue';
 import DataStatusBadge from '../components/DataStatusBadge.vue';
@@ -161,15 +162,13 @@ function onFlexMonths(e: Event) {
               caution: '填错一个月，计发月数就会差一档。'
             }"
           >
-            <input
+            <MonthSelect
               id="birthYm"
               v-model="form.birthYm"
-              class="field-input"
-              type="month"
               :min="birthMin"
               :max="birthMax"
-            @blur="touch('birthYm')"
-              />
+              @blur="touch('birthYm')"
+            />
           </FormField>
 
           <FormField
@@ -209,16 +208,14 @@ function onFlexMonths(e: Event) {
               caution: '1996 年前已参加工作的，本工具不适用，会低估你的待遇。'
             }"
           >
-            <input
+            <MonthSelect
               id="firstInsuredYm"
               v-model="form.firstInsuredYm"
-              class="field-input"
-              type="month"
               :min="'1996-01'"
               :max="asOfMax"
               :disabled="form.noEmployeeRecord"
-            @blur="touch('firstInsuredYm')"
-              />
+              @blur="touch('firstInsuredYm')"
+            />
             <label class="check-line">
               <input v-model="form.noEmployeeRecord" type="checkbox" />
               <span>我从未参加过职工养老保险（只有居保）</span>

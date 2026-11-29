@@ -10,6 +10,7 @@
  */
 import { computed } from 'vue';
 import FormField from './FormField.vue';
+import MonthSelect from './MonthSelect.vue';
 import {
   addSegment,
   errorsByField,
@@ -87,18 +88,12 @@ function onTypeChange(id: string, type: 'enterprise' | 'flexEmployee' | 'residen
         <div class="seg-grid">
           <label class="mini-field">
             <span class="mini-label">开始年月</span>
-            <input v-model="seg.startYm" class="field-input" type="month" :max="maxYm" />
+            <MonthSelect v-model="seg.startYm" :max="maxYm" />
           </label>
 
           <label class="mini-field">
             <span class="mini-label">结束年月</span>
-            <input
-              v-model="seg.endYm"
-              class="field-input"
-              type="month"
-              :max="maxYm"
-              :disabled="seg.endYm === ''"
-            />
+            <MonthSelect v-model="seg.endYm" :max="maxYm" :disabled="seg.endYm === ''" empty-display="至今" />
           </label>
 
           <label v-if="seg.type !== 'resident'" class="mini-field">
@@ -213,7 +208,7 @@ function onTypeChange(id: string, type: 'enterprise' | 'flexEmployee' | 'residen
         caution: '不要填成今天，除非余额确实是本月查的。'
       }"
     >
-      <input id="balanceAsOfYm" v-model="form.balanceAsOfYm" class="field-input" type="month" :max="maxYm" />
+      <MonthSelect id="balanceAsOfYm" v-model="form.balanceAsOfYm" :max="maxYm" />
     </FormField>
   </div>
 </template>
