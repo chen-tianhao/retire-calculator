@@ -1,10 +1,14 @@
+# Cloudflare Pages 配置
+#
+# 注意：Pages 的 wrangler.toml 校验比 Workers 严格，只接受少数字段。
+# 曾因写入 [observability]（Workers 专用）导致部署在配置校验阶段直接失败：
+#   Configuration file for Pages projects does not support "observability"
+# 该项目为纯静态、无 Functions，也不存在访问日志采集，无需任何可观测性配置。
+
 name = "pension-estimator"
 compatibility_date = "2026-11-01"
 
-# Cloudflare Pages：纯静态产物 + 可选 Functions
+# 构建产物目录；构建命令在 Pages Dashboard 中配置为 `npm run ci`
 pages_build_output_dir = "dist"
 
-# 无需 KV / D1 / R2：项目不存任何用户数据
-# 关闭可观测性日志，降低隐私风险（设计文档 12.1）
-[observability]
-enabled = false
+# 无 KV / D1 / R2：项目不存任何用户数据，因此不需要任何 binding
