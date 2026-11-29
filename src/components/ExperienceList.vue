@@ -158,11 +158,11 @@ function onTypeChange(id: string, type: 'enterprise' | 'flexEmployee' | 'residen
       unit="元"
       :errors="errorsByField.employeeBalance"
       :warnings="warningsByField.employeeBalance"
-      hint="社保只给一个累计数，不按参保段拆分，所以填在这里而不是每段各填一次。"
-      help="{
-        define: '职工基本养老保险个人账户里的本息合计。灵活就业缴费的 20% 中只有 8% 进这个账户。',
-        path: '电子社保卡 → 个人权益记录单 → 个人账户储存额。',
-        caution: '不要填这些年缴的总额，那会显著高估个人账户养老金。'
+      hint="查法：电子社保卡 App 或微信/支付宝小程序 →「个人权益记录单」→ 个人账户储存额。社保只给一个累计数、不按参保段拆分，所以填总额即可。"
+      :help="{
+        define: '职工基本养老保险个人账户里的本息合计（本金 + 利息），就是退休时除以计发月数的那个数。灵活就业缴费的 20% 中只有 8% 进这个账户。',
+        path: '电子社保卡（App，或微信/支付宝小程序）→ 个人权益记录单 → 个人账户储存额；也可用掌上 12333、国家社会保险公共服务平台 si.12333.cn；江浙沪还可分别用「江苏智慧人社」「浙里办」「随申办」查。线上查不到，就带身份证到社保经办窗口打印个人权益记录单。',
+        caution: '不要填这些年缴的总额，那会显著高估个人账户养老金。若记录单上是几个月前的余额，记得同步改「余额数据截止年月」。'
       }"
     >
       <input
@@ -181,9 +181,9 @@ function onTypeChange(id: string, type: 'enterprise' | 'flexEmployee' | 'residen
       unit="元"
       :errors="errorsByField.residentBalance"
       hint="没有居民社保经历可留空。"
-      help="{
+      :help="{
         define: '城乡居民养老保险个人账户余额，含个人缴费、集体补助与政府补贴。',
-        path: '当地人社 App → 居保个人账户。',
+        path: '「江苏智慧人社」「浙里办」「随申办」等当地人社渠道 → 居保个人账户查询；或到乡镇（街道）社保经办机构查询。',
         caution: '与职工账户是两个独立的账户，不要合并填写。'
       }"
     >
@@ -202,7 +202,7 @@ function onTypeChange(id: string, type: 'enterprise' | 'flexEmployee' | 'residen
       for-id="balanceAsOfYm"
       :errors="errorsByField.balanceAsOfYm"
       hint="决定账户从哪一年开始滚存，填错会整体偏移。"
-      help="{
+      :help="{
         define: '上面两个账户余额是哪个月的数据。',
         path: '个人权益记录单的打印月份。',
         caution: '不要填成今天，除非余额确实是本月查的。'

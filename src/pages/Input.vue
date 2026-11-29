@@ -156,7 +156,7 @@ function onFlexMonths(e: Event) {
             required
             :errors="errorsByField.birthYm"
             :warnings="warningsByField.birthYm"
-            help="{
+            :help="{
               define: '按身份证上的出生月份填写，精确到月。它决定你的法定退休时间与计发月数。',
               path: '电子社保卡 → 个人信息，或直接看身份证。',
               caution: '填错一个月，计发月数就会差一档。'
@@ -176,7 +176,7 @@ function onFlexMonths(e: Event) {
             for-id="category"
             required
             hint="不同类别的法定退休年龄与延迟节奏不同，女职工尤须区分岗位性质。"
-            help="{
+            :help="{
               define: '女管理技术岗与原女工人岗的法定退休年龄相差 5 岁，延迟节奏也不同。',
               path: '以人事档案记载的岗位性质为准，或咨询单位人事。',
               caution: '选错类别会导致退休时间相差数年。'
@@ -202,7 +202,7 @@ function onFlexMonths(e: Event) {
             required
             :errors="errorsByField.firstInsuredYm"
             hint="用于判断是否存在视同缴费年限。无职工经历可勾选下方选项。"
-            help="{
+            :help="{
               define: '判断是否属于「新人」：1996 年 1 月后首次参保者不存在视同缴费年限。',
               path: '电子社保卡 → 参保信息 → 最早的一条职工养老参保记录。',
               caution: '1996 年前已参加工作的，本工具不适用，会低估你的待遇。'
@@ -226,7 +226,7 @@ function onFlexMonths(e: Event) {
             label="退休地"
             for-id="cityCode"
             required
-            help="{
+            :help="{
               define: '按退休时办理待遇领取手续的地市选择，决定计发基数。',
               path: '一般为户籍地或最后参保满 10 年的地市。',
               caution: '同一省内计发基数统一，但居保标准按市不同。'
@@ -252,7 +252,7 @@ function onFlexMonths(e: Event) {
             label="退休意愿"
             for-id="retirePreference"
             required
-            help="{
+            :help="{
               define: '法定退休为按对照表年龄退休；弹性提前最长 3 年且不得低于原法定年龄；延后最长 3 年。',
               path: '弹性延后需与单位协商一致。',
               caution: '提前退休须同时满足最低缴费年限，否则无法办理。'
@@ -303,7 +303,7 @@ function onFlexMonths(e: Event) {
             label="退休前是否继续缴费"
             for-id="continuePaying"
             required
-            help="{
+            :help="{
               define: '决定未来缴费年限与账户积累，直接影响路线判定与待遇水平。',
               path: '按你目前的实际就业与缴费打算选择。',
               caution: '选「现在停缴」会显著降低估算结果，这是真实的，不是工具保守。'
@@ -332,7 +332,7 @@ function onFlexMonths(e: Event) {
             label="未来缴费档位"
             for-id="tier"
             :hint="form.continuePaying === 'stopNow' ? '已选择停缴，此项不参与计算。' : '按社平工资的倍数选择，与历史指数的填法不同。'"
-            help="{
+            :help="{
               define: '未来每年按多少比例的社平工资缴费，决定账户新增额。',
               path: '灵活就业可在 60%–300% 之间自选；单位职工一般按实际工资。',
               caution: '这只是未来缴费档位，不能用来替代上面的历史平均指数。'
@@ -346,7 +346,7 @@ function onFlexMonths(e: Event) {
           <FormField
             label="职工侧不足年限时是否延缴"
             for-id="extendIfShort"
-            help="{
+            :help="{
               define: '达到法定退休年龄但不满最低缴费年限时，可延长缴费至满年限，仍按职工标准领取。',
               path: '退休前向参保地社保经办机构申请。',
               caution: '不延缴则需转入城乡居民养老保险，待遇通常明显更低。'

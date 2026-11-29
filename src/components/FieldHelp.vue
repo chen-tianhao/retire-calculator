@@ -106,8 +106,9 @@ onBeforeUnmount(() => {
   position: absolute;
   z-index: 30;
   top: calc(100% + 10px);
-  left: 50%;
-  transform: translateX(-50%);
+  /* 问号位于标签行最右侧，浮层以它为锚向左展开；
+     若按中心对齐，300px 宽会冲出屏幕右缘（实测 520px 视口即溢出） */
+  right: 0;
   width: min(300px, calc(100vw - 48px));
   padding: 12px 14px;
   border: 1px solid var(--line-strong);

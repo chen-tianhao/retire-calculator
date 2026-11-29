@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "养老金待遇估算器 — 江浙沪 25 市，纯前端计算，无数据库",
+  "description": "看得懂算得准的养老金待遇估算器 — 江浙沪 25 市，纯前端计算，无数据库",
   "engines": {
     "node": ">=20"
   },

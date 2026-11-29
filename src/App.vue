@@ -13,7 +13,7 @@ const isInput = computed(() => route.path === '/input');
         <RouterLink to="/" class="brand">
           <span class="brand-mark" aria-hidden="true">养</span>
           <span class="brand-text">
-            <strong>养老金待遇估算器</strong>
+            <strong>看得懂算得准的养老金待遇估算器</strong>
             <span class="brand-sub">江浙沪 25 市 · 第三方估算工具</span>
           </span>
         </RouterLink>
