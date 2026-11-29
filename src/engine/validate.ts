@@ -130,27 +130,47 @@ export function validateInput(
     }
   }
 
-  // 7. 余额与截止年月
-  for (const seg of input.segments) {
-    if (seg.balance < 0) {
-      blocking.push({ code: 'NEGATIVE_BALANCE', message: '个人账户余额不得为负数', field: 'segments' });
-      break;
-    }
+  // 7. 账户余额与截止年月
+  if (input.employeeBalance != null && input.employeeBalance < 0) {
+    blocking.push({ code: 'NEGATIVE_BALANCE', message: '个人账户余额不得为负数', field: 'employeeBalance' });
+  }
+  if (input.residentBalance != null && input.residentBalance < 0) {
+    blocking.push({ code: 'NEGATIVE_BALANCE', message: '居保账户余额不得为负数', field: 'residentBalance' });
   }
 
-  for (const seg of input.segments) {
-    if (!seg.balanceAsOfYm) continue;
+  const asOfRaw = input.balanceAsOfYm ?? input.segments.find((x) => x.balanceAsOfYm)?.balanceAsOfYm ?? null;
+  if (asOfRaw) {
     try {
-      const asOf = toYm(seg.balanceAsOfYm);
-      if (asOf > valYm) {
+      if (toYm(asOfRaw) > valYm) {
         blocking.push({
           code: 'BALANCE_ASOF_FUTURE',
-          message: `余额截止年月 ${seg.balanceAsOfYm} 晚于当前年月 ${fromYm(valYm)}，请复核`,
-          field: 'segments',
+          message: `余额截止年月 ${asOfRaw} 晚于当前年月 ${fromYm(valYm)}，请复核`,
+          field: 'balanceAsOfYm',
         });
       }
     } catch (e) {
-      blocking.push({ code: 'BALANCE_ASOF_INVALID', message: (e as Error).message, field: 'segments' });
+      blocking.push({ code: 'BALANCE_ASOF_INVALID', message: (e as Error).message, field: 'balanceAsOfYm' });
+    }
+  }
+
+  // 7b. 参保经历不得互相重叠，否则年限被重复计算
+  const dated = input.segments
+    .filter((x) => x.startYm && x.endYm !== undefined)
+    .map((x) => {
+      const start = toYm(x.startYm!);
+      const end = x.endYm ? toYm(x.endYm) : valYm;
+      return { start, end, type: x.type };
+    })
+    .sort((a, b) => a.start - b.start);
+
+  for (let i = 1; i < dated.length; i++) {
+    if (dated[i]!.start <= dated[i - 1]!.end) {
+      blocking.push({
+        code: 'SEGMENT_OVERLAP',
+        message: `第 ${i} 段与第 ${i + 1} 段的参保时间重叠（${fromYm(dated[i]!.start)} 早于上一段结束的 ${fromYm(dated[i - 1]!.end)}），年限会被重复计算`,
+        field: 'segments',
+      });
+      break;
     }
   }
 

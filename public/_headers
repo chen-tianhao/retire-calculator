@@ -19,3 +19,10 @@
 
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
+
+# Service Worker 必须每次重新验证，否则更新会被旧缓存锁死
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/manifest.webmanifest
+  Cache-Control: public, max-age=3600

@@ -38,7 +38,7 @@ export function aggregate(segments: ContributionSegment[]): AggregateResult {
 
   for (const seg of segments) {
     const months = Number.isFinite(seg.months) ? Math.max(0, Math.trunc(seg.months)) : 0;
-    const balance = Number.isFinite(seg.balance) ? Math.max(0, seg.balance) : 0;
+    const balance = typeof seg.balance === 'number' && Number.isFinite(seg.balance) ? Math.max(0, seg.balance) : 0;
 
     if (EMPLOYEE_TYPES.has(seg.type)) {
       empMonths += months;

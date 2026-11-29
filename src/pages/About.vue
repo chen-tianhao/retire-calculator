@@ -113,6 +113,22 @@ const version = computed(() => dataset.value?.policy.policyVersion ?? '—');
     </section>
 
     <section>
+      <h2>数据更新与更正</h2>
+      <p>
+        政策数据每年更新一次：各省通常在 9–12 月公布下一年度计发基数，随后本工具同步。
+        每次更新会递增数据版本号（当前 {{ version }}），格式为「年.月.序号」。
+      </p>
+      <p>
+        分享链接里带着生成时的版本号。若你打开的链接来自旧版本，页面顶部会提示「已按当前版本重算」，
+        而不是悄悄给出一个和当初不同的数字。
+      </p>
+      <p class="hint">
+        本工具未设客服渠道。若发现某个数字与官方公告不符，<b>一律以官方公告为准</b>，
+        并可拨打 12333 核实。数据缺口的完整清单见各数值旁的状态标签。
+      </p>
+    </section>
+
+    <section>
       <h2>隐私</h2>
       <ul class="privacy">
         <li>不收集姓名、身份证号、手机号、社保号，没有账号体系。</li>
@@ -133,7 +149,9 @@ const version = computed(() => dataset.value?.policy.policyVersion ?? '—');
       </p>
     </section>
 
-    <p class="version">政策数据版本 {{ version }}</p>
+    <p class="version">
+      政策数据版本 {{ version }}<span class="dot">·</span>本工具为估算，非核定
+    </p>
   </div>
 </template>
 
@@ -299,6 +317,11 @@ section > p {
   font-size: var(--fs-xs) !important;
   line-height: 1.6;
   color: var(--ink-3) !important;
+}
+
+.dot {
+  margin: 0 6px;
+  opacity: 0.45;
 }
 
 .version {

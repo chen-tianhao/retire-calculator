@@ -49,6 +49,9 @@ export function estimate(input: UserInput, dataset: Dataset, overrides?: EngineO
 
   // ---- 汇总与校验 ----
   const agg = aggregate(input.segments);
+  // 账户总额以顶层为准：分段金额只是汇总的中间结果，用户填的是总额
+  if (typeof input.employeeBalance === 'number') agg.employee.balance = input.employeeBalance;
+  if (typeof input.residentBalance === 'number') agg.resident.balance = input.residentBalance;
   const validation = validateInput(input, dataset, valYm, agg);
   if (validation.blocking.length > 0) {
     return { ok: false, blocking: validation.blocking, warnings: validation.warnings };
@@ -65,7 +68,7 @@ export function estimate(input: UserInput, dataset: Dataset, overrides?: EngineO
   const minContribAt = lookupMinContribMonths(policy, retirement.retireYear);
 
   // ---- 账户余额截止年月与可缴费月数 ----
-  const asOfYm = pickBalanceAsOfYm(input, valYm);
+  const asOfYm = input.balanceAsOfYm ? toYm(input.balanceAsOfYm) : pickBalanceAsOfYm(input, valYm);
   const payFromYm = Math.max(asOfYm, valYm) + 1;
 
   const historicalMonths = agg.employee.months;

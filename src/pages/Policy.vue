@@ -96,7 +96,62 @@ const payoutRows = computed(() => {
     </section>
 
     <section>
-      <h2>5. 引用文件</h2>
+      <h2>5. 数据从哪来，什么状态</h2>
+      <p>政策参数分三级，页面上每个数字都标了它属于哪一级：</p>
+      <dl class="defs">
+        <dt>公布值</dt>
+        <dd>官方已正式发文公布，可直接引用</dd>
+        <dt>预发值</dt>
+        <dd>当年基数尚未公布，按上一年度值先行计算。正式值出来后社保会重算并补发差额——本工具的处理方式与此一致</dd>
+        <dt>推算值</dt>
+        <dd>退休年度距离已公布数据超过一年，按假设的增长率复利推得。它不是官方数据</dd>
+      </dl>
+      <p class="note">
+        预发与推算的区别很重要：预发是"就差这一步"，通常只差 1 个百分点以内；推算是"要跑二三十年"，误差随年数放大。
+        看到"推算值"三个字，就意味着结果的不确定性主要来自假设，而不是政策。
+      </p>
+    </section>
+
+    <section>
+      <h2>6. 那两个百分比是怎么定的</h2>
+      <p>
+        结果依赖两个长期假设：计发基数年增长率、个人账户记账利率。它们不由用户填写，也不由我们拍脑袋定，
+        而是<b>构建时从历史数据算出</b>，写进数据清单随页面一起发布。
+      </p>
+      <dl class="defs">
+        <dt>计发基数年增长率</dt>
+        <dd>每省取最近一次"非沿用"的同比增速，再对三省等权平均 → 当前约 1.4%</dd>
+        <dt>个人账户记账利率</dt>
+        <dd>取最近三个自然年度的算术平均 → 当前约 2.7%</dd>
+      </dl>
+      <p class="note">
+        为什么这么低？计发基数正处在与全口径社平并轨的过渡期，2024→2025 年三省实际增速仅 1.0%–1.5%，
+        远低于 2019 年前的水平。但并轨完成后增速可能回升，所以「高级假设」里保留了 3.0% 的乐观档——
+        默认值锚定近端实测，不代表我们对三十年后有把握。
+      </p>
+      <p class="note">
+        记账利率则相反：它从 2022 年的 6.12% 一路降到 2024 年的 2.62%。若剔除最新一年只用历史均值，
+        会得到 4.24%，等于拿 2022 年预测未来三十年。我们保留低置信度的最新值并标记，宁可保守。
+      </p>
+    </section>
+
+    <section>
+      <h2>7. 什么情况下这个结果不能用</h2>
+      <p>这条比上面所有公式都重要。以下情形本工具会给出<strong>明显偏低</strong>的数字，而且不会报错：</p>
+      <ul class="limits">
+        <li><b>1996 年前已参加工作</b> —— 存在视同缴费年限与过渡性养老金，实测可占月待遇的 15%–20%。本工具已通过输入校验拦截这类用户，但若你误填了首次参保年月，结果不可信。</li>
+        <li><b>机关事业单位参保</b> —— 规则完全不同，本工具只覆盖企业职工与城乡居民。</li>
+        <li><b>有企业年金、职业年金或个人养老金</b> —— 属第二、三支柱，不计入。</li>
+        <li><b>退休地不在江浙沪 25 市</b> —— 计发基数与居保标准均不适用。</li>
+        <li><b>灵活就业但实际交的是居保</b> —— 若误填到职工侧，缴费年限会被高估。</li>
+      </ul>
+      <p class="note">
+        判断标准很简单：如果你能查到"视同缴费年限"这一栏且不为 0，就不要用这个工具，直接去国家社会保险公共服务平台。
+      </p>
+    </section>
+
+    <section>
+      <h2>8. 引用文件</h2>
       <ul class="src-list">
         <li v-for="s in sources" :key="s.url">
           <a :href="s.url" target="_blank" rel="noopener noreferrer">{{ s.name }}</a>
@@ -144,6 +199,22 @@ section p {
   color: var(--ink-2);
 }
 
+.limits {
+  margin: 10px 0 0;
+  padding-left: 18px;
+}
+
+.limits li {
+  font-size: var(--fs-sm);
+  line-height: 1.75;
+  color: var(--ink-2);
+  margin-bottom: 4px;
+}
+
+.limits li b {
+  color: var(--ink);
+}
+
 .note {
   padding: 10px 12px;
   border-radius: var(--radius);
@@ -176,6 +247,27 @@ section p {
 .tbl-inline td,
 .tbl-inline th {
   text-align: center;
+}
+
+.defs {
+  margin: 10px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.defs dt {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.defs dd {
+  margin: 3px 0 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--accent-line);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  color: var(--ink-2);
 }
 
 .formula {

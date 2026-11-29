@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/inject-sw-assets.mjs",
     "preview": "vite preview --port 4173",
     "data:policy": "node scripts/build-policy.mjs",
     "data:check": "node scripts/validate-data.mjs",

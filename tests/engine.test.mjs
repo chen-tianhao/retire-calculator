@@ -475,3 +475,69 @@ test('37 用江苏 2026 年真实核定表校准基础养老金与个人账户�
   const personal = 278752.85 / payout.months;
   assert.ok(close(personal, 2039.16, 0.05), `个人账户养老金 ${personal.toFixed(2)}，核定表 2039.16`);
 });
+
+// ---------------------------------------------------------------------------
+// 多段参保经历（阶段 5 交互改造引入的模型）
+// ---------------------------------------------------------------------------
+test('38 多段经历按月加权自动算平均指数，无需用户自己求平均', () => {
+  // 用户给出的例子：1.0 / 2.5 / 1.5 / 0.6，各段月数不同
+  const r = aggregate([
+    { type: 'enterprise', months: 60, avgIndex: 1.0 },
+    { type: 'enterprise', months: 36, avgIndex: 2.5 },
+    { type: 'flexEmployee', months: 24, avgIndex: 1.5 },
+    { type: 'flexEmployee', months: 120, avgIndex: 0.6 },
+  ]);
+  // (1.0×60 + 2.5×36 + 1.5×24 + 0.6×120) / 240 = 258/240 = 1.075
+  // 注：我最初把这个期望值算成 0.9，手算加权平均恰好就是这类容易出错的地方
+  assert.equal(r.employee.months, 240);
+  assert.ok(close(r.employee.avgIndex, 1.075, 1e-9), `实际 ${r.employee.avgIndex}`);
+});
+
+test('39 职工与居保段混排时各自归集，居保不进职工指数', () => {
+  const r = aggregate([
+    { type: 'enterprise', months: 60, avgIndex: 1.0 },
+    { type: 'resident', months: 36 },
+    { type: 'enterprise', months: 24, avgIndex: 1.5 },
+  ]);
+  assert.equal(r.employee.months, 84);
+  assert.equal(r.resident.months, 36);
+  assert.ok(close(r.employee.avgIndex, (1.0 * 60 + 1.5 * 24) / 84, 1e-9));
+});
+
+test('40 参保经历时间重叠 → 阻断，避免年限重复计算', () => {
+  const r = estimate(
+    makeInput({
+      segments: [
+        {
+          type: 'enterprise', months: 60, balance: 0, avgIndex: 1.0,
+          startYm: '2010-01', endYm: '2014-12',
+        },
+        {
+          type: 'enterprise', months: 24, balance: 0, avgIndex: 1.0,
+          startYm: '2013-01', endYm: '2014-12',
+        },
+      ],
+    }),
+    dataset,
+  );
+  assert.equal(r.ok, false);
+  assert.ok(r.blocking.some((b) => b.code === 'SEGMENT_OVERLAP'));
+});
+
+test('41 起止年月算出的月数进入计算，而非只看手填月数', () => {
+  // 2010-01 至 2014-12 = 60 个月
+  const r = estimate(
+    makeInput({
+      segments: [
+        { type: 'enterprise', months: 60, balance: 100000, avgIndex: 1.0, startYm: '2010-01', endYm: '2014-12' },
+        { type: 'enterprise', months: 24, balance: 0, avgIndex: 1.0, startYm: '2015-01', endYm: '2016-12' },
+      ],
+      future: { continuePaying: 'stopNow', tier: 1.0, extendIfShort: true },
+    }),
+    dataset,
+  );
+  assert.equal(r.ok, true);
+  // 历史 60+24 = 84 个月，停缴后不足 240 → 延缴
+  assert.equal(r.employee.historicalMonths, 84);
+  assert.equal(r.route.route, 'employeeExtended');
+});

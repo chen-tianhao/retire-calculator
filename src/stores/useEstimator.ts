@@ -5,7 +5,7 @@
  * 用模块级 reactive 即可，少一层抽象，也便于后续把状态序列化进 URL。
  */
 
-import { computed, reactive, ref } from 'vue';
+import { computed, reactive, ref, watch } from 'vue';
 import {
   aggregate,
   formatAge,
@@ -14,6 +14,7 @@ import {
   lookupPayoutMonths,
   nowYm,
   resolveRetirement,
+  toYm,
   validateInput,
   type ContributionSegment,
   type Dataset,
@@ -26,6 +27,17 @@ import { buildDataset } from '../engine/dataLoader';
 export type RetirePreference = 'statutory' | 'early' | 'late';
 export type ContinuePaying = 'untilRetire' | 'untilMinMonths' | 'stopNow';
 
+export interface FormSegment {
+  id: string;
+  type: 'enterprise' | 'flexEmployee' | 'resident';
+  /** 起始年月；空表示未填 */
+  startYm: string;
+  /** 结束年月；空表示持续至今 */
+  endYm: string;
+  /** 缴费基数（相对社平），居保段不填 */
+  avgIndex: string;
+}
+
 export interface FormModel {
   birthYm: string;
   category: PersonCategory;
@@ -35,13 +47,13 @@ export interface FormModel {
   retirePreference: RetirePreference;
   flexMonths: string;
 
-  employeeMonths: string;
-  avgIndex: string;
-  employeeBalance: string;
-  balanceAsOfYm: string;
+  /** 参保经历，按时间顺序排列；职工与居保混排，靠 type 区分 */
+  segments: FormSegment[];
 
-  residentMonths: string;
+  /** 账户总额：现实中社保只给一个累计数，不按段拆分 */
+  employeeBalance: string;
   residentBalance: string;
+  balanceAsOfYm: string;
 
   continuePaying: ContinuePaying;
   tier: string;
@@ -55,7 +67,21 @@ export interface FormModel {
   };
 }
 
-const STORAGE_KEY = 'pension.form.v1';
+const STORAGE_KEY = 'pension.form.v2';
+
+let seq = 0;
+export function newSegment(type: FormSegment['type'] = 'enterprise'): FormSegment {
+  seq += 1;
+  return { id: `s${Date.now().toString(36)}${seq}`, type, startYm: '', endYm: '', avgIndex: type === 'resident' ? '' : '1.0' };
+}
+
+/** 由起止年月算月数；结束为空表示延续至今 */
+export function segmentMonths(s: FormSegment): number {
+  if (!/^\d{4}-\d{2}$/.test(s.startYm)) return 0;
+  const start = toYm(s.startYm);
+  const end = /^\d{4}-\d{2}$/.test(s.endYm) ? toYm(s.endYm) : nowYm();
+  return Math.max(0, end - start + 1);
+}
 
 function defaultForm(): FormModel {
   const now = new Date();
@@ -69,13 +95,11 @@ function defaultForm(): FormModel {
     retirePreference: 'statutory',
     flexMonths: '36',
 
-    employeeMonths: '',
-    avgIndex: '',
-    employeeBalance: '',
-    balanceAsOfYm: asOf,
+    segments: [newSegment('enterprise')],
 
-    residentMonths: '',
+    employeeBalance: '',
     residentBalance: '',
+    balanceAsOfYm: asOf,
 
     continuePaying: 'untilRetire',
     tier: '0.8',
@@ -91,6 +115,8 @@ export const dataset = ref<Dataset | null>(null);
 export const loading = ref(true);
 export const loadError = ref('');
 export const staleShare = ref(false);
+/** 本次是否从 localStorage 恢复了填写内容 */
+export const restored = ref(false);
 
 const num = (v: string): number => {
   if (v === '' || v == null) return NaN;
@@ -174,23 +200,60 @@ export const effectiveAssumptions = computed(() => {
 // ---------------------------------------------------------------------------
 
 export function segmentsOf(f: FormModel): ContributionSegment[] {
-  const segs: ContributionSegment[] = [];
-  const empMonths = Math.trunc(numOr(f.employeeMonths, 0));
-  if (empMonths > 0) {
-    const idx = num(f.avgIndex);
-    segs.push({
-      type: 'enterprise',
-      months: empMonths,
-      balance: numOr(f.employeeBalance, 0),
-      avgIndex: Number.isFinite(idx) ? idx : undefined,
-      balanceAsOfYm: f.balanceAsOfYm || undefined,
-    });
+  return f.segments
+    .map((s) => {
+      const months = segmentMonths(s);
+      const idx = num(s.avgIndex);
+      return {
+        id: s.id,
+        type: s.type,
+        months,
+        avgIndex: s.type !== 'resident' && Number.isFinite(idx) ? idx : undefined,
+        startYm: s.startYm || undefined,
+        endYm: s.endYm || null,
+      } as ContributionSegment;
+    })
+    .filter((s) => s.months > 0);
+}
+
+/** 职工侧 / 居保侧汇总，供界面实时显示 */
+export const experienceSummary = computed(() => {
+  let employeeMonths = 0;
+  let residentMonths = 0;
+  let weighted = 0;
+  let indexMonths = 0;
+
+  for (const s of form.segments) {
+    const m = segmentMonths(s);
+    if (m <= 0) continue;
+    if (s.type === 'resident') {
+      residentMonths += m;
+      continue;
+    }
+    employeeMonths += m;
+    const idx = num(s.avgIndex);
+    if (Number.isFinite(idx) && idx > 0) {
+      weighted += idx * m;
+      indexMonths += m;
+    }
   }
-  const resMonths = Math.trunc(numOr(f.residentMonths, 0));
-  if (resMonths > 0) {
-    segs.push({ type: 'resident', months: resMonths, balance: numOr(f.residentBalance, 0) });
-  }
-  return segs;
+
+  return {
+    employeeMonths,
+    residentMonths,
+    avgIndex: indexMonths > 0 ? weighted / indexMonths : 0,
+    hasIndex: indexMonths > 0 && indexMonths === employeeMonths,
+    indexCoveredMonths: indexMonths,
+  };
+});
+
+export function addSegment(type: FormSegment['type'] = 'enterprise'): void {
+  form.segments.push(newSegment(type));
+}
+
+export function removeSegment(id: string): void {
+  const i = form.segments.findIndex((s) => s.id === id);
+  if (i >= 0) form.segments.splice(i, 1);
 }
 
 export function toUserInput(f: FormModel = form): UserInput {
@@ -204,6 +267,15 @@ export function toUserInput(f: FormModel = form): UserInput {
     retirePreference: f.retirePreference,
     flexMonths: numOr(f.flexMonths, 36),
     segments: segmentsOf(f),
+    employeeBalance: (() => {
+      const v = num(f.employeeBalance);
+      return Number.isFinite(v) ? v : undefined;
+    })(),
+    residentBalance: (() => {
+      const v = num(f.residentBalance);
+      return Number.isFinite(v) ? v : undefined;
+    })(),
+    balanceAsOfYm: f.balanceAsOfYm || undefined,
     future: {
       continuePaying: f.continuePaying,
       tier: numOr(f.tier, 0.8),
@@ -342,6 +414,20 @@ export const submitHint = computed(() => {
 // 持久化
 // ---------------------------------------------------------------------------
 
+let saveTimer: ReturnType<typeof setTimeout> | null = null;
+
+/** 表单变动后自动落盘（防抖 400ms），避免用户忘了点按钮就丢掉已填内容 */
+export function startAutosave(): void {
+  watch(
+    form,
+    () => {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveLocal, 400);
+    },
+    { deep: true },
+  );
+}
+
 export function saveLocal(): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(form));
@@ -377,18 +463,32 @@ export function applyForm(input: UserInput): void {
   next.retirePreference = input.retirePreference ?? 'statutory';
   next.flexMonths = String(input.flexMonths ?? 36);
 
-  const emp = input.segments.find((s) => s.type === 'enterprise' || s.type === 'flexEmployee');
-  if (emp) {
-    next.employeeMonths = String(emp.months);
-    next.employeeBalance = String(emp.balance);
-    next.avgIndex = emp.avgIndex != null ? String(emp.avgIndex) : '';
-    next.balanceAsOfYm = emp.balanceAsOfYm ?? next.balanceAsOfYm;
+  const restoredSegments: FormSegment[] = [];
+  for (const seg of input.segments) {
+    if (seg.type === 'unknown') continue;
+    let startYm = seg.startYm ?? '';
+    let endYm = seg.endYm ?? '';
+
+    // 旧链接只带月数、不带起止时，按余额截止年月反推一个区间，保证界面能显示
+    if (!startYm && seg.months > 0) {
+      const endIdx = seg.endYm ? toYm(seg.endYm) : input.balanceAsOfYm ? toYm(input.balanceAsOfYm) : nowYm();
+      startYm = fromYm(endIdx - seg.months + 1);
+      endYm = seg.endYm === null ? '' : fromYm(endIdx);
+    }
+
+    restoredSegments.push({
+      id: seg.id ?? newSegment(seg.type).id,
+      type: seg.type,
+      startYm,
+      endYm,
+      avgIndex: seg.avgIndex != null ? String(seg.avgIndex) : '',
+    });
   }
-  const res = input.segments.find((s) => s.type === 'resident');
-  if (res) {
-    next.residentMonths = String(res.months);
-    next.residentBalance = String(res.balance);
-  }
+  next.segments = restoredSegments.length ? restoredSegments : [newSegment('enterprise')];
+
+  next.employeeBalance = input.employeeBalance != null ? String(input.employeeBalance) : '';
+  next.residentBalance = input.residentBalance != null ? String(input.residentBalance) : '';
+  next.balanceAsOfYm = input.balanceAsOfYm ?? next.balanceAsOfYm;
 
   next.continuePaying = input.future.continuePaying;
   next.tier = String(input.future.tier);
@@ -428,10 +528,16 @@ export async function init(): Promise<void> {
       applyForm(fromUrl.input);
       staleShare.value = fromUrl.stale;
     } else {
-      restoreLocal();
+      const had = restoreLocal();
+      if (had && form.birthYm) restored.value = true;
     }
+    startAutosave();
   } catch (e) {
-    loadError.value = (e as Error).message;
+    // 离线且数据未被 Service Worker 缓存时，给出的提示要能指导用户下一步
+    loadError.value =
+      typeof navigator !== 'undefined' && navigator.onLine === false
+        ? '当前处于离线状态，且尚未缓存政策数据。请联网后重新打开。'
+        : (e as Error).message;
   } finally {
     loading.value = false;
   }

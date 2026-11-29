@@ -2,6 +2,7 @@
 import { computed, nextTick, onMounted, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import FormField from '../components/FormField.vue';
+import ExperienceList from '../components/ExperienceList.vue';
 import LiveSummary from '../components/LiveSummary.vue';
 import SectionCard from '../components/SectionCard.vue';
 import DataStatusBadge from '../components/DataStatusBadge.vue';
@@ -21,6 +22,7 @@ import {
   loading,
   loadError,
   resetForm,
+  restored,
   saveLocal,
   staleShare,
   submitAttempted,
@@ -41,8 +43,7 @@ watch(
   () => form.noEmployeeRecord,
   (v) => {
     if (!v) return;
-    form.employeeMonths = '';
-    form.avgIndex = '';
+    form.segments = form.segments.filter((x) => x.type === 'resident');
     form.employeeBalance = '';
     form.firstInsuredYm = '';
   },
@@ -60,6 +61,10 @@ const now = new Date();
 const birthMin = '1980-01';
 const birthMax = `${now.getFullYear() - 16}-${String(now.getMonth() + 1).padStart(2, '0')}`;
 const asOfMax = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+function dismissRestored() {
+  restored.value = false;
+}
 
 const flexLabel = computed(() => (form.retirePreference === 'late' ? '延后月数' : '提前月数'));
 
@@ -113,9 +118,8 @@ const usingDefault = computed(
     form.assumptions.residentGrowth == null,
 );
 
-function onNumber(e: Event, key: 'flexMonths' | 'employeeMonths' | 'avgIndex' | 'employeeBalance' | 'residentMonths' | 'residentBalance') {
-  const raw = (e.target as HTMLInputElement).value.replace(/[^\d.]/g, '');
-  form[key] = raw;
+function onFlexMonths(e: Event) {
+  form.flexMonths = (e.target as HTMLInputElement).value.replace(/[^\d]/g, '');
 }
 </script>
 
@@ -129,6 +133,11 @@ function onNumber(e: Event, key: 'flexMonths' | 'employeeMonths' | 'avgIndex' | 
     </div>
 
     <template v-else>
+      <div v-if="restored" class="restored-note">
+        <span>已恢复上次填写的内容。若不是你要的，点「清空重填」。</span>
+        <button type="button" class="restored-close" aria-label="关闭提示" @click="dismissRestored">×</button>
+      </div>
+
       <p v-if="staleShare" class="stale-note">
         此链接基于旧版政策数据生成，已按当前版本重算。结果可能与分享时略有差异。
       </p>
@@ -275,163 +284,24 @@ function onNumber(e: Event, key: 'flexMonths' | 'employeeMonths' | 'avgIndex' | 
                 type="text"
                 inputmode="numeric"
                 maxlength="2"
-                @input="onNumber($event, 'flexMonths')"
+                @input="onFlexMonths"
               />
               <span class="flex-unit">个月（1–36）</span>
             </div>
           </FormField>
         </SectionCard>
 
-        <!-- 2 职工侧 -->
-        <SectionCard step="2" title="职工侧" subtitle="企业职工 + 灵活就业职工保，合并填写">
-          <FormField
-            label="累计缴费月数"
-            for-id="employeeMonths"
-            required
-            unit="个月"
-            :errors="errorsByField.segments"
-            :warnings="warningsByField.segments"
-            hint="单位是「月」不是「年」。15 年 = 180 个月。"
-            help="{
-              define: '企业职工与灵活就业（职工类）的缴费月数合计，不含城乡居民养老保险。',
-              path: '电子社保卡 → 社保查询 → 个人权益记录单 → 累计缴费月数。',
-              caution: '灵活就业交的是居保就不算在这里，填错会把居保年限误算成职工年限。'
-            }"
-          >
-            <input
-              id="employeeMonths"
-              :value="form.employeeMonths"
-              class="field-input"
-              :class="{ 'has-error': !!errorsByField.segments }"
-              type="text"
-              inputmode="numeric"
-              placeholder="例如 187"
-              :disabled="form.noEmployeeRecord"
-              @input="onNumber($event, 'employeeMonths')"
-            @blur="touch('segments')"
-              />
-          </FormField>
-
-          <FormField
-            label="本人平均缴费指数"
-            for-id="avgIndex"
-            required
-            :warnings="warningsByField.segments"
-            hint="查不到可按长期档位估算：最低档 ≈ 0.6，社平 ≈ 1.0，最高档 ≈ 3.0。"
-            help="{
-              define: '历年缴费工资与当年社平工资比值的加权平均，0.6–3.0 之间。',
-              path: '个人权益记录单通常会列出「平均缴费工资指数」。',
-              caution: '不要填缴费基数金额，这里要的是比值。'
-            }"
-          >
-            <input
-              id="avgIndex"
-              :value="form.avgIndex"
-              class="field-input"
-              type="text"
-              inputmode="decimal"
-              placeholder="0.8"
-              :disabled="form.noEmployeeRecord"
-              @input="onNumber($event, 'avgIndex')"
-            @blur="touch('segments')"
-              />
-          </FormField>
-
-          <FormField
-            label="个人账户累计储存额"
-            for-id="employeeBalance"
-            unit="元"
-            hint="是「个人账户储存额」，不是这些年缴的总额。"
-            help="{
-              define: '个人账户里累计的本息合计。灵活就业缴费的 20% 中只有 8% 进这个账户。',
-              path: '个人权益记录单 → 个人账户储存额。',
-              caution: '填成缴费总额会显著高估个人账户养老金。'
-            }"
-          >
-            <input
-              id="employeeBalance"
-              :value="form.employeeBalance"
-              class="field-input"
-              type="text"
-              inputmode="numeric"
-              placeholder="例如 120000"
-              :disabled="form.noEmployeeRecord"
-              @input="onNumber($event, 'employeeBalance')"
-            @blur="touch('segments')"
-              />
-          </FormField>
-
-          <FormField
-            label="余额数据截止年月"
-            for-id="balanceAsOfYm"
-            :errors="errorsByField.segments"
-            hint="决定账户从哪一年开始滚存，填错会整体偏移。"
-            help="{
-              define: '上面填的账户余额是哪个月的数据。',
-              path: '个人权益记录单的打印月份。',
-              caution: '不要填成今天，除非余额确实是本月查的。'
-            }"
-          >
-            <input
-              id="balanceAsOfYm"
-              v-model="form.balanceAsOfYm"
-              class="field-input"
-              type="month"
-              :max="asOfMax"
-              :disabled="form.noEmployeeRecord"
-            @blur="touch('segments')"
-              />
-          </FormField>
+        <!-- 2 参保经历 -->
+        <SectionCard
+          step="2"
+          title="参保经历"
+          subtitle="按社保记录逐段填写，职工与居保可混排"
+        >
+          <ExperienceList />
         </SectionCard>
 
-        <!-- 3 居保侧 -->
-        <SectionCard step="3" title="居保侧" subtitle="城乡居民养老保险，没有可留空">
-          <FormField
-            label="居保累计缴费月数"
-            for-id="residentMonths"
-            unit="个月"
-            hint="居保按年缴费，一年记 12 个月。"
-            help="{
-              define: '城乡居民基本养老保险的累计缴费月数，用于判断年限增发。',
-              path: '当地人社 App 或社保经办窗口查询居保缴费年限。',
-              caution: '若你的灵活就业交的是居保，月数应填在这里而不是职工侧。'
-            }"
-          >
-            <input
-              id="residentMonths"
-              :value="form.residentMonths"
-              class="field-input"
-              type="text"
-              inputmode="numeric"
-              placeholder="没有可留空"
-              @input="onNumber($event, 'residentMonths')"
-            />
-          </FormField>
-
-          <FormField
-            label="居保个人账户储存额"
-            for-id="residentBalance"
-            unit="元"
-            help="{
-              define: '城乡居民养老保险个人账户余额，含个人缴费、集体补助与政府补贴。',
-              path: '当地人社 App → 居保个人账户。',
-              caution: '没有居保经历可留空。'
-            }"
-          >
-            <input
-              id="residentBalance"
-              :value="form.residentBalance"
-              class="field-input"
-              type="text"
-              inputmode="numeric"
-              placeholder="没有可留空"
-              @input="onNumber($event, 'residentBalance')"
-            />
-          </FormField>
-        </SectionCard>
-
-        <!-- 4 未来计划 -->
-        <SectionCard step="4" title="未来计划" subtitle="决定还能缴多少年、走哪条线">
+        <!-- 3 未来计划 -->
+        <SectionCard step="3" title="未来计划" subtitle="决定还能缴多少年、走哪条线">
           <FormField
             label="退休前是否继续缴费"
             for-id="continuePaying"
@@ -498,8 +368,8 @@ function onNumber(e: Event, key: 'flexMonths' | 'employeeMonths' | 'avgIndex' | 
           </FormField>
         </SectionCard>
 
-        <!-- 5 高级假设 -->
-        <SectionCard step="5" title="高级假设" subtitle="不确定就别改，默认值来自近三年实际数据" :default-open="false">
+        <!-- 4 高级假设 -->
+        <SectionCard step="4" title="高级假设" subtitle="不确定就别改，默认值来自近三年实际数据" :default-open="false">
           <div class="preset-row">
             <button type="button" class="btn btn-ghost preset" @click="applyPreset('conservative')">保守</button>
             <button type="button" class="btn btn-ghost preset" @click="applyPreset('neutral')">中性</button>
@@ -599,6 +469,30 @@ function onNumber(e: Event, key: 'flexMonths' | 'employeeMonths' | 'avgIndex' | 
   margin-top: 6px;
   color: var(--ink-3);
   font-size: var(--fs-xs);
+}
+
+.restored-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: var(--space-3);
+  padding: 9px 12px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.restored-close {
+  margin-left: auto;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 16px;
+  line-height: 1.2;
 }
 
 .stale-note {

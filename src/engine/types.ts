@@ -23,14 +23,25 @@ export type Precision = 'high' | 'medium' | 'low';
 
 /** 一段参保经历 */
 export interface ContributionSegment {
+  /** UI 用，便于增删与排序 */
+  id?: string;
   type: SegmentType;
+  /** 该段月数；由起止年月算出后写入，引擎以此为准 */
   months: number;
-  /** 该段累积的个人账户储存额（元） */
-  balance: number;
+  /**
+   * 该段对应的账户金额（元）。
+   * 用户在界面上填的是「账户总额 + 截止年月」，不是分段金额，
+   * 因此新增段时一般留空，由 UserInput 顶层的总额覆盖。
+   */
+  balance?: number;
   /** 该段平均缴费指数，缺省则以其他段的加权结果代入 */
   avgIndex?: number;
   /** 该段余额的数据截止年月 */
   balanceAsOfYm?: string;
+  /** 起始年月 "YYYY-MM"，仅用于界面回填与重叠校验 */
+  startYm?: string;
+  /** 结束年月 "YYYY-MM"；null 表示持续至今 */
+  endYm?: string | null;
 }
 
 export interface Assumptions {
@@ -65,6 +76,15 @@ export interface UserInput {
   /** 弹性月数，提前或延后，0–36 */
   flexMonths?: number;
   segments: ContributionSegment[];
+  /**
+   * 账户总额（元）。
+   * 现实中个人账户是累计的，社保只给一个总额，不按参保段拆分，
+   * 所以余额放在顶层而不放在每个 segment 上。
+   */
+  employeeBalance?: number;
+  residentBalance?: number;
+  /** 账户余额的数据截止年月 */
+  balanceAsOfYm?: string;
   future: FuturePlan;
   assumptions?: Partial<Assumptions>;
   /** 估值基准年月，缺省取运行时当前年月 */

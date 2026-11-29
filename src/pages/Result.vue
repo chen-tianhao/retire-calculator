@@ -626,6 +626,9 @@ function back() {
         </button>
         <button type="button" class="btn btn-ghost grow" @click="printPage">打印 / 存 PDF</button>
       </div>
+      <p v-if="copied" class="copy-note no-print">
+        链接包含你的出生年月与账户余额，虽无法据此识别个人，仍建议只发给可信任的人。
+      </p>
       <p v-if="copyFailed" class="copy-fail no-print">浏览器不允许写剪贴板，请从地址栏复制当前链接。</p>
     </template>
   </div>
@@ -1245,6 +1248,16 @@ function back() {
 .grow {
   flex: 1 1 140px;
   font-size: var(--fs-sm);
+}
+
+.copy-note {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  background: var(--canvas);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+  color: var(--ink-3);
 }
 
 .copy-fail {
