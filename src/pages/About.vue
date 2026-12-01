@@ -3,6 +3,7 @@ import { computed, onMounted } from 'vue';
 import { dataset, init, provinceBases } from '../stores/useEstimator';
 import DataStatusBadge from '../components/DataStatusBadge.vue';
 import SourceNote from '../components/SourceNote.vue';
+import TipCard from '../components/TipCard.vue';
 
 onMounted(() => {
   if (!dataset.value) void init();
@@ -152,6 +153,8 @@ const version = computed(() => dataset.value?.policy.policyVersion ?? '—');
         不构成任何参保或投资建议，也不具备任何核定效力。实际待遇以退休时参保地社会保险经办机构核定为准。
       </p>
     </section>
+
+    <TipCard />
 
     <p class="version">
       政策数据版本 {{ version }}<span class="dot">·</span>本工具为估算，非核定

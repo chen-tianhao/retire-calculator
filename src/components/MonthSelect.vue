@@ -9,7 +9,7 @@
  * 这里用两个下拉框自绘，选项文案固定为「2015 年」「6 月」，
  * 任何浏览器、任何界面语言下都一致。值仍为 "YYYY-MM"，与存储格式无缝衔接。
  */
-import { computed } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 const props = withDefaults(
   defineProps<{
@@ -41,8 +41,26 @@ function parts(ym: string): { y: string; m: string } {
   return r ? { y: r[1]!, m: r[2]! } : { y: '', m: '' };
 }
 
-const year = computed(() => parts(props.modelValue).y);
-const month = computed(() => parts(props.modelValue).m);
+/**
+ * 年、月在组件内暂存，凑齐才回写父组件。
+ *
+ * 早期版本直接从 modelValue 反读两个半选状态：只选年不选月时
+ * commit 会 emit('')，把 modelValue 清空，年份下拉随即被回写为空，
+ * 用户「选完年月」实际什么都没存上，校验一直提示填出生年月。
+ * 半选状态必须留在组件内部，不能经过父组件绕一圈。
+ */
+const yearSel = ref('');
+const monthSel = ref('');
+
+watch(
+  () => props.modelValue,
+  (v) => {
+    const p = parts(v);
+    yearSel.value = p.y;
+    monthSel.value = p.m;
+  },
+  { immediate: true },
+);
 
 const minP = computed(() => parts(props.min));
 const maxP = computed(() => parts(props.max || MAX_DEFAULT));
@@ -68,30 +86,33 @@ function monthsOf(y: string): number[] {
   return list;
 }
 
-const months = computed(() => monthsOf(year.value || String(maxYear)));
+const months = computed(() => monthsOf(yearSel.value || String(maxYear)));
 
-function commit(y: string, m: string): void {
-  if (!y || !m) {
-    emit('update:modelValue', '');
-    return;
-  }
+/** 两个半选状态凑齐才回写；只有一个时不 emit，避免清掉已有值 */
+function commit(): void {
+  const y = yearSel.value;
+  const m = monthSel.value;
+  if (!y || !m) return;
   // 切年后原月份可能越界，钳到该年最近的合法月份
   const allowed = monthsOf(y);
   let mm = Number(m);
   if (!allowed.includes(mm)) {
     mm = allowed.length ? allowed[allowed.length - 1]! : 12;
+    monthSel.value = String(mm).padStart(2, '0');
   }
   emit('update:modelValue', `${y}-${String(mm).padStart(2, '0')}`);
+  // blur 只在完整提交后发：半选就报「请填写」会让用户以为填错了
+  emit('blur');
 }
 
 function onYear(e: Event): void {
-  commit((e.target as HTMLSelectElement).value, month.value);
-  emit('blur');
+  yearSel.value = (e.target as HTMLSelectElement).value;
+  commit();
 }
 
 function onMonth(e: Event): void {
-  commit(year.value, (e.target as HTMLSelectElement).value);
-  emit('blur');
+  monthSel.value = (e.target as HTMLSelectElement).value;
+  commit();
 }
 </script>
 
@@ -102,7 +123,7 @@ function onMonth(e: Event): void {
   <span v-else class="month-select" :class="{ 'is-disabled': disabled }">
     <select
       :id="id"
-      :value="year"
+      :value="yearSel"
       class="field-input month-part"
       :disabled="disabled"
       aria-label="年份"
@@ -113,7 +134,7 @@ function onMonth(e: Event): void {
       <option v-for="y in years" :key="y" :value="String(y)">{{ y }} 年</option>
     </select>
     <select
-      :value="month"
+      :value="monthSel"
       class="field-input month-part"
       :disabled="disabled"
       aria-label="月份"

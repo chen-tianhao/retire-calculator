@@ -14,6 +14,7 @@ import { estimate, formatAge, scenarios, sensitivity } from '../engine';
 import type { EstimateOutcome, EstimateResult } from '../engine';
 import DataStatusBadge from '../components/DataStatusBadge.vue';
 import SourceNote from '../components/SourceNote.vue';
+import TipCard from '../components/TipCard.vue';
 
 const router = useRouter();
 const showSchedule = ref(false);
@@ -630,6 +631,8 @@ function back() {
         链接包含你的出生年月与账户余额，虽无法据此识别个人，仍建议只发给可信任的人。
       </p>
       <p v-if="copyFailed" class="copy-fail no-print">浏览器不允许写剪贴板，请从地址栏复制当前链接。</p>
+
+      <TipCard />
     </template>
   </div>
 </template>
